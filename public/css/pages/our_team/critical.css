@@ -1,0 +1,11 @@
+/* Critical path styles for FCP - Our Team Page */
+/* Note: @import moved to HTML <link> tags for parallel loading */
+
+/* Team Hero - Minimal for FCP */
+.team-hero { position: relative; height: 50vh; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f4f1ed; }
+.team-hero-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 1; }
+.team-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3); z-index: 2; }
+.team-hero-content { position: relative; z-index: 3; text-align: center; color: white; }
+.team-hero-content h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.team-hero-content p { font-size: 1rem; }
+

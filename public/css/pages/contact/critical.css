@@ -1,0 +1,79 @@
+/* Critical path styles for FCP - Contact Page */
+/* Note: @import moved to HTML <link> tags for parallel loading */
+
+/* Contact Hero - Minimal for FCP */
+.contact-hero { 
+    position: relative; 
+    height: 40vh; 
+    min-height: 300px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: hidden; 
+    background: linear-gradient(135deg, #5a3a33 0%, #3d2a23 100%);
+    color: white;
+}
+
+.contact-hero-content { 
+    position: relative; 
+    z-index: 3; 
+    text-align: center; 
+    color: #ffffff;
+    padding: 20px;
+}
+
+.contact-hero-content h1 { 
+    font-size: 2.5rem; 
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+.contact-hero-content p { 
+    font-size: 1rem;
+    font-weight: 300;
+    color: #f0f0f0;
+}
+
+/* Form Basics for Critical Path */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1a1a1a;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #5a5a5a;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: #1a1a1a;
+    background-color: #ffffff;
+}
+
+.form-submit {
+    padding: 15px 40px;
+    background: #4a3231;
+    color: #ffffff;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-display);
+}
+

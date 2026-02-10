@@ -1,0 +1,440 @@
+/*** DeFlo & Co Index Page Styles ***/
+@import url('../../global/style.css');
+
+/* Page-specific styles for index */
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    max-height: calc(100dvh - 80px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Prevent layout shift by containing the hero */
+    contain: layout style paint;
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Contain layout to prevent shifts in children */
+    contain: content;
+}
+
+.hero-poster {
+    display: block;
+    /* Prevent layout shift by explicitly sizing */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    /* Prevent layout shift with explicit sizing */
+    min-width: 100%;
+    min-height: 100%;
+}
+
+.hero-video {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .hero-media.hero-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-text-top {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-text h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 0;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+}
+
+.hero-text p {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 300;
+    margin-bottom: 0;
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: var(--font-display);
+    margin-top: 0;
+}
+
+.cta-button:hover {
+    background: #ffffff;
+    color: var(--primary-color);
+}
+
+.hero .cta-button {
+    margin-top: 20px;
+}
+
+/* Section Styling - Index Page Specific */
+.featured-projects,
+.about-section,
+.curated-collection,
+.services-section {
+    width: 100%;
+}
+
+.featured-projects,
+.curated-collection {
+    background-color: #ffffff;
+    padding: 80px 20px;
+}
+
+.about-section {
+    background-color: #f4f1ed;
+    padding: 80px 20px;
+}
+
+.services-section {
+    background-color: #a6805a;
+    padding: 80px 40px;
+}
+
+.featured-projects h2,
+.curated-collection h2 {
+    color: var(--text-primary);
+}
+
+.about-section h2 {
+    color: var(--text-primary);
+}
+
+.services-section h2 {
+    color: #ffffff;
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    text-decoration: none;
+    height: 400px;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-overlay h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* About Section */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.about-text p {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    text-align: left;
+    font-weight: 300;
+}
+
+.about-image img {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    height: auto;
+    aspect-ratio: 1/1;
+}
+
+/* Collection Grid */
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.collection-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    height: 350px;
+}
+
+.collection-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.collection-item h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.3), transparent);
+    color: #fff;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.collection-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Services Section */
+.services-grid {
+    display: flex;
+    gap: 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: 60px;
+}
+
+.services-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.service-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.service-icon {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    object-fit: contain;
+}
+
+.service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin: 0 0 15px 0;
+    letter-spacing: 0.05em;
+    font-weight: 300;
+}
+
+.service-card p {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: #ffffff;
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 300;
+}
+
+/* Index Page - Responsive Design */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 400px;
+    }
+
+    .featured-projects,
+    .about-section,
+    .curated-collection,
+    .services-section {
+        padding: 50px 20px;
+    }
+
+    section h2 {
+        font-size: 2rem;
+        margin-bottom: 40px;
+    }
+
+    .projects-grid,
+    .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text {
+        padding: 20px;
+    }
+
+    .about-text p {
+        font-size: 1rem;
+    }
+
+    .services-grid {
+        flex-direction: column;
+    }
+
+    .services-column {
+        gap: 30px;
+    }
+
+    .service-card {
+        gap: 15px;
+    }
+
+    .service-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .service-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .service-card p {
+        font-size: 0.9rem;
+    }
+
+    .footer-container {
+        gap: 30px;
+        grid-template-columns: 1fr;
+    }
+
+    .project-overlay h3 {
+        font-size: 1.5rem;
+    }
+
+    .cta-button {
+        padding: 12px 25px;
+        font-size: 12px;
+    }
+}

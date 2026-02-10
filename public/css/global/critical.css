@@ -1,0 +1,66 @@
+/* Global critical styles for FCP - shared across all pages */
+/* Self-hosted Google Fonts included below */
+
+@import url('../../fonts/fonts.css');
+
+:root {
+    --bg-primary: #ffffff;
+    --text-primary: #2c2c2c;
+    --nav-bg: #844b40;
+    --accent-light: #c4b5a5;
+    --primary-color: #8a5648;
+    --bg-secondary: #f4f1ed;
+    
+    /* Font family variables */
+    --font-display: "Playfair Display", "ivyora-display", serif;
+    --font-serif: "Lora", "PT Serif", serif;
+    --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    line-height: 1.6;
+}
+
+body {
+    padding-top: 80px;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* CTA Button - Critical for above-the-fold */
+.cta-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: "ivyora-display", sans-serif;
+    margin-top: 0;
+}
+
+.cta-button:hover {
+    background: #ffffff;
+    color: var(--primary-color);
+}
