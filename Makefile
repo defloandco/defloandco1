@@ -1,4 +1,4 @@
-.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser reset-db build lint clean
+.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser create-superuser reset-db build lint clean
 
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
