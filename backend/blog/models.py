@@ -1,0 +1,32 @@
+from django.db import models
+
+
+class BlogPost(models.Model):
+    slug = models.SlugField(max_length=160, unique=True)
+    title = models.CharField(max_length=255)
+    subtitle = models.CharField(max_length=255, blank=True)
+
+    hero_src = models.URLField(max_length=1000)
+    hero_alt = models.CharField(max_length=255, blank=True)
+
+    excerpt = models.TextField(blank=True)
+    content_sections = models.JSONField(default=list, blank=True)
+    gallery = models.JSONField(default=list, blank=True)
+
+    published_date = models.DateField(null=True, blank=True)
+    published_label = models.CharField(max_length=120, blank=True)
+    category = models.CharField(max_length=200, blank=True)
+    author = models.CharField(max_length=120, blank=True)
+
+    is_featured = models.BooleanField(default=False)
+    is_published = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["display_order", "-published_date", "title"]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.slug})"
