@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sarah Next Monorepo
 
-## Getting Started
+A full-stack web application combining a **Next.js frontend** with a **Django backend**. The Django admin panel serves as a heavily customized dashboard for content and business logic management.
 
-First, run the development server:
+## Architecture
+
+- `frontend/`: Next.js app for the public-facing website
+- `backend/`: Django project with a customized admin panel for dashboard functionality
+
+## Development Status
+
+⚡ **Rapid Development Phase**: This project is currently in active build mode with wide commit granularity. Commits may bundle multiple features or changes together. As the project progresses toward a stable release, we will incrementally refine maintenance aspects including unit tests, linters, and other code quality tooling.
+
+## Quick Start
+
+### 1) Install dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+make install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Or install each side separately:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+make install-frontend
+make install-backend
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2) Run each service
 
-## Learn More
+Frontend (Next.js):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+make run-frontend
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Backend (Django):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+make run-backend
+```
 
-## Deploy on Vercel
+## Frontend Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+make run-frontend
+make build
+make start
+make lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Backend Commands
+
+```bash
+python3 backend/manage.py migrate
+python3 backend/manage.py createsuperuser
+python3 backend/manage.py runserver
+```
+
+## Project Structure
+
+```text
+.
+├── backend/
+│   ├── config/
+│   ├── manage.py
+│   └── requirements.txt
+├── frontend/
+│   ├── app/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+└── Makefile
+```
