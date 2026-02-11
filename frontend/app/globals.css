@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #2c2c2c;
+  --deflo-bg-secondary: #f4f1ed;
+  --deflo-text-secondary: #666666;
+  --deflo-accent-light: #c4b5a5;
+  --deflo-primary: #8a5648;
+  --deflo-nav-bg: #844b40;
+  --deflo-dropdown-bg: #8a574a;
+  --deflo-services-bg: #98704c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-display);
+  --font-nav: var(--font-nav);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-nav), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+.font-nav {
+  font-family: var(--font-nav), sans-serif;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1b0a7;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4ece7;
+}
