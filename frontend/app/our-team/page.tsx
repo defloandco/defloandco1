@@ -10,10 +10,9 @@ export default function OurTeamPage() {
     <>
       <section className="team-hero">
         <img
-          data-src="/images/pages/our_team/team-banner.jpg"
+          src="/images/pages/our_team/team-banner.jpg"
           alt="DeFlo & Co Team"
-          className="team-hero-image lazy-load"
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3C/svg%3E"
+          className="team-hero-image"
         />
         <div className="team-hero-overlay"></div>
         <div className="team-hero-content">
@@ -197,26 +196,6 @@ export default function OurTeamPage() {
           </div>
         </div>
       </footer>
-
-      <Script id="team-lazy" strategy="afterInteractive">
-        {`
-          if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries, observer) => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  const img = entry.target;
-                  if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                  }
-                  observer.unobserve(img);
-                }
-              });
-            });
-            document.querySelectorAll('img.lazy-load').forEach(img => imageObserver.observe(img));
-          }
-        `}
-      </Script>
     </>
   );
 }

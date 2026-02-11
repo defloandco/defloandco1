@@ -4,23 +4,25 @@ import { projects } from "../../lib/data";
 import { getProjectById, getProjectImages } from "../../lib/content";
 
 type PageProps = {
-  params: { project_id: string };
+  params: Promise<{ project_id: string }>;
 };
 
 export function generateStaticParams() {
   return projects.map((project) => ({ project_id: project.id }));
 }
 
-export function generateMetadata({ params }: PageProps) {
-  const project = getProjectById(params.project_id);
+export async function generateMetadata({ params }: PageProps) {
+  const { project_id } = await params;
+  const project = getProjectById(project_id);
   if (!project) {
     return { title: "Project" };
   }
   return { title: project.title };
 }
 
-export default function ProjectPage({ params }: PageProps) {
-  const project = getProjectById(params.project_id);
+export default async function ProjectPage({ params }: PageProps) {
+  const { project_id } = await params;
+  const project = getProjectById(project_id);
   if (!project) {
     notFound();
   }
@@ -40,8 +42,9 @@ export default function ProjectPage({ params }: PageProps) {
         .project-hero {
           position: relative;
           width: 100%;
-          height: 60vh;
-          min-height: 400px;
+          height: 100vh;
+          max-height: calc(100dvh - 80px);
+          min-height: 500px;
           background: #f5f5f5;
           overflow: hidden;
         }

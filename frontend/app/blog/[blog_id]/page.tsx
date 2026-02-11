@@ -4,23 +4,25 @@ import { blogPosts } from "../../lib/data";
 import { getBlogPostById } from "../../lib/content";
 
 type PageProps = {
-  params: { blog_id: string };
+  params: Promise<{ blog_id: string }>;
 };
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ blog_id: post.id }));
 }
 
-export function generateMetadata({ params }: PageProps) {
-  const post = getBlogPostById(params.blog_id);
+export async function generateMetadata({ params }: PageProps) {
+  const { blog_id } = await params;
+  const post = getBlogPostById(blog_id);
   if (!post) {
     return { title: "Blog Post" };
   }
   return { title: post.title };
 }
 
-export default function BlogPostPage({ params }: PageProps) {
-  const post = getBlogPostById(params.blog_id);
+export default async function BlogPostPage({ params }: PageProps) {
+  const { blog_id } = await params;
+  const post = getBlogPostById(blog_id);
   if (!post) {
     notFound();
   }
