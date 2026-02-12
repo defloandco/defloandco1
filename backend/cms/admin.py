@@ -6,8 +6,9 @@ from .models import Asset
 
 @admin.register(Asset)
 class AssetAdmin(admin.ModelAdmin):
+    change_list_template = "admin/cms/asset/change_list.html"
     list_display = ("preview", "title", "asset_type", "source_type", "tags", "is_active", "updated_at")
-    list_editable = ("is_active",)
+    actions = None
     list_filter = ("asset_type", "is_active")
     search_fields = ("title", "alt_text", "caption", "tags", "src")
     ordering = ("-updated_at", "-id")
@@ -31,6 +32,10 @@ class AssetAdmin(admin.ModelAdmin):
         ),
     )
     list_per_page = 24
+
+    class Media:
+        css = {"all": ("cms/admin/asset-browser.css",)}
+        js = ("cms/admin/asset-browser.js",)
 
     @admin.display(description="Preview")
     def preview(self, obj: Asset) -> str:

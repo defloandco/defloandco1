@@ -1,0 +1,217 @@
+.app-cms.model-asset.change-list .results {
+  display: none;
+}
+
+.sn-asset-browser-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--sn-border);
+  border-radius: 14px;
+  background: linear-gradient(140deg, rgba(20, 184, 166, 0.1) 0%, rgba(59, 130, 246, 0.09) 100%);
+  box-shadow: var(--sn-shadow);
+}
+
+.sn-asset-browser-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.14;
+  color: var(--sn-text);
+}
+
+.sn-asset-browser-subtitle {
+  margin: 6px 0 0;
+  max-width: 72ch;
+  color: var(--sn-subtle);
+  font-size: 13px;
+}
+
+.sn-asset-browser-tools {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.sn-asset-view-btn {
+  border: 1px solid var(--sn-border);
+  background: var(--sn-panel);
+  color: var(--sn-subtle);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sn-asset-view-btn.is-active {
+  border-color: var(--sn-accent);
+  color: var(--sn-text);
+  background: rgba(20, 184, 166, 0.15);
+}
+
+.sn-asset-browser {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 14px;
+}
+
+.sn-asset-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sn-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--sn-panel);
+  box-shadow: var(--sn-shadow);
+  min-width: 0;
+}
+
+.sn-asset-thumb-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.sn-asset-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--sn-panel-3);
+}
+
+.sn-asset-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8));
+  color: #dbeafe;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sn-asset-file-icon {
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.sn-asset-meta {
+  padding: 11px 12px 0;
+}
+
+.sn-asset-title {
+  margin: 0;
+  color: var(--sn-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.sn-asset-detail {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sn-asset-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--sn-border);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--sn-subtle);
+}
+
+.sn-asset-tags {
+  font-size: 11px;
+  color: var(--sn-subtle);
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.sn-asset-tags.is-empty {
+  opacity: 0.78;
+}
+
+.sn-asset-date {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--sn-subtle);
+}
+
+.sn-asset-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.sn-asset-actions .button {
+  border-radius: 9px;
+  border: 1px solid var(--sn-border);
+  background: var(--sn-panel-2);
+  color: var(--sn-text);
+  padding: 6px 10px;
+}
+
+.sn-asset-action-primary {
+  border-color: var(--sn-accent);
+}
+
+.sn-asset-empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--sn-border);
+  border-radius: 12px;
+  padding: 28px;
+  color: var(--sn-subtle);
+  text-align: center;
+}
+
+.sn-asset-browser[data-view="list"] {
+  grid-template-columns: 1fr;
+}
+
+.sn-asset-browser[data-view="list"] .sn-asset-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.sn-asset-browser[data-view="list"] .sn-asset-thumb,
+.sn-asset-browser[data-view="list"] .sn-asset-thumb-fallback {
+  height: 100%;
+  min-height: 140px;
+  aspect-ratio: auto;
+}
+
+.sn-asset-browser[data-view="list"] .sn-asset-meta {
+  padding: 14px 14px 0;
+}
+
+.sn-asset-browser[data-view="list"] .sn-asset-actions {
+  align-items: center;
+  padding: 12px;
+}
+
+@media (max-width: 900px) {
+  .sn-asset-browser-head {
+    flex-direction: column;
+  }
+
+  .sn-asset-browser[data-view="list"] .sn-asset-card {
+    grid-template-columns: 1fr;
+  }
+}
