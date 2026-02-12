@@ -2,15 +2,7 @@ from django.contrib import admin
 from django.db.models import Count
 from django.utils.html import format_html
 
-from .models import Project, ProjectDetail, ProjectImage
-
-
-class ProjectDetailInline(admin.TabularInline):
-    model = ProjectDetail
-    extra = 0
-    fields = ("sort_order", "label", "value")
-    ordering = ("sort_order", "id")
-    classes = ("sn-inline-card",)
+from .models import Project, ProjectImage
 
 
 class ProjectImageInline(admin.TabularInline):
@@ -57,7 +49,6 @@ class ProjectAdmin(admin.ModelAdmin):
         "slug",
         "is_published",
         "display_order",
-        "details_count",
         "images_count",
         "updated_at",
     )
@@ -69,7 +60,7 @@ class ProjectAdmin(admin.ModelAdmin):
     readonly_fields = ("created_at", "updated_at")
     autocomplete_fields = ("previous_project", "next_project")
     save_on_top = True
-    inlines = [ProjectImageInline, ProjectDetailInline]
+    inlines = [ProjectImageInline]
     actions = ("mark_published", "mark_unpublished")
     fieldsets = (
         (
@@ -80,6 +71,10 @@ class ProjectAdmin(admin.ModelAdmin):
         (
             "Overview",
             {"fields": ("overview_title", "overview_paragraph_1", "overview_paragraph_2")},
+        ),
+        (
+            "Project Details",
+            {"fields": ("location", "project_type", "built", "size")},
         ),
         (
             "Design Philosophy",
@@ -95,11 +90,7 @@ class ProjectAdmin(admin.ModelAdmin):
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
-        return queryset.annotate(_details_count=Count("details"), _images_count=Count("images"))
-
-    @admin.display(description="Details")
-    def details_count(self, obj: Project) -> int:
-        return obj._details_count
+        return queryset.annotate(_images_count=Count("images"))
 
     @admin.display(description="Images")
     def images_count(self, obj: Project) -> int:
@@ -114,17 +105,6 @@ class ProjectAdmin(admin.ModelAdmin):
     def mark_unpublished(self, request, queryset):
         del request
         queryset.update(is_published=False)
-
-
-@admin.register(ProjectDetail)
-class ProjectDetailAdmin(admin.ModelAdmin):
-    list_display = ("project", "sort_order", "label", "value")
-    list_editable = ("sort_order",)
-    list_filter = ("project",)
-    search_fields = ("project__title", "project__slug", "label", "value")
-    ordering = ("project__display_order", "sort_order", "id")
-    autocomplete_fields = ("project",)
-
 
 @admin.register(ProjectImage)
 class ProjectImageAdmin(admin.ModelAdmin):

@@ -16,9 +16,7 @@ The left-hand Django nav sidebar is intentionally disabled, but these routes rem
 
 - Projects (list): `/admin/projects/project/`
 - Projects (add): `/admin/projects/project/add/`
-
-- Project details (list): `/admin/projects/projectdetail/`
-- Project details (add): `/admin/projects/projectdetail/add/`
+  Project details are now managed directly on the Project edit form (`location`, `project_type`, `built`, `size`).
 
 - Project images (list): `/admin/projects/projectimage/`
 - Project images (add): `/admin/projects/projectimage/add/`

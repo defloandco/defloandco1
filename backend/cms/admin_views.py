@@ -4,7 +4,7 @@ from django.shortcuts import render
 from django.urls import reverse
 
 from blog.models import BlogPost
-from projects.models import Project, ProjectDetail, ProjectImage
+from projects.models import Project, ProjectImage
 
 
 def _admin_context(request, title: str) -> dict:
@@ -30,13 +30,6 @@ def content_hub(request):
             "description": "Manage portfolio projects, publishing, order, and navigation flow.",
             "view_url": reverse("admin:projects_project_changelist"),
             "add_url": reverse("admin:projects_project_add"),
-        },
-        {
-            "name": "Project Details",
-            "count": ProjectDetail.objects.count(),
-            "description": "Edit structured project metadata rows shown in detail pages.",
-            "view_url": reverse("admin:projects_projectdetail_changelist"),
-            "add_url": reverse("admin:projects_projectdetail_add"),
         },
         {
             "name": "Project Images",

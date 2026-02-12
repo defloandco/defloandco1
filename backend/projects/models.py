@@ -14,6 +14,10 @@ class Project(models.Model):
     overview_title = models.CharField(max_length=200)
     overview_paragraph_1 = models.TextField(blank=True)
     overview_paragraph_2 = models.TextField(blank=True)
+    location = models.CharField(max_length=255, blank=True)
+    project_type = models.CharField(max_length=255, blank=True)
+    built = models.CharField(max_length=255, blank=True)
+    size = models.CharField(max_length=255, blank=True)
 
     philosophy_title = models.CharField(max_length=200)
     philosophy_quote = models.TextField(blank=True)
@@ -51,19 +55,6 @@ class Project(models.Model):
         if self.hero_file:
             return self.hero_file.url
         return self.hero_src
-
-
-class ProjectDetail(models.Model):
-    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="details")
-    label = models.CharField(max_length=120)
-    value = models.CharField(max_length=255)
-    sort_order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ["sort_order", "id"]
-
-    def __str__(self) -> str:
-        return f"{self.project.slug}: {self.label}"
 
 
 class ProjectImage(models.Model):

@@ -4,11 +4,11 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from projects.models import Project, ProjectDetail, ProjectImage
+from projects.models import Project, ProjectImage
 
 
 class Command(BaseCommand):
-    help = "Seed Project, ProjectDetail, and ProjectImage records from seed_projects.json"
+    help = "Seed Project and ProjectImage records from seed_projects.json"
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -47,21 +47,6 @@ class Command(BaseCommand):
             for index, (slug, data) in enumerate(payload.items()):
                 project = self._upsert_project(slug=slug, data=data, display_order=index)
                 slug_to_record[slug] = project
-
-                ProjectDetail.objects.filter(project=project).delete()
-                details = data.get("details") or []
-                ProjectDetail.objects.bulk_create(
-                    [
-                        ProjectDetail(
-                            project=project,
-                            label=str(item.get("label", "")).strip(),
-                            value=str(item.get("value", "")).strip(),
-                            sort_order=detail_index,
-                        )
-                        for detail_index, item in enumerate(details)
-                        if isinstance(item, dict)
-                    ]
-                )
 
                 ProjectImage.objects.filter(project=project).delete()
                 gallery = data.get("gallery") or []
@@ -108,6 +93,16 @@ class Command(BaseCommand):
         hero = data.get("hero") if isinstance(data.get("hero"), dict) else {}
         overview_paragraphs = data.get("overviewParagraphs") if isinstance(data.get("overviewParagraphs"), list) else []
 
+        details = data.get("details") if isinstance(data.get("details"), list) else []
+        details_map: dict[str, str] = {}
+        for item in details:
+            if not isinstance(item, dict):
+                continue
+            label = str(item.get("label", "")).strip().lower()
+            value = str(item.get("value", "")).strip()
+            if label and value:
+                details_map[label] = value
+
         defaults = {
             "title": str(data.get("title", slug)).strip()[:200],
             "subtitle": str(data.get("subtitle", "")).strip()[:200],
@@ -116,6 +111,10 @@ class Command(BaseCommand):
             "overview_title": str(data.get("overviewTitle", "")).strip()[:200],
             "overview_paragraph_1": str(overview_paragraphs[0]).strip() if len(overview_paragraphs) > 0 else "",
             "overview_paragraph_2": str(overview_paragraphs[1]).strip() if len(overview_paragraphs) > 1 else "",
+            "location": details_map.get("location", "")[:255],
+            "project_type": details_map.get("project type", "")[:255],
+            "built": (details_map.get("built") or details_map.get("completion", ""))[:255],
+            "size": details_map.get("size", "")[:255],
             "philosophy_title": str(data.get("philosophyTitle", "")).strip()[:200],
             "philosophy_quote": str(data.get("philosophyQuote", "")).strip(),
             "philosophy_attribution": str(data.get("philosophyAttribution", "")).strip()[:200],

@@ -14,6 +14,13 @@ def _absolute_url(request, value: str) -> str:
 
 
 def _project_payload(request, project: Project) -> dict:
+    details = [
+        {"label": "Location", "value": project.location},
+        {"label": "Project Type", "value": project.project_type},
+        {"label": "Built", "value": project.built},
+        {"label": "Size", "value": project.size},
+    ]
+
     return {
         "slug": project.slug,
         "title": project.title,
@@ -29,11 +36,9 @@ def _project_payload(request, project: Project) -> dict:
             if paragraph
         ],
         "details": [
-            {
-                "label": detail.label,
-                "value": detail.value,
-            }
-            for detail in project.details.all()
+            detail
+            for detail in details
+            if detail["value"]
         ],
         "gallery": [
             {
@@ -80,7 +85,7 @@ def project_detail_api(request, slug: str) -> JsonResponse:
         project = (
             Project.objects.filter(is_published=True)
             .select_related("previous_project", "next_project")
-            .prefetch_related("details", "images")
+            .prefetch_related("images")
             .get(slug=slug)
         )
     except Project.DoesNotExist as exc:
