@@ -1,5 +1,6 @@
-from django.core.exceptions import ValidationError
 from django.db import models
+
+from cms.models import Asset
 
 
 class Project(models.Model):
@@ -57,27 +58,28 @@ class Project(models.Model):
         return self.hero_src
 
 
-class ProjectImage(models.Model):
-    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="images")
-    src = models.URLField(max_length=1000, blank=True)
-    file = models.ImageField(upload_to="projects/images/", blank=True)
-    alt = models.CharField(max_length=255, blank=True)
+class ProjectAsset(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="asset_links")
+    asset = models.ForeignKey(Asset, on_delete=models.CASCADE, related_name="project_links")
     sort_order = models.PositiveIntegerField(default=0)
     is_full_width = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["sort_order", "id"]
-
-    def clean(self) -> None:
-        super().clean()
-        if not self.src and not self.file:
-            raise ValidationError("Provide either an uploaded file or an external image URL.")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["project", "asset"],
+                name="unique_project_asset_link",
+            ),
+        ]
 
     def __str__(self) -> str:
-        return f"{self.project.slug}: image {self.sort_order}"
+        return f"{self.project.slug}: {self.asset_id} ({self.sort_order})"
 
     @property
     def resolved_src(self) -> str:
-        if self.file:
-            return self.file.url
-        return self.src
+        return self.asset.resolved_src if self.asset_id else ""
+
+    @property
+    def alt(self) -> str:
+        return self.asset.alt_text if self.asset_id else ""

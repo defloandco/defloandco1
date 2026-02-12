@@ -1,5 +1,6 @@
 from django.http import Http404, JsonResponse
 
+from cms.models import Asset
 from .models import Project
 
 
@@ -46,7 +47,8 @@ def _project_payload(request, project: Project) -> dict:
                 "alt": image.alt,
                 "isFullWidth": image.is_full_width,
             }
-            for image in project.images.all()
+            for image in project.asset_links.all()
+            if image.asset and image.asset.is_active and image.asset.asset_type == Asset.AssetType.IMAGE
         ],
         "philosophyTitle": project.philosophy_title,
         "philosophyQuote": project.philosophy_quote,
@@ -85,7 +87,7 @@ def project_detail_api(request, slug: str) -> JsonResponse:
         project = (
             Project.objects.filter(is_published=True)
             .select_related("previous_project", "next_project")
-            .prefetch_related("images")
+            .prefetch_related("asset_links__asset")
             .get(slug=slug)
         )
     except Project.DoesNotExist as exc:

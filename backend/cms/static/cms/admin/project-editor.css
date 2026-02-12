@@ -63,7 +63,7 @@ body.app-projects.model-project.change-form #content-main > form > div {
   min-width: 0;
 }
 
-body.app-projects.model-project.change-form #content-main > form > #images-group {
+body.app-projects.model-project.change-form #content-main > form > .sn-project-assets-inline {
   grid-column: 1 / -1;
   margin-top: 8px;
 }
@@ -607,10 +607,8 @@ body.app-projects.model-project.change-form #content-main > form .submit-row {
   width: 170px;
 }
 
-.inline-group.sn-inline-card td.field-src input,
-.inline-group.sn-inline-card td.field-alt input {
-  min-width: 0;
-  width: 100%;
+.inline-group.sn-inline-card td.field-asset {
+  min-width: 320px;
 }
 
 .inline-group.sn-inline-card td.field-open_source a {
@@ -624,7 +622,7 @@ body.app-projects.model-project.change-form #content-main > form .submit-row {
 
   body.app-projects.model-project.change-form #content-main > form > div,
   body.app-projects.model-project.change-form #content-main > form > .sn-project-live-preview,
-  body.app-projects.model-project.change-form #content-main > form > #images-group {
+  body.app-projects.model-project.change-form #content-main > form > .sn-project-assets-inline {
     grid-column: 1;
     grid-row: auto;
   }

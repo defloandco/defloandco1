@@ -14,7 +14,7 @@ from typing import Optional
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 
-from projects.models import ProjectImage
+from projects.models import ProjectAsset
 
 
 def _safe_slug(value: str, fallback: str) -> str:
@@ -36,12 +36,12 @@ def _infer_extension(url: str, content_type: str | None) -> str:
     return ".jpg"
 
 
-def _filename_for_image(image: ProjectImage, source_url: str, content_type: str | None) -> str:
-    project_slug = _safe_slug(image.project.slug, f"project-{image.project_id}")
-    basename = posixpath.basename(urllib.parse.urlparse(source_url).path) or f"image-{image.id}"
-    stem = _safe_slug(os.path.splitext(basename)[0], f"image-{image.id}")
+def _filename_for_asset(project_asset: ProjectAsset, source_url: str, content_type: str | None) -> str:
+    project_slug = _safe_slug(project_asset.project.slug, f"project-{project_asset.project_id}")
+    basename = posixpath.basename(urllib.parse.urlparse(source_url).path) or f"asset-{project_asset.id}"
+    stem = _safe_slug(os.path.splitext(basename)[0], f"asset-{project_asset.id}")
     ext = _infer_extension(source_url, content_type)
-    return f"{project_slug}-{image.id}-{stem}{ext}"
+    return f"{project_slug}-{project_asset.id}-{stem}{ext}"
 
 
 def _candidate_urls(source_url: str) -> list[str]:
@@ -92,7 +92,7 @@ def _download_with_curl(source_url: str, timeout: int) -> tuple[bytes, str | Non
 
 class Command(BaseCommand):
     help = (
-        "Download external ProjectImage URLs into local media storage, attach to file field, "
+        "Download external project-asset URLs into local media storage, attach to file field, "
         "and optionally clear src to remove hotlink dependencies."
     )
 
@@ -132,31 +132,41 @@ class Command(BaseCommand):
         limit: int = options["limit"]
         dry_run: bool = options["dry_run"]
 
-        queryset = ProjectImage.objects.select_related("project").order_by("project_id", "sort_order", "id")
+        queryset = ProjectAsset.objects.select_related("project", "asset").order_by("project_id", "sort_order", "id")
 
         processed = 0
         downloaded = 0
         skipped = 0
         failed = 0
 
-        for image in queryset:
+        for project_asset in queryset:
             if limit and processed >= limit:
                 break
 
             processed += 1
 
-            if not image.src:
+            if not project_asset.asset_id:
                 skipped += 1
-                self.stdout.write(f"[skip:{image.id}] no src URL")
+                self.stdout.write(f"[skip:{project_asset.id}] no linked asset")
                 continue
 
-            if image.file and not overwrite:
+            if project_asset.asset.asset_type != "image":
                 skipped += 1
-                self.stdout.write(f"[skip:{image.id}] already has file")
+                self.stdout.write(f"[skip:{project_asset.id}] non-image asset")
                 continue
 
-            source_url = image.src
-            self.stdout.write(f"[fetch:{image.id}] {source_url}")
+            if not project_asset.asset.src:
+                skipped += 1
+                self.stdout.write(f"[skip:{project_asset.id}] no src URL")
+                continue
+
+            if project_asset.asset.file and not overwrite:
+                skipped += 1
+                self.stdout.write(f"[skip:{project_asset.id}] already has file")
+                continue
+
+            source_url = project_asset.asset.src
+            self.stdout.write(f"[fetch:{project_asset.id}] {source_url}")
 
             if dry_run:
                 downloaded += 1
@@ -198,27 +208,27 @@ class Command(BaseCommand):
 
             if selected_url is None:
                 failed += 1
-                self.stdout.write(self.style.ERROR(f"[fail:{image.id}] {last_error or 'download failed'}"))
+                self.stdout.write(self.style.ERROR(f"[fail:{project_asset.id}] {last_error or 'download failed'}"))
                 continue
 
             if not content:
                 failed += 1
-                self.stdout.write(self.style.ERROR(f"[fail:{image.id}] empty response body"))
+                self.stdout.write(self.style.ERROR(f"[fail:{project_asset.id}] empty response body"))
                 continue
 
-            filename = _filename_for_image(image, selected_url, content_type)
-            image.file.save(filename, ContentFile(content), save=False)
+            filename = _filename_for_asset(project_asset, selected_url, content_type)
+            project_asset.asset.file.save(filename, ContentFile(content), save=False)
             if not keep_src:
-                image.src = ""
+                project_asset.asset.src = ""
             try:
-                image.save(update_fields=["file", "src"] if not keep_src else ["file"])
+                project_asset.asset.save(update_fields=["file", "src"] if not keep_src else ["file"])
             except Exception as exc:  # pragma: no cover - defensive guard for long-running import
                 failed += 1
-                self.stdout.write(self.style.ERROR(f"[fail:{image.id}] save error: {exc}"))
+                self.stdout.write(self.style.ERROR(f"[fail:{project_asset.id}] save error: {exc}"))
                 continue
 
             downloaded += 1
-            self.stdout.write(self.style.SUCCESS(f"[ok:{image.id}] saved -> {image.file.name}"))
+            self.stdout.write(self.style.SUCCESS(f"[ok:{project_asset.id}] saved -> {project_asset.asset.file.name}"))
 
         self.stdout.write("")
         self.stdout.write(

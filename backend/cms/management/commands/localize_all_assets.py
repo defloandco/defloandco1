@@ -18,7 +18,7 @@ from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand
 
 from blog.models import BlogPost
-from projects.models import Project, ProjectImage
+from projects.models import Project, ProjectAsset
 
 
 def _safe_slug(value: str, fallback: str) -> str:
@@ -121,7 +121,7 @@ def _download_url(source_url: str, timeout: int) -> tuple[str, bytes, Optional[s
 
 class Command(BaseCommand):
     help = (
-        "Localize all external content assets into local media: project hero/gallery and "
+        "Localize all external content assets into local media: project hero/project assets and "
         "blog hero/gallery/content-section src fields."
     )
 
@@ -138,8 +138,8 @@ class Command(BaseCommand):
         summary = {
             "project_hero_ok": 0,
             "project_hero_fail": 0,
-            "project_image_ok": 0,
-            "project_image_fail": 0,
+            "project_asset_ok": 0,
+            "project_asset_fail": 0,
             "blog_hero_ok": 0,
             "blog_hero_fail": 0,
             "blog_json_ok": 0,
@@ -148,7 +148,7 @@ class Command(BaseCommand):
         }
 
         self._localize_project_heroes(timeout, dry_run, overwrite, summary)
-        self._localize_project_images(timeout, dry_run, overwrite, summary)
+        self._localize_project_assets(timeout, dry_run, overwrite, summary)
         self._localize_blog_heroes(timeout, dry_run, overwrite, summary)
         self._localize_blog_json(timeout, dry_run, overwrite, summary)
 
@@ -185,34 +185,42 @@ class Command(BaseCommand):
             summary["project_hero_ok"] += 1
             self.stdout.write(self.style.SUCCESS(f"  ok -> {project.hero_file.name}"))
 
-    def _localize_project_images(self, timeout: int, dry_run: bool, overwrite: bool, summary: dict):
-        for image in ProjectImage.objects.select_related("project").order_by("id"):
-            if not image.src:
+    def _localize_project_assets(self, timeout: int, dry_run: bool, overwrite: bool, summary: dict):
+        for project_asset in ProjectAsset.objects.select_related("project", "asset").order_by("id"):
+            if not project_asset.asset_id:
                 summary["skip"] += 1
                 continue
-            if image.file and not overwrite:
+
+            asset = project_asset.asset
+            if asset.asset_type != "image":
                 summary["skip"] += 1
                 continue
-            self.stdout.write(f"[project-image:{image.id}] {image.src}")
+            if not asset.src:
+                summary["skip"] += 1
+                continue
+            if asset.file and not overwrite:
+                summary["skip"] += 1
+                continue
+            self.stdout.write(f"[project-asset:{project_asset.id}] {asset.src}")
             try:
-                selected_url, content, content_type = _download_url(image.src, timeout)
+                selected_url, content, content_type = _download_url(asset.src, timeout)
             except Exception as exc:
-                summary["project_image_fail"] += 1
+                summary["project_asset_fail"] += 1
                 self.stdout.write(self.style.ERROR(f"  fail: {exc}"))
                 continue
 
             if dry_run:
-                summary["project_image_ok"] += 1
+                summary["project_asset_ok"] += 1
                 continue
 
             ext = _infer_extension(selected_url, content_type)
-            project_slug = _safe_slug(image.project.slug, f"project-{image.project_id}")
-            filename = f"{project_slug}-{image.id}{ext}"
-            image.file.save(filename, ContentFile(content), save=False)
-            image.src = ""
-            image.save(update_fields=["file", "src"])
-            summary["project_image_ok"] += 1
-            self.stdout.write(self.style.SUCCESS(f"  ok -> {image.file.name}"))
+            project_slug = _safe_slug(project_asset.project.slug, f"project-{project_asset.project_id}")
+            filename = f"{project_slug}-{project_asset.id}{ext}"
+            asset.file.save(filename, ContentFile(content), save=False)
+            asset.src = ""
+            asset.save(update_fields=["file", "src"])
+            summary["project_asset_ok"] += 1
+            self.stdout.write(self.style.SUCCESS(f"  ok -> {asset.file.name}"))
 
     def _localize_blog_heroes(self, timeout: int, dry_run: bool, overwrite: bool, summary: dict):
         for post in BlogPost.objects.order_by("id"):

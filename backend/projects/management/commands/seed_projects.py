@@ -4,11 +4,12 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from projects.models import Project, ProjectImage
+from cms.models import Asset
+from projects.models import Project, ProjectAsset
 
 
 class Command(BaseCommand):
-    help = "Seed Project and ProjectImage records from seed_projects.json"
+    help = "Seed Project and ProjectAsset records from seed_projects.json"
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -48,19 +49,37 @@ class Command(BaseCommand):
                 project = self._upsert_project(slug=slug, data=data, display_order=index)
                 slug_to_record[slug] = project
 
-                ProjectImage.objects.filter(project=project).delete()
+                stale_asset_ids = list(
+                    ProjectAsset.objects.filter(project=project).values_list("asset_id", flat=True)
+                )
+                ProjectAsset.objects.filter(project=project).delete()
+                if stale_asset_ids:
+                    Asset.objects.filter(id__in=stale_asset_ids, project_links__isnull=True).delete()
                 gallery = data.get("gallery") or []
-                ProjectImage.objects.bulk_create(
-                    [
-                        ProjectImage(
+                project_assets = []
+                for image_index, item in enumerate(gallery):
+                    if not isinstance(item, dict) or not str(item.get("src", "")).strip():
+                        continue
+                    asset = Asset.objects.create(
+                        asset_type=Asset.AssetType.IMAGE,
+                        src=str(item.get("src", "")).strip(),
+                        alt_text=str(item.get("alt", "")).strip(),
+                        title=f"{project.title} gallery {image_index + 1}",
+                        tags=f"project:{project.slug}",
+                    )
+                    project_assets.append(
+                        ProjectAsset(
                             project=project,
-                            src=str(item.get("src", "")).strip(),
-                            alt=str(item.get("alt", "")).strip(),
+                            asset=asset,
                             sort_order=image_index,
                             is_full_width=bool(item.get("isFullWidth", False)),
                         )
-                        for image_index, item in enumerate(gallery)
-                        if isinstance(item, dict) and str(item.get("src", "")).strip()
+                    )
+
+                ProjectAsset.objects.bulk_create(
+                    [
+                        project_asset
+                        for project_asset in project_assets
                     ]
                 )
 

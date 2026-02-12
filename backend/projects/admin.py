@@ -2,33 +2,45 @@ from django.contrib import admin
 from django.db.models import Count
 from django.utils.html import format_html
 
-from .models import Project, ProjectImage
+from cms.models import Asset
+
+from .models import Project, ProjectAsset
 
 
-class ProjectImageInline(admin.TabularInline):
-    model = ProjectImage
+class ProjectAssetInline(admin.TabularInline):
+    model = ProjectAsset
     extra = 0
-    fields = ("sort_order", "preview", "file", "src", "alt", "is_full_width", "open_source")
+    fields = ("sort_order", "preview", "asset", "asset_type", "is_full_width", "open_source")
     readonly_fields = ("preview", "open_source")
     ordering = ("sort_order", "id")
-    classes = ("sn-inline-card",)
-    verbose_name_plural = "Project Images"
+    classes = ("sn-inline-card", "sn-project-assets-inline")
+    autocomplete_fields = ("asset",)
+    verbose_name = "Project Asset"
+    verbose_name_plural = "Project Assets"
 
     @admin.display(description="Preview")
-    def preview(self, obj: ProjectImage) -> str:
+    def preview(self, obj: ProjectAsset) -> str:
         if not obj.pk:
             return "Save row to preview"
         resolved_src = obj.resolved_src
         if not resolved_src:
-            return "Add file or URL"
+            return "Add/select asset"
+        if obj.asset and obj.asset.asset_type != Asset.AssetType.IMAGE:
+            return format_html('<a href="{}" target="_blank" rel="noopener noreferrer">Open</a>', resolved_src)
         return format_html(
             '<img src="{}" alt="{}" style="width:140px; height:88px; object-fit:cover; border-radius:8px; border:1px solid #334155;" />',
             resolved_src,
             obj.alt or "Project image preview",
         )
 
+    @admin.display(description="Type")
+    def asset_type(self, obj: ProjectAsset) -> str:
+        if not obj.asset_id:
+            return "-"
+        return obj.asset.get_asset_type_display()
+
     @admin.display(description="Open")
-    def open_source(self, obj: ProjectImage) -> str:
+    def open_source(self, obj: ProjectAsset) -> str:
         if not obj.pk:
             return "-"
         resolved_src = obj.resolved_src
@@ -49,7 +61,7 @@ class ProjectAdmin(admin.ModelAdmin):
         "slug",
         "is_published",
         "display_order",
-        "images_count",
+        "assets_count",
         "updated_at",
     )
     list_editable = ("is_published", "display_order")
@@ -60,7 +72,7 @@ class ProjectAdmin(admin.ModelAdmin):
     readonly_fields = ("created_at", "updated_at")
     autocomplete_fields = ("previous_project", "next_project")
     save_on_top = False
-    inlines = [ProjectImageInline]
+    inlines = [ProjectAssetInline]
     actions = ("mark_published", "mark_unpublished")
     fieldsets = (
         (
@@ -90,10 +102,10 @@ class ProjectAdmin(admin.ModelAdmin):
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
-        return queryset.annotate(_images_count=Count("images"))
+        return queryset.annotate(_images_count=Count("asset_links"))
 
-    @admin.display(description="Images")
-    def images_count(self, obj: Project) -> int:
+    @admin.display(description="Assets")
+    def assets_count(self, obj: Project) -> int:
         return obj._images_count
 
     @admin.action(description="Mark selected projects as published")
@@ -106,19 +118,23 @@ class ProjectAdmin(admin.ModelAdmin):
         del request
         queryset.update(is_published=False)
 
-@admin.register(ProjectImage)
-class ProjectImageAdmin(admin.ModelAdmin):
-    list_display = ("project", "sort_order", "is_full_width", "source_type", "src")
+@admin.register(ProjectAsset)
+class ProjectAssetAdmin(admin.ModelAdmin):
+    list_display = ("project", "asset", "sort_order", "is_full_width", "asset_type", "asset_url")
     list_editable = ("sort_order", "is_full_width")
-    list_filter = ("project", "is_full_width")
-    search_fields = ("project__title", "project__slug", "src", "alt")
+    list_filter = ("project", "is_full_width", "asset__asset_type")
+    search_fields = ("project__title", "project__slug", "asset__title", "asset__src", "asset__alt_text")
     ordering = ("project__display_order", "sort_order", "id")
-    autocomplete_fields = ("project",)
+    autocomplete_fields = ("project", "asset")
 
-    @admin.display(description="Source")
-    def source_type(self, obj: ProjectImage) -> str:
-        if obj.file:
-            return "Upload"
-        if obj.src:
-            return "URL"
+    @admin.display(description="Type")
+    def asset_type(self, obj: ProjectAsset) -> str:
+        if obj.asset_id:
+            return obj.asset.get_asset_type_display()
+        return "Unset"
+
+    @admin.display(description="URL")
+    def asset_url(self, obj: ProjectAsset) -> str:
+        if obj.asset_id:
+            return obj.asset.resolved_src
         return "Unset"

@@ -4,7 +4,8 @@ from django.shortcuts import render
 from django.urls import reverse
 
 from blog.models import BlogPost
-from projects.models import Project, ProjectImage
+from cms.models import Asset
+from projects.models import Project
 
 
 def _admin_context(request, title: str) -> dict:
@@ -32,11 +33,11 @@ def content_hub(request):
             "add_url": reverse("admin:projects_project_add"),
         },
         {
-            "name": "Project Images",
-            "count": ProjectImage.objects.count(),
-            "description": "Manage project gallery assets, ordering, and full-width flags.",
-            "view_url": reverse("admin:projects_projectimage_changelist"),
-            "add_url": reverse("admin:projects_projectimage_add"),
+            "name": "Assets",
+            "count": Asset.objects.count(),
+            "description": "Manage all static assets (images, video, docs) in one library.",
+            "view_url": reverse("admin:cms_asset_changelist"),
+            "add_url": reverse("admin:cms_asset_add"),
         },
     ]
     return render(request, "admin/content_hub.html", context)
