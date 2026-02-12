@@ -3,13 +3,23 @@ from django.http import Http404, JsonResponse
 from .models import Project
 
 
-def _project_payload(project: Project) -> dict:
+def _absolute_url(request, value: str) -> str:
+    if not value:
+        return ""
+    if value.startswith("http://") or value.startswith("https://"):
+        return value
+    if value.startswith("/"):
+        return request.build_absolute_uri(value)
+    return value
+
+
+def _project_payload(request, project: Project) -> dict:
     return {
         "slug": project.slug,
         "title": project.title,
         "subtitle": project.subtitle,
         "hero": {
-            "src": project.hero_src,
+            "src": _absolute_url(request, project.resolved_hero_src),
             "alt": project.hero_alt,
         },
         "overviewTitle": project.overview_title,
@@ -27,7 +37,7 @@ def _project_payload(project: Project) -> dict:
         ],
         "gallery": [
             {
-                "src": image.src,
+                "src": _absolute_url(request, image.resolved_src),
                 "alt": image.alt,
                 "isFullWidth": image.is_full_width,
             }
@@ -55,7 +65,7 @@ def project_list_api(_: object) -> JsonResponse:
                     "title": project.title,
                     "subtitle": project.subtitle,
                     "hero": {
-                        "src": project.hero_src,
+                        "src": _absolute_url(_, project.resolved_hero_src),
                         "alt": project.hero_alt,
                     },
                 }
@@ -65,7 +75,7 @@ def project_list_api(_: object) -> JsonResponse:
     )
 
 
-def project_detail_api(_: object, slug: str) -> JsonResponse:
+def project_detail_api(request, slug: str) -> JsonResponse:
     try:
         project = (
             Project.objects.filter(is_published=True)
@@ -76,4 +86,4 @@ def project_detail_api(_: object, slug: str) -> JsonResponse:
     except Project.DoesNotExist as exc:
         raise Http404("Project not found") from exc
 
-    return JsonResponse(_project_payload(project))
+    return JsonResponse(_project_payload(request, project))

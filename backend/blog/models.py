@@ -6,7 +6,8 @@ class BlogPost(models.Model):
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255, blank=True)
 
-    hero_src = models.URLField(max_length=1000)
+    hero_src = models.URLField(max_length=1000, blank=True)
+    hero_file = models.ImageField(upload_to="blog/heroes/", blank=True)
     hero_alt = models.CharField(max_length=255, blank=True)
 
     excerpt = models.TextField(blank=True)
@@ -30,3 +31,9 @@ class BlogPost(models.Model):
 
     def __str__(self) -> str:
         return f"{self.title} ({self.slug})"
+
+    @property
+    def resolved_hero_src(self) -> str:
+        if self.hero_file:
+            return self.hero_file.url
+        return self.hero_src

@@ -25,7 +25,7 @@ out/
 .DS_Store
 *.pem
 .vscode/
-work/
+work/*
 
 # debug
 npm-debug.log*

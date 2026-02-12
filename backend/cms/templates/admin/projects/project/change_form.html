@@ -1,0 +1,29 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+
+{% block content_title %}
+<div class="sn-project-editor-head">
+  <div>
+    <h1 class="sn-project-editor-title">{% if original %}Edit Project{% else %}Create Project{% endif %}</h1>
+    <p class="sn-project-editor-subtitle">
+      Modern content workflow for project pages. Prioritize hero fields and gallery images first, then finalize details and navigation.
+    </p>
+  </div>
+  <div class="sn-project-editor-badges">
+    {% if original %}
+      <span class="sn-project-badge">Slug: {{ original.slug }}</span>
+      <span class="sn-project-badge">Updated: {{ original.updated_at|date:"Y-m-d H:i" }}</span>
+    {% else %}
+      <span class="sn-project-badge">New Draft</span>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block after_field_sets %}
+<div class="sn-project-editor-note">
+  <strong>Image workflow:</strong>
+  Upload files directly or use external URLs in <em>Project Images</em>, sort with <em>sort order</em>, and toggle <em>is full width</em> for featured gallery rows.
+</div>
+{{ block.super }}
+{% endblock %}

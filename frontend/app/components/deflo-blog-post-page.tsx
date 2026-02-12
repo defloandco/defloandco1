@@ -45,6 +45,55 @@ const navItems: (NavDropdownItem | NavDirectItem)[] = [
 const socialTop = ["Pinterest", "Facebook", "Instagram", "Houzz"];
 const socialBottom = ["Careers", "Press", "Newsletter", "Chronicles"];
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function renderInlineMarkdown(text: string): string {
+  let html = escapeHtml(text);
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return html;
+}
+
+function renderMarkdownBlock(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return "";
+  }
+
+  const fenced = trimmed.match(/^```([\s\S]*?)```$/);
+  if (fenced) {
+    return `<pre><code>${escapeHtml(fenced[1].trim())}</code></pre>`;
+  }
+
+  const lines = trimmed.split(/\r?\n/).map((line) => line.replace(/\s+$/, ""));
+
+  if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
+    const items = lines.map((line) => `<li>${renderInlineMarkdown(line.replace(/^[-*]\s+/, ""))}</li>`).join("");
+    return `<ul>${items}</ul>`;
+  }
+
+  if (lines.length && lines.every((line) => /^\d+\.\s+/.test(line))) {
+    const items = lines.map((line) => `<li>${renderInlineMarkdown(line.replace(/^\d+\.\s+/, ""))}</li>`).join("");
+    return `<ol>${items}</ol>`;
+  }
+
+  if (lines.length && lines.every((line) => /^>\s?/.test(line))) {
+    const quote = lines.map((line) => line.replace(/^>\s?/, "")).join("\n");
+    return `<blockquote>${renderInlineMarkdown(quote).replaceAll("\n", "<br />")}</blockquote>`;
+  }
+
+  return `<p>${renderInlineMarkdown(trimmed).replaceAll("\n", "<br />")}</p>`;
+}
+
 function isDropdownItem(item: NavDropdownItem | NavDirectItem): item is NavDropdownItem {
   return "links" in item;
 }
@@ -243,10 +292,12 @@ export default function DefloBlogPostPage({ post }: { post: BlogRecord }) {
                 <h2 className="font-display mb-6 text-4xl text-[#2c2c2c] md:text-5xl">{section.heading}</h2>
               ) : null}
               <div className="space-y-6">
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="text-lg leading-8 text-[#5f5f5f]">
-                    {paragraph}
-                  </p>
+                {section.paragraphs.map((paragraph, index) => (
+                  <div
+                    key={`${post.slug}-${section.heading}-${index}`}
+                    className="[&>blockquote]:border-l-2 [&>blockquote]:border-[#d7cabc] [&>blockquote]:pl-4 [&>blockquote]:text-[#6b5c52] [&>code]:rounded [&>code]:bg-[#f4f1ed] [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:text-[0.92em] [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:text-lg [&>ol]:leading-8 [&>ol]:text-[#5f5f5f] [&>p]:text-lg [&>p]:leading-8 [&>p]:text-[#5f5f5f] [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:bg-[#2c2c2c] [&>pre]:p-4 [&>pre]:text-[#f5f5f0] [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:text-lg [&>ul]:leading-8 [&>ul]:text-[#5f5f5f] [&_a]:text-[#8a5648] [&_a]:underline [&_a]:underline-offset-2"
+                    dangerouslySetInnerHTML={{ __html: renderMarkdownBlock(paragraph) }}
+                  />
                 ))}
               </div>
             </article>

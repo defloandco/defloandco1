@@ -3,7 +3,31 @@ from django.http import Http404, JsonResponse
 from .models import BlogPost
 
 
-def _post_payload(post: BlogPost) -> dict:
+def _absolute_url(request, value: str) -> str:
+    if not value:
+        return ""
+    if value.startswith("http://") or value.startswith("https://"):
+        return value
+    if value.startswith("/"):
+        return request.build_absolute_uri(value)
+    return value
+
+
+def _normalize_media_urls(request, value):
+    if isinstance(value, list):
+        return [_normalize_media_urls(request, item) for item in value]
+    if isinstance(value, dict):
+        normalized = {}
+        for key, item in value.items():
+            if key == "src" and isinstance(item, str):
+                normalized[key] = _absolute_url(request, item)
+            else:
+                normalized[key] = _normalize_media_urls(request, item)
+        return normalized
+    return value
+
+
+def _post_payload(request, post: BlogPost) -> dict:
     published_date = post.published_date.isoformat() if post.published_date else ""
     all_posts = list(BlogPost.objects.filter(is_published=True).order_by("display_order", "-published_date", "title"))
     current_index = next((i for i, item in enumerate(all_posts) if item.id == post.id), -1)
@@ -16,12 +40,12 @@ def _post_payload(post: BlogPost) -> dict:
         "title": post.title,
         "subtitle": post.subtitle,
         "hero": {
-            "src": post.hero_src,
+            "src": _absolute_url(request, post.resolved_hero_src),
             "alt": post.hero_alt,
         },
         "excerpt": post.excerpt,
-        "contentSections": post.content_sections,
-        "gallery": post.gallery,
+        "contentSections": _normalize_media_urls(request, post.content_sections),
+        "gallery": _normalize_media_urls(request, post.gallery),
         "publishedDate": published_date,
         "publishedLabel": post.published_label,
         "category": post.category,
@@ -34,7 +58,7 @@ def _post_payload(post: BlogPost) -> dict:
     }
 
 
-def blog_list_api(_: object) -> JsonResponse:
+def blog_list_api(request) -> JsonResponse:
     posts = BlogPost.objects.filter(is_published=True).order_by("display_order", "-published_date", "title")
     return JsonResponse(
         {
@@ -43,7 +67,7 @@ def blog_list_api(_: object) -> JsonResponse:
                     "slug": post.slug,
                     "title": post.title,
                     "subtitle": post.subtitle,
-                    "hero": {"src": post.hero_src, "alt": post.hero_alt},
+                    "hero": {"src": _absolute_url(request, post.resolved_hero_src), "alt": post.hero_alt},
                     "excerpt": post.excerpt,
                     "publishedDate": post.published_date.isoformat() if post.published_date else "",
                     "publishedLabel": post.published_label,
@@ -57,10 +81,10 @@ def blog_list_api(_: object) -> JsonResponse:
     )
 
 
-def blog_detail_api(_: object, slug: str) -> JsonResponse:
+def blog_detail_api(request, slug: str) -> JsonResponse:
     try:
         post = BlogPost.objects.get(slug=slug, is_published=True)
     except BlogPost.DoesNotExist as exc:
         raise Http404("Post not found") from exc
 
-    return JsonResponse(_post_payload(post))
+    return JsonResponse(_post_payload(request, post))
