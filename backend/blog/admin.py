@@ -151,7 +151,8 @@ class BlogPostAdmin(admin.ModelAdmin):
             {"fields": ("title", "slug", "subtitle", "is_published", "is_featured", "display_order")},
         ),
         ("Hero", {"fields": ("hero_file", "hero_src", "hero_alt")}),
-        ("Article", {"fields": ("excerpt", "article_body", "gallery")}),
+        ("Article", {"fields": ("excerpt", "article_body")}),
+        ("Gallery", {"fields": ("gallery",)}),
         (
             "Publishing Metadata",
             {"fields": ("published_date", "published_label", "category", "author")},

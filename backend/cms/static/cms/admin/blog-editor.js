@@ -332,5 +332,31 @@
     renderPreview();
   }
 
-  document.addEventListener("DOMContentLoaded", initLivePreview);
+  function placeGalleryInlineBelowSplit() {
+    var form = document.querySelector("body.app-blog.model-blogpost.change-form #content-main > form");
+    if (!form) {
+      return;
+    }
+
+    var galleryField = form.querySelector(".field-gallery");
+    if (!galleryField) {
+      return;
+    }
+
+    var galleryFieldset = galleryField.closest("fieldset.module");
+    if (!galleryFieldset || galleryFieldset.parentElement === form) {
+      if (galleryFieldset) {
+        galleryFieldset.classList.add("sn-blog-gallery-fieldset");
+      }
+      return;
+    }
+
+    galleryFieldset.classList.add("sn-blog-gallery-fieldset");
+    form.appendChild(galleryFieldset);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    placeGalleryInlineBelowSplit();
+    initLivePreview();
+  });
 })();

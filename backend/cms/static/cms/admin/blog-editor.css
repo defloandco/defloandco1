@@ -76,6 +76,11 @@ body.app-blog.model-blogpost.change-form #content-main > form > .sn-blog-live-pr
   min-width: 0;
 }
 
+body.app-blog.model-blogpost.change-form #content-main > form > .sn-blog-gallery-fieldset {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
 .sn-blog-live-preview-page {
   margin: 0;
   border: 1px solid var(--sn-border);
@@ -415,7 +420,8 @@ body.app-blog.model-blogpost.change-form #content-main > form .submit-row {
   }
 
   body.app-blog.model-blogpost.change-form #content-main > form > div,
-  body.app-blog.model-blogpost.change-form #content-main > form > .sn-blog-live-preview {
+  body.app-blog.model-blogpost.change-form #content-main > form > .sn-blog-live-preview,
+  body.app-blog.model-blogpost.change-form #content-main > form > .sn-blog-gallery-fieldset {
     grid-column: 1;
     grid-row: auto;
   }
