@@ -1,5 +1,5 @@
 {% extends "admin/change_form.html" %}
-{% load i18n %}
+{% load i18n admin_urls %}
 
 {% block content_title %}
 <div class="sn-project-editor-head">
@@ -20,10 +20,84 @@
 </div>
 {% endblock %}
 
+{% block form_top %}
+<section id="sn-project-live-preview" class="sn-project-live-preview" data-preview-mode="dark" aria-label="Project Live Preview">
+  <header class="sn-project-preview-head">
+    <div>
+      <h2>Live Preview</h2>
+      <p>Updates as you edit hero, overview, details, and philosophy fields.</p>
+    </div>
+    <div class="sn-project-preview-mode-wrap">
+      <p class="sn-project-preview-mode-label">
+        Preview Mode:
+        <strong id="sn-project-preview-mode-title">dark_mode_preview</strong>
+      </p>
+      <div class="sn-project-preview-mode-toggle" role="group" aria-label="Project Preview Mode Toggle">
+        <button type="button" class="sn-project-preview-mode-btn is-active" data-project-preview-mode-btn="dark">Dark</button>
+        <button type="button" class="sn-project-preview-mode-btn" data-project-preview-mode-btn="site">Site</button>
+      </div>
+    </div>
+  </header>
+  <article class="sn-project-preview-shell">
+    <figure class="sn-project-preview-hero-wrap">
+      <div id="sn-project-preview-hero-placeholder" class="sn-project-preview-hero-placeholder">No hero image selected</div>
+      <img id="sn-project-preview-hero" class="sn-project-preview-hero" alt="Preview hero" />
+      <div class="sn-project-preview-hero-overlay">
+        <h3 id="sn-project-preview-title" class="sn-project-preview-title"></h3>
+        <p id="sn-project-preview-subtitle" class="sn-project-preview-subtitle"></p>
+      </div>
+    </figure>
+
+    <div class="sn-project-preview-overview-block">
+      <div class="sn-project-preview-overview-grid">
+        <section>
+          <h4 id="sn-project-preview-overview-title" class="sn-project-preview-overview-title"></h4>
+          <p id="sn-project-preview-overview-1" class="sn-project-preview-paragraph"></p>
+          <p id="sn-project-preview-overview-2" class="sn-project-preview-paragraph"></p>
+        </section>
+
+        <aside class="sn-project-preview-details">
+          <div><span>Location</span><strong id="sn-project-preview-location"></strong></div>
+          <div><span>Project Type</span><strong id="sn-project-preview-project-type"></strong></div>
+          <div><span>Built</span><strong id="sn-project-preview-built"></strong></div>
+          <div><span>Size</span><strong id="sn-project-preview-size"></strong></div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="sn-project-preview-gallery-band">
+      <h4 class="sn-project-preview-gallery-title">Gallery Snapshot</h4>
+      <div id="sn-project-preview-gallery" class="sn-project-preview-gallery"></div>
+    </section>
+
+    <section class="sn-project-preview-philosophy">
+      <div class="sn-project-preview-philosophy-inner">
+        <h4 id="sn-project-preview-philosophy-title"></h4>
+        <blockquote id="sn-project-preview-philosophy-quote"></blockquote>
+        <p id="sn-project-preview-philosophy-attribution"></p>
+      </div>
+    </section>
+  </article>
+</section>
+{{ block.super }}
+{% endblock %}
+
 {% block after_field_sets %}
 <div class="sn-project-editor-note">
   <strong>Image workflow:</strong>
   Upload files directly or use external URLs in <em>Project Images</em>, sort with <em>sort order</em>, and toggle <em>is full width</em> for featured gallery rows.
 </div>
 {{ block.super }}
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+<div class="submit-row">
+  <input type="submit" value="{% translate 'Save' %}" class="default" name="_save">
+  {% url opts|admin_urlname:'changelist' as changelist_url %}
+  <a href="{% add_preserved_filters changelist_url %}" class="closelink">{% translate 'Close' %}</a>
+  {% if show_delete_link and original %}
+    {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
+    <a href="{% add_preserved_filters delete_url %}" class="deletelink">{% translate "Delete" %}</a>
+  {% endif %}
+</div>
 {% endblock %}

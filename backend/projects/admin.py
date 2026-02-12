@@ -59,7 +59,7 @@ class ProjectAdmin(admin.ModelAdmin):
     ordering = ("display_order", "title")
     readonly_fields = ("created_at", "updated_at")
     autocomplete_fields = ("previous_project", "next_project")
-    save_on_top = True
+    save_on_top = False
     inlines = [ProjectImageInline]
     actions = ("mark_published", "mark_unpublished")
     fieldsets = (
