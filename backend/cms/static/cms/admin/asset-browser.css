@@ -2,6 +2,66 @@
   display: none;
 }
 
+.app-cms.model-asset.change-list .object-tools {
+  position: fixed;
+  right: 22px;
+  bottom: 38px;
+  z-index: 40;
+  display: block;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.app-cms.model-asset.change-list .object-tools li {
+  margin: 0;
+}
+
+.app-cms.model-asset.change-list .object-tools a,
+.app-cms.model-asset.change-list .object-tools .addlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%);
+  color: #ecfeff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 14px 26px rgba(2, 6, 23, 0.45);
+  transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+
+.app-cms.model-asset.change-list .object-tools a::before,
+.app-cms.model-asset.change-list .object-tools .addlink::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.28);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.app-cms.model-asset.change-list .object-tools a:hover,
+.app-cms.model-asset.change-list .object-tools .addlink:hover {
+  box-shadow: 0 16px 30px rgba(2, 6, 23, 0.52);
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.app-cms.model-asset.change-list .object-tools a:focus-visible,
+.app-cms.model-asset.change-list .object-tools .addlink:focus-visible {
+  outline: 2px solid var(--sn-accent);
+  outline-offset: 2px;
+}
+
 .sn-asset-browser-head {
   display: flex;
   align-items: flex-start;
@@ -32,6 +92,74 @@
 .sn-asset-browser-tools {
   display: inline-flex;
   gap: 8px;
+}
+
+.sn-asset-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--sn-border);
+  border-radius: 12px;
+  background: var(--sn-panel);
+}
+
+.sn-filter-dropdown-wrap {
+  padding: 8px 4px 10px;
+}
+
+.sn-filter-dropdown-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--sn-subtle);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sn-filter-dropdown {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--sn-border);
+  border-radius: 8px;
+  background: var(--sn-panel-2);
+  color: var(--sn-text);
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+.sn-asset-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 230px;
+}
+
+.sn-asset-filter-field span {
+  font-size: 11px;
+  color: var(--sn-subtle);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sn-asset-filter-field select {
+  min-height: 36px;
+  border: 1px solid var(--sn-border);
+  border-radius: 8px;
+  background: var(--sn-panel-2);
+  color: var(--sn-text);
+  padding: 6px 10px;
+}
+
+.sn-asset-filter-apply {
+  border: 1px solid var(--sn-border);
+  border-radius: 9px;
+  background: var(--sn-panel-2);
+  color: var(--sn-text);
+  padding: 8px 12px;
+  cursor: pointer;
 }
 
 .sn-asset-view-btn {
@@ -155,6 +283,7 @@
 .sn-asset-actions {
   margin-top: auto;
   display: flex;
+  align-items: center;
   gap: 8px;
   padding: 10px 12px 12px;
 }
@@ -167,8 +296,22 @@
   padding: 6px 10px;
 }
 
-.sn-asset-action-primary {
+.sn-asset-actions .sn-asset-action-primary {
+  margin-right: auto;
   border-color: var(--sn-accent);
+}
+
+.sn-asset-actions .sn-asset-action-danger {
+  margin-left: auto;
+  border-color: #7f1d1d !important;
+  background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 100%) !important;
+  color: #fee2e2 !important;
+}
+
+.sn-asset-actions .sn-asset-action-danger:hover {
+  border-color: #991b1b !important;
+  background: linear-gradient(90deg, #6b1212 0%, #7f1d1d 100%) !important;
+  color: #ffffff !important;
 }
 
 .sn-asset-empty {
@@ -207,8 +350,22 @@
 }
 
 @media (max-width: 900px) {
+  .app-cms.model-asset.change-list .object-tools {
+    right: 12px;
+    bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  }
+
+  .app-cms.model-asset.change-list .object-tools a,
+  .app-cms.model-asset.change-list .object-tools .addlink {
+    padding: 9px 13px;
+  }
+
   .sn-asset-browser-head {
     flex-direction: column;
+  }
+
+  .sn-asset-filter-field {
+    min-width: 100%;
   }
 
   .sn-asset-browser[data-view="list"] .sn-asset-card {

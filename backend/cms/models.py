@@ -1,3 +1,5 @@
+import re
+
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -41,3 +43,25 @@ class Asset(models.Model):
         if self.file:
             return self.file.url
         return self.src
+
+    @property
+    def blog_slugs_from_tags(self) -> list[str]:
+        if not self.tags:
+            return []
+
+        slugs: list[str] = []
+        for raw in self.tags.split(","):
+            value = raw.strip().lower()
+            if value.startswith("blog:"):
+                slug = value.split(":", 1)[1].strip()
+                if slug and slug not in slugs:
+                    slugs.append(slug)
+        return slugs
+
+    @property
+    def blog_labels_from_tags(self) -> list[str]:
+        labels: list[str] = []
+        for slug in self.blog_slugs_from_tags:
+            label = re.sub(r"[-_]+", " ", slug).strip().title()
+            labels.append(label or slug)
+        return labels

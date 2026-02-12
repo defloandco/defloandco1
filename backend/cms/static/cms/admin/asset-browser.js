@@ -49,6 +49,31 @@
         applyView(button.getAttribute("data-sn-asset-view"));
       });
     });
+
+    var sidebarFilterSelects = document.querySelectorAll("[data-sn-sidebar-filter-select]");
+    sidebarFilterSelects.forEach(function (selectEl) {
+      selectEl.addEventListener("change", function () {
+        var target = selectEl.value || "";
+        if (target) {
+          window.location.assign(target);
+        }
+      });
+    });
+
+    var deleteButtons = document.querySelectorAll("[data-sn-delete-url]");
+    deleteButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var target = button.getAttribute("data-sn-delete-url");
+        var label = button.getAttribute("data-sn-delete-label") || "this asset";
+        if (!target) {
+          return;
+        }
+        var ok = window.confirm('Delete "' + label + '"?');
+        if (ok) {
+          window.location.assign(target);
+        }
+      });
+    });
   }
 
   document.addEventListener("DOMContentLoaded", initAssetBrowserView);
