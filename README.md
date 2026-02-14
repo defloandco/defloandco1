@@ -108,6 +108,52 @@ Create admin user:
 make superuser
 ```
 
+## Run With Docker
+
+Build and run both services with Docker Compose:
+
+```bash
+make docker-up
+```
+
+Compose reads local defaults from the root `.env` file. A committed
+template is available at `.env.example`.
+
+Or with raw Docker commands:
+
+```bash
+docker compose up --build
+```
+
+Endpoints:
+
+- Frontend (via Nginx): `http://localhost:8080`
+- Backend API (via Nginx): `http://localhost:8080/api/`
+- Admin (via Nginx): `http://localhost:8080/admin/`
+
+Note: in Docker mode, only the Nginx service publishes a host port. The
+`frontend` and `backend` services stay internal to the Compose network.
+Backend data persistence is provided by the named Docker volume
+`backend_data` (SQLite DB + uploaded media).
+Local seed assets live under `backend/seed_media`; this folder is not mounted
+into Compose containers.
+
+To bind Nginx to a different host port (for example `80`), set
+`NGINX_HOST_PORT`:
+
+```bash
+NGINX_HOST_PORT=80 docker compose up --build
+```
+
+Local non-Docker backend development is unchanged: `make run-backend`
+still runs Django `manage.py runserver`.
+
+Stop containers:
+
+```bash
+make docker-down
+```
+
 ## Backend API Integration in Frontend
 
 The frontend uses backend content when this environment variable is set:

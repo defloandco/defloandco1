@@ -1,4 +1,4 @@
-.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser create-superuser reset-db build lint clean
+.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser create-superuser reset-db build lint clean docker-build docker-up docker-down docker-logs
 
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
@@ -29,6 +29,12 @@ help:
 	@echo "  make build                - Build frontend for production"
 	@echo "  make lint                 - Run frontend linter"
 	@echo "  make clean                - Remove build artifacts and cache"
+	@echo ""
+	@echo "Docker:"
+	@echo "  make docker-build         - Build frontend and backend Docker images"
+	@echo "  make docker-up            - Start containers via docker compose"
+	@echo "  make docker-down          - Stop and remove docker compose containers"
+	@echo "  make docker-logs          - Stream docker compose logs"
 
 # ============================================================================
 # INSTALLATION
@@ -95,3 +101,19 @@ clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 	find . -type f -name "*.pyc" -delete
 	@echo "Clean complete."
+
+# ============================================================================
+# DOCKER
+# ============================================================================
+
+docker-build:
+	docker compose build
+
+docker-up:
+	docker compose up --build
+
+docker-down:
+	docker compose down
+
+docker-logs:
+	docker compose logs -f
