@@ -11,7 +11,7 @@ class ProjectAssetInline(admin.TabularInline):
     model = ProjectAsset
     extra = 0
     fields = ("sort_order", "preview", "asset", "asset_type", "is_full_width", "open_source")
-    readonly_fields = ("preview", "open_source")
+    readonly_fields = ("preview", "asset_type", "open_source")
     ordering = ("sort_order", "id")
     classes = ("sn-inline-card", "sn-project-assets-inline")
     autocomplete_fields = ("asset",)
