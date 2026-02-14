@@ -1,6 +1,6 @@
 # Frontend
 
-Frontend app for the Sarah Next portfolio rebuild.
+Frontend app for the Deflo & Co portfolio rebuild.
 
 Use the root README for full project setup and architecture details:
 

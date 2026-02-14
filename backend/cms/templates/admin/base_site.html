@@ -1,13 +1,14 @@
 {% extends "admin/base.html" %}
 {% load i18n %}
 
-{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Sarah Next CMS{% endblock %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Deflo & Co CMS{% endblock %}
 
 {% block extrahead %}
 {{ block.super }}
+{% if user.is_authenticated %}
 <script>
   (function () {
-    var KEY = "sarah_next_admin_prefs_v1";
+    var KEY = "deflo_and_co_admin_prefs_v1";
     var defaults = {
       theme: "dark",
       density: "comfortable"
@@ -126,10 +127,12 @@
     });
   })();
 </script>
+{% endif %}
 {% endblock %}
 
 {% block extrastyle %}
 {{ block.super }}
+{% if user.is_authenticated %}
 <style>
   :root {
     --sn-bg: #0b1220;
@@ -545,11 +548,13 @@
     padding-bottom: 6px;
   }
 </style>
+{% endif %}
 {% endblock %}
 
 {% block branding %}
+{% if user.is_authenticated %}
 <div id="site-name">
-  <a href="{% url 'admin:index' %}">Sarah Next CMS</a>
+  <a href="{% url 'admin:index' %}">Deflo & Co CMS</a>
 </div>
 <nav class="sn-topnav" aria-label="Primary admin navigation">
   <ul class="sn-topnav-list">
@@ -582,9 +587,19 @@
     </li>
   </ul>
 </nav>
+{% else %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a>
+</h1>
+{% include "admin/color_theme_toggle.html" %}
+{% endif %}
 {% endblock %}
 
-{% block usertools %}{% endblock %}
+{% block usertools %}
+{% if not user.is_authenticated %}
+{{ block.super }}
+{% endif %}
+{% endblock %}
 
 {% block nav-global %}
 {{ block.super }}

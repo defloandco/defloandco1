@@ -8,7 +8,7 @@ BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
 # ============================================================================
 
 help:
-	@echo "Sarah Next - Monorepo Development Commands"
+	@echo "Deflo & Co - Monorepo Development Commands"
 	@echo ""
 	@echo "Installation:"
 	@echo "  make install              - Install all dependencies (frontend + backend)"

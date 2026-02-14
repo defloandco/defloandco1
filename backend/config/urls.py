@@ -6,8 +6,8 @@ from django.urls import include, path
 
 from cms.admin_views import automation_hub, content_hub, settings_hub
 
-admin.site.site_header = "Sarah Next Admin"
-admin.site.site_title = "Sarah Next CMS"
+admin.site.site_header = "Deflo & Co Admin"
+admin.site.site_title = "Deflo & Co CMS"
 admin.site.index_title = "Content Management"
 admin.site.enable_nav_sidebar = False
 
