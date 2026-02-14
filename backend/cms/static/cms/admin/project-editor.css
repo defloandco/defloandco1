@@ -266,6 +266,10 @@ body.app-projects.model-project.change-form #content-main > form > .sn-project-l
   white-space: pre-line;
 }
 
+.sn-project-preview-paragraph:empty {
+  display: none;
+}
+
 .sn-project-preview-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -308,6 +312,10 @@ body.app-projects.model-project.change-form #content-main > form > .sn-project-l
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+.sn-project-preview-philosophy p:empty {
+  display: none;
 }
 
 .sn-project-preview-gallery {
@@ -437,7 +445,7 @@ body.app-projects.model-project.change-form #content-main > form > .sn-project-l
 .sn-project-live-preview[data-preview-mode="site"] .sn-project-preview-subtitle {
   font-family: "Jost", var(--font-nav, "Segoe UI"), sans-serif;
   font-size: clamp(18px, 1.8vw, 20px);
-  letter-spacing: 2px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 4px;
 }
@@ -458,8 +466,8 @@ body.app-projects.model-project.change-form #content-main > form > .sn-project-l
   font-family: "Jost", var(--font-nav, "Segoe UI"), sans-serif;
   color: #666666;
   font-size: 18px;
-  line-height: 2;
-  margin-top: 32px;
+  line-height: 1.75;
+  margin: 18px 0 0;
 }
 
 .sn-project-live-preview[data-preview-mode="site"] .sn-project-preview-details {
@@ -472,13 +480,13 @@ body.app-projects.model-project.change-form #content-main > form > .sn-project-l
   border-radius: 0;
   background: transparent;
   padding: 0;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .sn-project-live-preview[data-preview-mode="site"] .sn-project-preview-details span {
   font-family: "Cormorant Garamond", var(--font-display, Georgia), serif;
   font-size: 16px;
-  letter-spacing: 2px;
+  letter-spacing: 0.08em;
   color: #8a5648;
 }
 
@@ -528,7 +536,7 @@ body.app-projects.model-project.change-form #content-main > form > .sn-project-l
   font-family: "Jost", var(--font-nav, "Segoe UI"), sans-serif;
   color: rgba(255, 255, 255, 0.9);
   font-size: 20px;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 
 .sn-project-live-preview[data-preview-mode="site"] .sn-project-preview-philosophy p {
