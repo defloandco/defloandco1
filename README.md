@@ -150,6 +150,17 @@ To change host port:
 NGINX_HOST_PORT=80 docker compose up --build
 ```
 
+Staging TLS deployment (keeps base dev compose unchanged):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+```
+
+The staging override expects cert files at:
+
+- `nginx/certs/testing.ntakemori.com.crt`
+- `nginx/certs/testing.ntakemori.com.key`
+
 ## Seed Commands
 
 Seed projects:

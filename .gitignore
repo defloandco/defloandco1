@@ -37,6 +37,10 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local TLS cert/key for staging override
+nginx/certs/*.crt
+nginx/certs/*.key
+
 # vercel
 .vercel
 
