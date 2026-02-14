@@ -1,4 +1,4 @@
-.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser create-superuser reset-db build lint clean docker-build docker-up docker-down docker-logs
+.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser create-superuser reset-db build lint clean docker-build docker-up docker-down docker-logs docker-up-staging
 
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
@@ -33,6 +33,7 @@ help:
 	@echo "Docker:"
 	@echo "  make docker-build         - Build frontend and backend Docker images"
 	@echo "  make docker-up            - Start containers via docker compose"
+	@echo "  make docker-up-staging    - Rebuild and start staging stack in detached mode"
 	@echo "  make docker-down          - Stop and remove docker compose containers"
 	@echo "  make docker-logs          - Stream docker compose logs"
 
@@ -111,6 +112,9 @@ docker-build:
 
 docker-up:
 	docker compose up --build
+
+docker-up-staging:
+	docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d --build
 
 docker-down:
 	docker compose down
