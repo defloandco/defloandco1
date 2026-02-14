@@ -3,9 +3,25 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _csv_env(name: str, default: str) -> list[str]:
+    raw = os.getenv(name, default)
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
 SECRET_KEY = "replace-me-in-production"
 DEBUG = True
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = _csv_env(
+    "ALLOWED_HOSTS",
+    "testing.ntakemori.com,localhost,127.0.0.1",
+)
+
+# Respect TLS termination at reverse proxy (nginx/cloudflare).
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
+CSRF_TRUSTED_ORIGINS = _csv_env(
+    "CSRF_TRUSTED_ORIGINS",
+    "https://testing.ntakemori.com,http://localhost,http://127.0.0.1",
+)
 
 INSTALLED_APPS = [
     "cms",
