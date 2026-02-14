@@ -1,15 +1,18 @@
 import seedPayload from "./blog-seed.json";
 
+/** Image payload used by blog hero and gallery blocks. */
 export type BlogImage = {
   src: string;
   alt: string;
 };
 
+/** Structured content section for a blog post body. */
 export type BlogSection = {
   heading: string;
   paragraphs: string[];
 };
 
+/** Canonical blog record shape consumed by UI views. */
 export type BlogRecord = {
   slug: string;
   title: string;
@@ -29,6 +32,7 @@ export type BlogRecord = {
   nextLabel: string;
 };
 
+/** Minimal shape used for loading and normalizing local seed posts. */
 type SeedPost = {
   slug: string;
   title: string;
@@ -44,6 +48,7 @@ type SeedPost = {
   displayOrder?: number;
 };
 
+/** API response shape from backend blog endpoints. */
 type BackendBlogPayload = Omit<BlogRecord, "previousSlug" | "previousLabel" | "nextSlug" | "nextLabel"> & {
   previousSlug?: string;
   previousLabel?: string;
@@ -51,12 +56,15 @@ type BackendBlogPayload = Omit<BlogRecord, "previousSlug" | "previousLabel" | "n
   nextLabel?: string;
 };
 
+/** Seed posts normalized and ordered by configured display order. */
 const staticSeedPosts = (seedPayload.posts as SeedPost[])
   .slice()
   .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
 
+/** Stable list of local blog slugs for static params generation. */
 export const blogSlugs = staticSeedPosts.map((post) => post.slug);
 
+/** Enriches posts with previous/next navigation metadata by list position. */
 function withNeighbors(posts: BlogRecord[]): BlogRecord[] {
   return posts.map((post, index) => {
     const previous = index > 0 ? posts[index - 1] : undefined;
@@ -72,6 +80,7 @@ function withNeighbors(posts: BlogRecord[]): BlogRecord[] {
   });
 }
 
+/** Converts a local seed post into the canonical blog record format. */
 function fromSeed(post: SeedPost): BlogRecord {
   return {
     slug: post.slug,
@@ -93,6 +102,7 @@ function fromSeed(post: SeedPost): BlogRecord {
   };
 }
 
+/** Converts backend payloads into the canonical blog record format. */
 function fromBackend(payload: BackendBlogPayload): BlogRecord {
   return {
     slug: payload.slug,
@@ -114,14 +124,21 @@ function fromBackend(payload: BackendBlogPayload): BlogRecord {
   };
 }
 
+/** In-memory static post cache used as fallback when backend API is unavailable. */
 const staticPosts = withNeighbors(staticSeedPosts.map(fromSeed));
+/** O(1) static lookup table for slug-to-post fallback resolution. */
 const staticBySlug = Object.fromEntries(staticPosts.map((post) => [post.slug, post])) as Record<
   string,
   BlogRecord
 >;
 
+/** Optional backend API base URL for live content fetches. */
 const backendApiBase = process.env.BACKEND_API_BASE_URL?.replace(/\/$/, "");
 
+/**
+ * Returns blog posts from backend API when configured, otherwise local static seed data.
+ * Backend responses are normalized and decorated with previous/next neighbors.
+ */
 export async function getBlogPosts(): Promise<BlogRecord[]> {
   if (backendApiBase) {
     try {
@@ -141,6 +158,10 @@ export async function getBlogPosts(): Promise<BlogRecord[]> {
   return staticPosts;
 }
 
+/**
+ * Returns a single blog post by slug from backend API when configured,
+ * otherwise falls back to the local static lookup table.
+ */
 export async function getBlogPost(slug: string): Promise<BlogRecord | undefined> {
   if (backendApiBase) {
     try {
@@ -160,6 +181,7 @@ export async function getBlogPost(slug: string): Promise<BlogRecord | undefined>
   return staticBySlug[slug];
 }
 
+/** Returns all blog slugs from the resolved posts source. */
 export async function getBlogSlugs(): Promise<string[]> {
   const posts = await getBlogPosts();
   return posts.map((post) => post.slug);

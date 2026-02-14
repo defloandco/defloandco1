@@ -1,3 +1,5 @@
+"""Custom Django admin hub views for content, automation, and settings."""
+
 from django.contrib import admin
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render
@@ -9,6 +11,8 @@ from projects.models import Project
 
 
 def _admin_context(request, title: str) -> dict:
+    """Build shared template context for custom admin hub pages."""
+
     context = admin.site.each_context(request)
     context["title"] = title
     return context
@@ -16,6 +20,8 @@ def _admin_context(request, title: str) -> dict:
 
 @staff_member_required
 def content_hub(request):
+    """Render the content hub with entry points for core content entities."""
+
     context = _admin_context(request, "Frontend Content")
     context["content_cards"] = [
         {
@@ -45,6 +51,8 @@ def content_hub(request):
 
 @staff_member_required
 def automation_hub(request):
+    """Render the automation hub placeholder for batch tooling workflows."""
+
     context = _admin_context(request, "Automation Tools")
     context["automation_items"] = [
         "Reserved area for internal scripts and batch tooling.",
@@ -56,6 +64,8 @@ def automation_hub(request):
 
 @staff_member_required
 def settings_hub(request):
+    """Render the settings hub with common administrative actions."""
+
     context = _admin_context(request, "Settings")
     context["settings_links"] = [
         {"label": "Change Password", "url": reverse("admin:password_change")},
@@ -63,6 +73,6 @@ def settings_hub(request):
         {"label": "Groups", "url": reverse("admin:auth_group_changelist")},
         {"label": "Content Hub", "url": reverse("admin_content_hub")},
         {"label": "Automation Hub", "url": reverse("admin_automation_hub")},
-        {"label": "Logout", "url": reverse("admin:logout")},
+        {"label": "Logout", "url": reverse("admin:logout"), "method": "post"},
     ]
     return render(request, "admin/settings_hub.html", context)

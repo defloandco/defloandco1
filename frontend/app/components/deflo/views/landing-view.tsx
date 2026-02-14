@@ -1,57 +1,24 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { DefloContactSection } from "@/app/components/deflo-contact-section";
+import { DefloNavbar } from "@/app/components/deflo-navbar";
 
+/** Single item in the horizontal featured project slider. */
 type GalleryItem = {
   image: string;
   alt: string;
   title: string;
 };
 
+/** Service card content used in the services section columns. */
 type ServiceItem = {
   icon: string;
   title: string;
   description: string;
 };
 
-type NavLinkItem = {
-  label: string;
-  href: string;
-};
-
-type NavDropdownItem = {
-  label: string;
-  links: NavLinkItem[];
-};
-
-type NavDirectItem = {
-  label: string;
-  href: string;
-};
-
-const navItems: (NavDropdownItem | NavDirectItem)[] = [
-  {
-    label: "The Studio",
-    links: [
-      { label: "Our Team", href: "/our-team" },
-      { label: "Our Process", href: "/our-process" },
-    ],
-  },
-  {
-    label: "Projects",
-    links: [
-      { label: "Toy Factory Loft", href: "/project/toy-factory-loft" },
-      { label: "Chateau Marmont", href: "/project/chateau-marmont" },
-      { label: "Sunset Park", href: "/project/sunset-park" },
-      { label: "Craftsman Bungalow", href: "/project/craftsman-bungalow" },
-      { label: "Venice Beach House", href: "/project/venice-beach-house" },
-      { label: "Artisanal Ice Cream", href: "/project/artisanal-ice-cream" },
-    ],
-  },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "#contact" },
-];
-
+/** Featured gallery cards shown in the horizontal slider rail. */
 const sliderItems: GalleryItem[] = [
   {
     image:
@@ -96,6 +63,7 @@ const sliderItems: GalleryItem[] = [
   },
 ];
 
+/** Services shown in the left column of the services section. */
 const leftServices: ServiceItem[] = [
   {
     icon: "https://defloandco.com/wp-content/uploads/2025/07/interior-design-firm-icons01.png",
@@ -132,6 +100,7 @@ const leftServices: ServiceItem[] = [
   },
 ];
 
+/** Services shown in the right column of the services section. */
 const rightServices: ServiceItem[] = [
   {
     icon: "https://defloandco.com/wp-content/uploads/2025/07/interior-design-firm-icons02.png",
@@ -168,13 +137,7 @@ const rightServices: ServiceItem[] = [
   },
 ];
 
-const socialTop = ["Pinterest", "Facebook", "Instagram", "Houzz"];
-const socialBottom = ["Careers", "Press", "Newsletter", "Chronicles"];
-
-function isDropdownItem(item: NavDropdownItem | NavDirectItem): item is NavDropdownItem {
-  return "links" in item;
-}
-
+/** Renders one vertical services column. */
 function ServiceColumn({ items }: { items: ServiceItem[] }) {
   return (
     <div className="space-y-9">
@@ -200,43 +163,11 @@ function ServiceColumn({ items }: { items: ServiceItem[] }) {
   );
 }
 
-function Dropdown({
-  label,
-  links,
-}: {
-  label: string;
-  links: NavLinkItem[];
-}) {
-  return (
-    <div className="group relative -my-2 py-2">
-      <button
-        type="button"
-        className="font-nav text-xs uppercase tracking-[0.28em] text-[#f5f5f0] transition hover:text-[#c4b5a5]"
-      >
-        {label}
-      </button>
-      <div className="invisible absolute left-0 top-full z-20 min-w-52 pt-1 opacity-0 transition group-hover:visible group-hover:opacity-100">
-        <ul className="min-w-52 bg-[#8a574a] p-0 shadow-xl shadow-black/10">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                className="font-nav block border-b border-black/5 px-5 py-3 text-[0.68rem] uppercase tracking-[0.2em] text-white transition hover:bg-transparent hover:text-white"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-export default function DefloReplicaPage() {
+/** Main landing view rendered on the homepage (`/`). */
+export default function DefloLandingView() {
   const sliderRef = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
 
+  /** Scrolls the slider by ~80% of its visible width in the chosen direction. */
   const scrollByCards = (direction: "left" | "right") => {
     if (!sliderRef.current) {
       return;
@@ -251,87 +182,7 @@ export default function DefloReplicaPage() {
 
   return (
     <div className="bg-white text-[#2c2c2c]">
-      <nav className="sticky top-0 z-40 border-b border-black/15 bg-[#844b40]">
-        <div className="mx-auto flex w-full max-w-[1350px] items-center justify-between px-5 py-5 md:px-8 lg:px-12">
-          <a href="#" className="block w-[168px] shrink-0 md:w-[220px]">
-            <img
-              src="https://defloandco.com/wp-content/uploads/2025/07/deflo-and-co-logo-interior-design-firm.png"
-              alt="DeFlo & Co"
-              className="w-full object-contain"
-            />
-          </a>
-
-          <button
-            type="button"
-            className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label="Toggle menu"
-          >
-            <span className="h-0.5 w-6 bg-white" />
-            <span className="h-0.5 w-6 bg-white" />
-            <span className="h-0.5 w-6 bg-white" />
-          </button>
-
-          <div className="hidden items-center gap-8 md:flex lg:gap-11">
-            {navItems.map((item) => {
-              if (isDropdownItem(item)) {
-                return (
-                  <Dropdown key={item.label} label={item.label} links={item.links} />
-                );
-              }
-
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="font-nav text-xs uppercase tracking-[0.28em] text-[#f5f5f0] transition hover:text-[#c4b5a5]"
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        {menuOpen ? (
-          <div className="border-t border-black/20 bg-[#844b40] px-5 py-4 md:hidden">
-            <ul className="space-y-3">
-              {navItems.map((item) => (
-                <li key={item.label} className="space-y-2">
-                  {isDropdownItem(item) ? (
-                    <>
-                      <p className="font-nav text-xs uppercase tracking-[0.28em] text-white/70">
-                        {item.label}
-                      </p>
-                      <ul className="space-y-2 border-l border-white/20 pl-4">
-                        {item.links.map((link) => (
-                          <li key={link.label}>
-                            <a
-                              href={link.href}
-                              className="font-nav text-[0.68rem] uppercase tracking-[0.24em] text-[#f5f5f0]"
-                              onClick={() => setMenuOpen(false)}
-                            >
-                              {link.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <a
-                      href={item.href}
-                      className="font-nav text-xs uppercase tracking-[0.28em] text-[#f5f5f0]"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      {item.label}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </nav>
+      <DefloNavbar logoHref="#" />
 
       <main>
         <section className="relative min-h-[calc(100dvh-80px)] w-full overflow-hidden">
@@ -497,100 +348,7 @@ export default function DefloReplicaPage() {
           </div>
         </section>
 
-        <section
-          id="contact"
-          className="mx-auto w-full max-w-[1350px] bg-[#844b40] px-5 pb-20 pt-16 text-white md:px-8 lg:px-12"
-        >
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-            <form className="space-y-6 p-0 md:p-0">
-              <div className="grid gap-5 md:grid-cols-2">
-                <label className="flex flex-col gap-2">
-                  <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                    First Name
-                  </span>
-                  <input
-                    type="text"
-                    className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-                  />
-                </label>
-                <label className="flex flex-col gap-2">
-                  <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                    Last Name
-                  </span>
-                  <input
-                    type="text"
-                    className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-                  />
-                </label>
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                <label className="flex flex-col gap-2">
-                  <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                    Email Address
-                  </span>
-                  <input
-                    type="email"
-                    className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-                  />
-                </label>
-                <label className="flex flex-col gap-2">
-                  <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                    How Did You Hear About Us?
-                  </span>
-                  <input
-                    type="text"
-                    className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-                  />
-                </label>
-              </div>
-
-              <label className="flex flex-col gap-2">
-                <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                  Message
-                </span>
-                <textarea className="min-h-24 resize-y border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90" />
-              </label>
-
-              <button
-                type="submit"
-                className="font-nav inline-flex h-11 w-full items-center justify-center bg-white px-7 text-[0.68rem] uppercase tracking-[0.26em] text-[#82594b] transition hover:bg-white/90"
-              >
-                Submit
-              </button>
-            </form>
-
-            <div className="flex flex-col justify-between gap-8">
-              <h2 className="font-display whitespace-pre-line text-6xl uppercase leading-[1.05] tracking-[0.14em] text-black md:text-7xl lg:text-8xl">
-                {"Lets\nCreate\nTogether"}
-              </h2>
-              <div className="space-y-3 border-t border-white/20 pt-10">
-                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                  {socialTop.map((item) => (
-                    <a
-                      key={item}
-                      href="#"
-                      className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-black hover:opacity-70"
-                    >
-                      {item}
-                    </a>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                  {socialBottom.map((item) => (
-                    <a
-                      key={item}
-                      href="#"
-                      className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-black hover:opacity-70"
-                    >
-                      {item}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <DefloContactSection />
       </main>
     </div>
   );

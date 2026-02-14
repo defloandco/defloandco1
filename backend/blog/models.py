@@ -1,7 +1,11 @@
+"""Blog domain models for editorial content."""
+
 from django.db import models
 
 
 class BlogPost(models.Model):
+    """Editorial post entity backing both admin authoring and blog APIs."""
+
     slug = models.SlugField(max_length=160, unique=True)
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255, blank=True)
@@ -27,13 +31,19 @@ class BlogPost(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        """Default editorial ordering used by admin and API list endpoints."""
+
         ordering = ["display_order", "-published_date", "title"]
 
     def __str__(self) -> str:
+        """Readable identifier shown throughout Django admin."""
+
         return f"{self.title} ({self.slug})"
 
     @property
     def resolved_hero_src(self) -> str:
+        """Preferred hero URL, favoring uploaded files over external source URLs."""
+
         if self.hero_file:
             return self.hero_file.url
         return self.hero_src

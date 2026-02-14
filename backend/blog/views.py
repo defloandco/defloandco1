@@ -1,9 +1,13 @@
+"""JSON API views for blog content delivery."""
+
 from django.http import Http404, JsonResponse
 
 from .models import BlogPost
 
 
 def _absolute_url(request, value: str) -> str:
+    """Return an absolute URL for relative media paths."""
+
     if not value:
         return ""
     if value.startswith("http://") or value.startswith("https://"):
@@ -14,6 +18,8 @@ def _absolute_url(request, value: str) -> str:
 
 
 def _normalize_media_urls(request, value):
+    """Recursively normalize ``src`` fields in nested media payloads."""
+
     if isinstance(value, list):
         return [_normalize_media_urls(request, item) for item in value]
     if isinstance(value, dict):
@@ -28,6 +34,8 @@ def _normalize_media_urls(request, value):
 
 
 def _post_payload(request, post: BlogPost) -> dict:
+    """Build the blog detail payload expected by frontend consumers."""
+
     published_date = post.published_date.isoformat() if post.published_date else ""
     all_posts = list(BlogPost.objects.filter(is_published=True).order_by("display_order", "-published_date", "title"))
     current_index = next((i for i, item in enumerate(all_posts) if item.id == post.id), -1)
@@ -59,6 +67,8 @@ def _post_payload(request, post: BlogPost) -> dict:
 
 
 def blog_list_api(request) -> JsonResponse:
+    """Return the published blog post summary list."""
+
     posts = BlogPost.objects.filter(is_published=True).order_by("display_order", "-published_date", "title")
     return JsonResponse(
         {
@@ -82,6 +92,8 @@ def blog_list_api(request) -> JsonResponse:
 
 
 def blog_detail_api(request, slug: str) -> JsonResponse:
+    """Return a single published blog post payload by slug."""
+
     try:
         post = BlogPost.objects.get(slug=slug, is_published=True)
     except BlogPost.DoesNotExist as exc:

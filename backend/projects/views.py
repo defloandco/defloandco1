@@ -1,3 +1,5 @@
+"""JSON API views for portfolio project content delivery."""
+
 from django.http import Http404, JsonResponse
 
 from cms.models import Asset
@@ -5,6 +7,8 @@ from .models import Project
 
 
 def _absolute_url(request, value: str) -> str:
+    """Return an absolute URL for relative media paths."""
+
     if not value:
         return ""
     if value.startswith("http://") or value.startswith("https://"):
@@ -15,6 +19,8 @@ def _absolute_url(request, value: str) -> str:
 
 
 def _project_payload(request, project: Project) -> dict:
+    """Build the project detail payload expected by frontend consumers."""
+
     details = [
         {"label": "Location", "value": project.location},
         {"label": "Project Type", "value": project.project_type},
@@ -60,7 +66,9 @@ def _project_payload(request, project: Project) -> dict:
     }
 
 
-def project_list_api(_: object) -> JsonResponse:
+def project_list_api(request) -> JsonResponse:
+    """Return the published project summary list."""
+
     projects = Project.objects.filter(is_published=True).select_related(
         "previous_project", "next_project"
     )
@@ -72,7 +80,7 @@ def project_list_api(_: object) -> JsonResponse:
                     "title": project.title,
                     "subtitle": project.subtitle,
                     "hero": {
-                        "src": _absolute_url(_, project.resolved_hero_src),
+                        "src": _absolute_url(request, project.resolved_hero_src),
                         "alt": project.hero_alt,
                     },
                 }
@@ -83,6 +91,8 @@ def project_list_api(_: object) -> JsonResponse:
 
 
 def project_detail_api(request, slug: str) -> JsonResponse:
+    """Return a single published project payload by slug."""
+
     try:
         project = (
             Project.objects.filter(is_published=True)

@@ -1,13 +1,16 @@
+/** Key/value detail rows used in project sidebars. */
 export type ProjectDetail = {
   label: string;
   value: string;
 };
 
+/** Image payload used for project hero and gallery media. */
 export type ProjectImage = {
   src: string;
   alt: string;
 };
 
+/** Canonical project record shape consumed by UI views. */
 export type ProjectRecord = {
   slug: string;
   title: string;
@@ -26,6 +29,7 @@ export type ProjectRecord = {
   nextLabel: string;
 };
 
+/** Backend API response shape for individual project payloads. */
 type BackendProjectPayload = {
   slug: string;
   title: string;
@@ -47,6 +51,7 @@ type BackendProjectPayload = {
   nextLabel: string;
 };
 
+/** Local static project catalog keyed by slug for fast fallback lookups. */
 export const projectsBySlug: Record<string, ProjectRecord> = {
   "toy-factory-loft": {
     slug: "toy-factory-loft",
@@ -290,10 +295,13 @@ export const projectsBySlug: Record<string, ProjectRecord> = {
   },
 };
 
+/** Stable list of local project slugs for static params generation. */
 export const projectSlugs = Object.keys(projectsBySlug);
 
+/** Optional backend API base URL for live project fetches. */
 const backendApiBase = process.env.BACKEND_API_BASE_URL?.replace(/\/$/, "");
 
+/** Converts backend payloads into the canonical project record format. */
 function asProjectRecord(payload: BackendProjectPayload): ProjectRecord {
   return {
     slug: payload.slug,
@@ -314,6 +322,10 @@ function asProjectRecord(payload: BackendProjectPayload): ProjectRecord {
   };
 }
 
+/**
+ * Returns a project by slug from backend API when configured,
+ * otherwise falls back to the local static project catalog.
+ */
 export async function getProjectRecord(slug: string): Promise<ProjectRecord | undefined> {
   if (backendApiBase) {
     try {
@@ -332,6 +344,10 @@ export async function getProjectRecord(slug: string): Promise<ProjectRecord | un
   return projectsBySlug[slug];
 }
 
+/**
+ * Returns available project slugs from backend API when configured,
+ * otherwise falls back to the local static slug list.
+ */
 export async function getProjectSlugs(): Promise<string[]> {
   if (backendApiBase) {
     try {

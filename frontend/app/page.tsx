@@ -1,5 +1,6 @@
-import DefloReplicaPage from "./components/deflo-replica-page";
+import DefloLandingView from "./components/deflo/views/landing-view";
 
+/** Route entry for the homepage (`/`). */
 export default function Home() {
-  return <DefloReplicaPage />;
+  return <DefloLandingView />;
 }

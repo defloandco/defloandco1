@@ -102,6 +102,29 @@
     border-color: var(--sn-accent);
     color: var(--sn-accent);
   }
+
+  .sn-settings-links form {
+    margin: 0;
+  }
+
+  .sn-settings-links button {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    display: block;
+    text-decoration: none;
+    color: var(--sn-text);
+    border: 1px solid var(--sn-border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    background: var(--sn-panel-2);
+    cursor: pointer;
+  }
+
+  .sn-settings-links button:hover {
+    border-color: var(--sn-accent);
+    color: var(--sn-accent);
+  }
 </style>
 {% endblock %}
 
@@ -141,7 +164,16 @@
       <p>Quick access to account and workspace management routes.</p>
       <ul class="sn-settings-links">
         {% for item in settings_links %}
-          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          <li>
+            {% if item.method == "post" %}
+              <form method="post" action="{{ item.url }}">
+                {% csrf_token %}
+                <button type="submit">{{ item.label }}</button>
+              </form>
+            {% else %}
+              <a href="{{ item.url }}">{{ item.label }}</a>
+            {% endif %}
+          </li>
         {% endfor %}
       </ul>
     </article>
