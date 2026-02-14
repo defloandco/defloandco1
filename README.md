@@ -1,70 +1,156 @@
-# Sarah Next
+# Deflo & Co Staging Site
 
-A modern rebuild of an interior-design portfolio site, implemented as a **Next.js frontend** with a **Django backend**.
+A staging-focused rebuild of the Deflo & Co portfolio site using a Next.js frontend and a Django backend.
 
-## Project Purpose
+## Purpose
 
-This repository is a clone-style recreation of an existing portfolio website for redesign and future extension.
+This repository is used to:
 
-- Current focus: recreate the public-facing experience using a Tailwind-first, componentized frontend.
-- Next phase: manage content through a Django admin/dashboard and JSON APIs.
+- preview and iterate on the public-facing design
+- manage project/blog content from Django
+- expose a staging deployment path that is intentionally not indexable by search engines
 
-## Tech Stack
+## Stack
 
 - Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS
-- Backend: Django 5, SQLite (dev)
-- Repository style: monorepo (`frontend/` + `backend/`)
+- Backend: Django 5, SQLite
+- Runtime: Docker Compose with Nginx reverse proxy
+- Repo layout: monorepo (`frontend/` + `backend/`)
 
-## Architecture Overview
+## Current Site Behavior
+
+- Contact form UI is present but submissions are intentionally disabled for staging preview.
+- The site is configured with anti-indexing signals:
+  - `robots.txt` disallow all
+  - page-level `meta robots` noindex/nofollow
+  - Nginx `X-Robots-Tag` noindex/nofollow
+- Nginx host filtering allows only:
+  - `testing.ntakemori.com`
+  - `localhost`
+  - `127.0.0.1`
+
+## Architecture
 
 ### Frontend (`frontend/`)
 
-- App Router routes for main pages:
-  - `/`
-  - `/our-team`
-  - `/our-process`
-  - `/project/[project_id]`
-  - `/blog`
-  - `/blog/[blog_id]`
-- Tailwind-first component architecture (not a direct CSS copy of source templates).
-- Data loading pattern for dynamic content:
-  - Attempts backend API first (when `BACKEND_API_BASE_URL` is set)
-  - Falls back to local static seed data if backend is unavailable
+App Router routes:
+
+- `/`
+- `/our-team`
+- `/our-process`
+- `/project/[project_id]`
+- `/blog`
+- `/blog/[blog_id]`
+
+Dynamic content loading strategy:
+
+- uses backend API when `BACKEND_API_BASE_URL` is set
+- falls back to local seed data when backend is unavailable
 
 ### Backend (`backend/`)
 
-- Django apps:
-  - `projects`: project portfolio entries
-  - `blog`: blog posts
-- JSON API endpoints:
-  - `GET /api/projects/`
-  - `GET /api/projects/<slug>/`
-  - `GET /api/blog/`
-  - `GET /api/blog/<slug>/`
-- Django admin is used as the CMS/dashboard entry point.
+Django apps:
 
-## Getting Started
+- `projects`
+- `blog`
+- `cms`
 
-## 1. Install dependencies
+API endpoints:
+
+- `GET /api/projects/`
+- `GET /api/projects/<slug>/`
+- `GET /api/blog/`
+- `GET /api/blog/<slug>/`
+
+Admin:
+
+- `GET /admin/`
+
+### Reverse Proxy (`nginx/`)
+
+Nginx routes:
+
+- `/` -> frontend (`frontend:3000`)
+- `/api/` -> backend (`backend:8000`)
+- `/admin/` -> backend (`backend:8000`)
+- `/health/` -> backend (`backend:8000`)
+- `/media/` -> backend (`backend:8000`)
+- `/static/` -> backend (`backend:8000`)
+
+Only Nginx is published to the host in Docker mode.
+
+## Data and Media Storage
+
+Docker Compose backend persistence is handled with named volume `backend_data`:
+
+- SQLite path in container: `/data/db.sqlite3`
+- runtime uploaded media path in container: `/data/media`
+
+Local seed assets live in `backend/seed_media`.
+
+- `backend/seed_media` is for seed/reference files
+- it is not mounted into runtime Compose containers
+
+## Local Development (non-Docker)
+
+Install dependencies:
 
 ```bash
 make install
 ```
 
-Or install each side separately:
+Run services:
 
 ```bash
-make install-frontend
-make install-backend
+make run-backend
+make run-frontend
 ```
 
-## 2. Apply migrations
+Or run both together:
 
 ```bash
-make migrate
+make dev
 ```
 
-## 3. Seed content
+Local endpoints:
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://127.0.0.1:8000`
+- Admin: `http://127.0.0.1:8000/admin`
+
+## Docker Development / Staging
+
+Compose defaults are read from root `.env` (template: `.env.example`).
+
+Start:
+
+```bash
+make docker-up
+```
+
+Stop:
+
+```bash
+make docker-down
+```
+
+Logs:
+
+```bash
+make docker-logs
+```
+
+Default Docker endpoint:
+
+- Nginx entrypoint: `http://localhost:8080`
+
+To change host port:
+
+```bash
+NGINX_HOST_PORT=80 docker compose up --build
+```
+
+## Seed Commands
 
 Seed projects:
 
@@ -78,118 +164,22 @@ Seed blog posts:
 backend/.venv/bin/python backend/manage.py seed_blog_posts
 ```
 
-Optional flags (both commands support):
+Supported flags:
 
-- `--file <path>`: use custom seed JSON
-- `--reset`: wipe existing records before re-import
-
-## 4. Run the app
-
-Run both services:
-
-```bash
-make dev
-```
-
-Or run each service separately:
-
-```bash
-make run-backend
-make run-frontend
-```
-
-- Frontend: `http://localhost:3000`
-- Backend: `http://127.0.0.1:8000`
-- Admin: `http://127.0.0.1:8000/admin`
-
-Create admin user:
-
-```bash
-make superuser
-```
-
-## Run With Docker
-
-Build and run both services with Docker Compose:
-
-```bash
-make docker-up
-```
-
-Compose reads local defaults from the root `.env` file. A committed
-template is available at `.env.example`.
-
-Or with raw Docker commands:
-
-```bash
-docker compose up --build
-```
-
-Endpoints:
-
-- Frontend (via Nginx): `http://localhost:8080`
-- Backend API (via Nginx): `http://localhost:8080/api/`
-- Admin (via Nginx): `http://localhost:8080/admin/`
-
-Note: in Docker mode, only the Nginx service publishes a host port. The
-`frontend` and `backend` services stay internal to the Compose network.
-Backend data persistence is provided by the named Docker volume
-`backend_data` (SQLite DB + uploaded media).
-Local seed assets live under `backend/seed_media`; this folder is not mounted
-into Compose containers.
-
-To bind Nginx to a different host port (for example `80`), set
-`NGINX_HOST_PORT`:
-
-```bash
-NGINX_HOST_PORT=80 docker compose up --build
-```
-
-Local non-Docker backend development is unchanged: `make run-backend`
-still runs Django `manage.py runserver`.
-
-Stop containers:
-
-```bash
-make docker-down
-```
-
-## Backend API Integration in Frontend
-
-The frontend uses backend content when this environment variable is set:
-
-```bash
-BACKEND_API_BASE_URL=http://127.0.0.1:8000
-```
-
-Without it, dynamic project/blog pages render from local seed/fallback data.
-
-## Quality Commands
-
-```bash
-make lint
-make build
-```
-
-## Notes on Source Parity
-
-This project intentionally balances visual parity with maintainability.
-
-- It is a clone-style rebuild, not a byte-for-byte WordPress template port.
-- Tailwind/componentized layout and spacing may intentionally differ from source CSS.
-- Interaction fixes and design refinements are included where they improve UX.
+- `--file <path>`
+- `--reset`
 
 ## Repo Structure
 
 ```text
-sarah_next/
-├── frontend/    # Next.js application
-├── backend/     # Django project + CMS/API apps
-├── work/        # local AI workflow/changelog docs (git-ignored)
+.
+├── frontend/
+├── backend/
+├── nginx/
+├── work/
 └── Makefile
 ```
 
-## Disclaimer
+## Notes
 
-This repository recreates a portfolio site for development and customization purposes.
-Ensure you have permission to reproduce and use the source content/assets in your deployment context.
+Anti-indexing settings reduce search discoverability but are not access control. If private access is required, add auth or IP restrictions at Nginx.
