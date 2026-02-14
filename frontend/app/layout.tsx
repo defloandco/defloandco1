@@ -16,10 +16,29 @@ const nav = Jost({
   weight: ["300", "400", "500", "600"],
 });
 
-/** Default metadata for the application shell. */
+/**
+ * Default metadata for the application shell.
+ * Staging policy: request that crawlers do not index or follow this site.
+ */
 export const metadata: Metadata = {
   title: "Deflo & Co Replica",
   description: "Tailwind-based Next.js reconstruction of the Deflo & Co homepage.",
+  robots: {
+    index: false,
+    follow: false,
+    noarchive: true,
+    nosnippet: true,
+    noimageindex: true,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noarchive: true,
+      nosnippet: true,
+      noimageindex: true,
+      nocache: true,
+    },
+  },
 };
 
 /**
