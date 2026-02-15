@@ -1,6 +1,7 @@
 .PHONY: help \
 	local-install local-install-frontend local-install-backend \
 	local-up local-run local-run-frontend local-run-backend \
+	local-kill-ports \
 	local-migrate local-superuser local-reset-db local-seed local-seed-projects local-seed-blog \
 	local-build local-lint local-clean \
 	dev-build dev-up dev-down dev-logs dev-seed dev-superuser \
@@ -9,6 +10,7 @@
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
 LOCAL_BACKEND_API_BASE_URL ?= http://127.0.0.1:8000
+LOCAL_KILL_PORTS ?= 8000 3000 3001 8001
 DEV_COMPOSE := docker compose
 PROD_COMPOSE := docker compose -f docker-compose.yml -f docker-compose.staging.yml
 
@@ -24,6 +26,7 @@ help:
 	@echo "  make local-install-frontend - Install frontend dependencies only"
 	@echo "  make local-install-backend  - Install backend dependencies only"
 	@echo "  make local-up             - Run frontend + backend local servers concurrently"
+	@echo "  make local-kill-ports     - Stop listeners on common local dev ports"
 	@echo "  make local-run-frontend   - Start Next.js local dev server"
 	@echo "  make local-run-backend    - Start Django local dev server"
 	@echo "  make local-migrate        - Apply Django migrations"
@@ -65,11 +68,61 @@ local-install-backend:
 	python3 -m venv backend/.venv
 	$(BACKEND_PYTHON) -m pip install -r backend/requirements.txt
 
-local-up:
+local-up: local-kill-ports
 	@echo "Starting frontend and backend servers (press Ctrl+C to stop both)..."
-	@(trap 'kill 0' SIGINT; $(MAKE) local-run-frontend & $(MAKE) local-run-backend &)
+	@set -e; \
+	$(MAKE) local-run-frontend & frontend_pid=$$!; \
+	$(MAKE) local-run-backend & backend_pid=$$!; \
+	cleanup() { \
+		echo "Stopping local servers..."; \
+		kill $$frontend_pid $$backend_pid 2>/dev/null || true; \
+		pkill -TERM -P $$frontend_pid 2>/dev/null || true; \
+		pkill -TERM -P $$backend_pid 2>/dev/null || true; \
+		wait $$frontend_pid $$backend_pid 2>/dev/null || true; \
+	}; \
+	trap 'cleanup; exit 130' INT TERM; \
+	wait $$frontend_pid $$backend_pid || true; \
+	cleanup
 
 local-run: local-run-frontend
+
+local-kill-ports:
+	@echo "Stopping listeners on ports: $(LOCAL_KILL_PORTS)"
+	@for port in $(LOCAL_KILL_PORTS); do \
+		if command -v fuser >/dev/null 2>&1; then \
+			echo "Port $$port: sending TERM"; \
+			fuser -k -TERM $$port/tcp 2>/dev/null || true; \
+			sleep 1; \
+			if fuser $$port/tcp >/dev/null 2>&1; then \
+				echo "Port $$port: still busy, sending KILL"; \
+				fuser -k -KILL $$port/tcp 2>/dev/null || true; \
+			fi; \
+		elif command -v lsof >/dev/null 2>&1; then \
+			pids="$$(lsof -tiTCP:$$port -sTCP:LISTEN 2>/dev/null || true)"; \
+			if [ -n "$$pids" ]; then \
+				echo "Port $$port: sending TERM to PID(s) $$pids"; \
+				kill -TERM $$pids 2>/dev/null || true; \
+				sleep 1; \
+				pids="$$(lsof -tiTCP:$$port -sTCP:LISTEN 2>/dev/null || true)"; \
+				if [ -n "$$pids" ]; then \
+					echo "Port $$port: still busy, sending KILL to PID(s) $$pids"; \
+					kill -KILL $$pids 2>/dev/null || true; \
+				fi; \
+			else \
+				echo "Port $$port: no listener"; \
+			fi; \
+		else \
+			echo "Port $$port: skipped (install fuser or lsof)"; \
+		fi; \
+	done
+	@echo "--- verification ---"; \
+	for port in $(LOCAL_KILL_PORTS); do \
+		if ss -ltn "( sport = :$$port )" | tail -n +2 | grep -q .; then \
+			echo "Port $$port: still in use"; \
+		else \
+			echo "Port $$port: free"; \
+		fi; \
+	done
 
 local-run-frontend:
 	BACKEND_API_BASE_URL=$(LOCAL_BACKEND_API_BASE_URL) npm run dev --prefix frontend
