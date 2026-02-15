@@ -200,6 +200,62 @@ The staging override expects cert files at:
 - `nginx/certs/testing.ntakemori.com.crt`
 - `nginx/certs/testing.ntakemori.com.key`
 
+## Staging Deploy Runbook
+
+Run from repo root on the staging host.
+
+### Standard Deploy (Keep Existing Data)
+
+1. Pull latest code.
+```bash
+git pull
+```
+2. Recreate/update staging stack.
+```bash
+make prod-up
+```
+3. Check logs until services are healthy.
+```bash
+make prod-logs
+```
+4. Run one-time setup only if needed:
+- Seed content: `make prod-seed`
+- Create admin user: `make prod-superuser`
+5. Smoke-check endpoints:
+```bash
+curl -I https://testing.ntakemori.com/
+curl -I https://testing.ntakemori.com/health/
+curl -I https://testing.ntakemori.com/admin/
+```
+
+### Full Reset Deploy (Destroy Existing Data)
+
+Use this when you intentionally want a fresh DB/media state.
+
+1. Pull latest code.
+```bash
+git pull
+```
+2. Stop stack and remove project volumes (destructive).
+```bash
+docker compose -f docker-compose.yml -f docker-compose.staging.yml down -v --remove-orphans
+```
+3. Recreate stack.
+```bash
+make prod-up
+```
+4. Seed fresh content and create admin user.
+```bash
+make prod-seed
+make prod-superuser
+```
+5. Run the same smoke checks:
+```bash
+curl -I https://testing.ntakemori.com/
+curl -I https://testing.ntakemori.com/health/
+curl -I https://testing.ntakemori.com/admin/
+```
+
 ## Seed Commands
 
 Seed projects:
