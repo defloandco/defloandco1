@@ -175,6 +175,16 @@ Staging TLS deployment (keeps base dev compose unchanged):
 make prod-up
 ```
 
+The staging override (`docker-compose.staging.yml`) sets backend host policy to:
+
+- `ALLOWED_HOSTS=testing.ntakemori.com,backend`
+- `CSRF_TRUSTED_ORIGINS=https://testing.ntakemori.com`
+
+These can be overridden via:
+
+- `STAGING_ALLOWED_HOSTS`
+- `STAGING_CSRF_TRUSTED_ORIGINS`
+
 Other staging stack commands:
 
 ```bash
