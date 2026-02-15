@@ -24,10 +24,9 @@ This repository is used to:
   - `robots.txt` disallow all
   - page-level `meta robots` noindex/nofollow
   - Nginx `X-Robots-Tag` noindex/nofollow
-- Nginx host filtering allows only:
-  - `testing.ntakemori.com`
-  - `localhost`
-  - `127.0.0.1`
+- Nginx host filtering:
+  - Docker dev (`nginx/default.conf`) allows only `localhost` and `127.0.0.1`
+  - Staging (`nginx/default.staging.conf`) allows only `testing.ntakemori.com`
 
 ## Architecture
 
@@ -89,27 +88,37 @@ Local seed assets live in `backend/seed_media`.
 
 - `backend/seed_media` is for seed/reference files
 - it is not mounted into runtime Compose containers
-- Compose startup seeds blog + project records by default (`RUN_SEEDS_ON_STARTUP=1`) only when no blog/project records exist.
+- Docker startup does not auto-seed content; run explicit seed commands when needed.
 
 ## Local Development (non-Docker)
 
 Install dependencies:
 
 ```bash
-make install
+make local-install
 ```
 
 Run services:
 
 ```bash
-make run-backend
-make run-frontend
+make local-run-backend
+make local-run-frontend
 ```
 
 Or run both together:
 
 ```bash
-make dev
+make local-up
+```
+
+By default, `make local-run-frontend` and `make local-up` point the frontend API client to:
+
+- `BACKEND_API_BASE_URL=http://127.0.0.1:8000`
+
+Override when needed:
+
+```bash
+make local-run-frontend LOCAL_BACKEND_API_BASE_URL=http://127.0.0.1:8000
 ```
 
 Local endpoints:
@@ -118,42 +127,62 @@ Local endpoints:
 - Backend: `http://127.0.0.1:8000`
 - Admin: `http://127.0.0.1:8000/admin`
 
-## Docker Development / Staging
+## Docker Development (`dev-*`)
 
 Compose defaults are read from root `.env` (template: `.env.example`).
+Dev defaults are localhost-only at the proxy layer and set backend host checks to
+`localhost`, `127.0.0.1`, plus internal Compose hostname `backend` for frontend SSR calls.
 
 Start:
 
 ```bash
-make docker-up
+make dev-up
 ```
 
 Stop:
 
 ```bash
-make docker-down
+make dev-down
 ```
 
 Logs:
 
 ```bash
-make docker-logs
+make dev-logs
+```
+
+Create backend admin user (running dev backend service):
+
+```bash
+make dev-superuser
 ```
 
 Default Docker endpoint:
 
-- Nginx entrypoint: `http://localhost:8080`
+- Nginx entrypoint: `http://localhost`
 
 To change host port:
 
 ```bash
-NGINX_HOST_PORT=80 docker compose up --build
+NGINX_HOST_PORT=8080 make dev-up
 ```
+
+## Staging / Production-Like (`prod-*`)
 
 Staging TLS deployment (keeps base dev compose unchanged):
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+make prod-up
+```
+
+Other staging stack commands:
+
+```bash
+make prod-build
+make prod-seed
+make prod-superuser
+make prod-logs
+make prod-down
 ```
 
 The staging override expects cert files at:
@@ -180,10 +209,42 @@ Supported flags:
 - `--file <path>`
 - `--reset`
 
-For Docker containers (running backend service):
+Seed local DB via Make:
 
 ```bash
-make docker-seed
+make local-seed
+```
+
+Seed Docker dev backend (running backend service):
+
+```bash
+make dev-seed
+```
+
+Seed Docker staging/prod-like backend (running backend service):
+
+```bash
+make prod-seed
+```
+
+## Superuser Commands
+
+Create local Django superuser:
+
+```bash
+make local-superuser
+```
+
+Create Docker dev Django superuser:
+
+```bash
+make dev-superuser
+```
+
+Create Docker staging/prod-like Django superuser:
+
+```bash
+make prod-superuser
 ```
 
 ## Repo Structure

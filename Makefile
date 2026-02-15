@@ -1,7 +1,16 @@
-.PHONY: help install install-frontend install-backend run dev run-frontend run-backend migrate superuser create-superuser reset-db build lint clean docker-build docker-up docker-down docker-logs docker-up-staging docker-seed
+.PHONY: help \
+	local-install local-install-frontend local-install-backend \
+	local-up local-run local-run-frontend local-run-backend \
+	local-migrate local-superuser local-reset-db local-seed local-seed-projects local-seed-blog \
+	local-build local-lint local-clean \
+	dev-build dev-up dev-down dev-logs dev-seed dev-superuser \
+	prod-build prod-up prod-down prod-logs prod-seed prod-superuser
 
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
+LOCAL_BACKEND_API_BASE_URL ?= http://127.0.0.1:8000
+DEV_COMPOSE := docker compose
+PROD_COMPOSE := docker compose -f docker-compose.yml -f docker-compose.staging.yml
 
 # ============================================================================
 # HELP
@@ -10,94 +19,91 @@ BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
 help:
 	@echo "Deflo & Co - Monorepo Development Commands"
 	@echo ""
-	@echo "Installation:"
-	@echo "  make install              - Install all dependencies (frontend + backend)"
-	@echo "  make install-frontend     - Install frontend dependencies only"
-	@echo "  make install-backend      - Install backend dependencies only"
+	@echo "Local Commands:"
+	@echo "  make local-install        - Install all local dependencies (frontend + backend)"
+	@echo "  make local-install-frontend - Install frontend dependencies only"
+	@echo "  make local-install-backend  - Install backend dependencies only"
+	@echo "  make local-up             - Run frontend + backend local servers concurrently"
+	@echo "  make local-run-frontend   - Start Next.js local dev server"
+	@echo "  make local-run-backend    - Start Django local dev server"
+	@echo "  make local-migrate        - Apply Django migrations"
+	@echo "  make local-superuser      - Create Django superuser"
+	@echo "  make local-reset-db       - Reset local SQLite DB and rerun migrations"
+	@echo "  make local-seed           - Seed blog + project data into local DB"
+	@echo "  make local-build          - Build frontend for production"
+	@echo "  make local-lint           - Run frontend linter"
+	@echo "  make local-clean          - Remove local build artifacts and cache"
 	@echo ""
-	@echo "Development:"
-	@echo "  make dev                  - Run frontend and backend servers (concurrent)"
-	@echo "  make run-frontend         - Start Next.js development server"
-	@echo "  make run-backend          - Start Django development server"
+	@echo "Dev Docker Commands:"
+	@echo "  make dev-build            - Build Docker images with base compose file"
+	@echo "  make dev-up               - Start dev Docker stack"
+	@echo "  make dev-seed             - Seed blog + project data into running dev backend"
+	@echo "  make dev-superuser        - Create Django superuser in running dev backend"
+	@echo "  make dev-down             - Stop and remove dev Docker stack"
+	@echo "  make dev-logs             - Stream dev Docker logs"
 	@echo ""
-	@echo "Database:"
-	@echo "  make migrate              - Apply Django migrations"
-	@echo "  make superuser            - Create Django superuser for admin panel"
-	@echo "  make reset-db             - Reset database (delete and recreate)"
+	@echo "Prod/Staging Docker Commands:"
+	@echo "  make prod-build           - Build Docker images using staging override"
+	@echo "  make prod-up              - Start staging stack in detached mode"
+	@echo "  make prod-seed            - Seed blog + project data into running staging backend"
+	@echo "  make prod-superuser       - Create Django superuser in running staging backend"
+	@echo "  make prod-down            - Stop and remove staging stack"
+	@echo "  make prod-logs            - Stream staging stack logs"
 	@echo ""
-	@echo "Build & Quality:"
-	@echo "  make build                - Build frontend for production"
-	@echo "  make lint                 - Run frontend linter"
-	@echo "  make clean                - Remove build artifacts and cache"
-	@echo ""
-	@echo "Docker:"
-	@echo "  make docker-build         - Build frontend and backend Docker images"
-	@echo "  make docker-up            - Start containers via docker compose"
-	@echo "  make docker-up-staging    - Rebuild and start staging stack in detached mode"
-	@echo "  make docker-seed          - Seed projects + blog data into running Docker backend"
-	@echo "  make docker-down          - Stop and remove docker compose containers"
-	@echo "  make docker-logs          - Stream docker compose logs"
+	@echo "Override local frontend API base with: make local-run-frontend LOCAL_BACKEND_API_BASE_URL=http://127.0.0.1:8000"
 
 # ============================================================================
-# INSTALLATION
+# LOCAL
 # ============================================================================
 
-install: install-frontend install-backend
+local-install: local-install-frontend local-install-backend
 
-install-frontend:
+local-install-frontend:
 	npm install --prefix frontend
 
-install-backend:
+local-install-backend:
 	python3 -m venv backend/.venv
 	$(BACKEND_PYTHON) -m pip install -r backend/requirements.txt
 
-# ============================================================================
-# DEVELOPMENT
-# ============================================================================
-
-dev:
+local-up:
 	@echo "Starting frontend and backend servers (press Ctrl+C to stop both)..."
-	@(trap 'kill 0' SIGINT; $(MAKE) run-frontend & $(MAKE) run-backend &)
+	@(trap 'kill 0' SIGINT; $(MAKE) local-run-frontend & $(MAKE) local-run-backend &)
 
-run: run-frontend
+local-run: local-run-frontend
 
-run-frontend:
-	npm run dev --prefix frontend
+local-run-frontend:
+	BACKEND_API_BASE_URL=$(LOCAL_BACKEND_API_BASE_URL) npm run dev --prefix frontend
 
-run-backend:
+local-run-backend:
 	$(BACKEND_MANAGE) runserver
 
-# ============================================================================
-# DATABASE
-# ============================================================================
-
-migrate:
+local-migrate:
 	$(BACKEND_MANAGE) makemigrations
 	$(BACKEND_MANAGE) migrate
 
-superuser:
+local-superuser:
 	$(BACKEND_MANAGE) createsuperuser
 
-reset-db:
+local-reset-db:
 	rm -f backend/db.sqlite3
-	$(BACKEND_MANAGE) migrate
-	@echo "Database reset complete. Run 'make superuser' to create a new admin user."
+	$(MAKE) local-migrate
+	@echo "Database reset complete. Run 'make local-superuser' to create a new admin user."
 
-# ============================================================================
-# BUILD & QUALITY
-# ============================================================================
+local-seed: local-seed-blog local-seed-projects
 
-build:
+local-seed-projects:
+	$(BACKEND_MANAGE) seed_projects
+
+local-seed-blog:
+	$(BACKEND_MANAGE) seed_blog_posts
+
+local-build:
 	npm run build --prefix frontend
 
-lint:
+local-lint:
 	npm run lint --prefix frontend
 
-# ============================================================================
-# UTILITIES
-# ============================================================================
-
-clean:
+local-clean:
 	rm -rf frontend/.next
 	rm -rf frontend/out
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
@@ -105,24 +111,47 @@ clean:
 	@echo "Clean complete."
 
 # ============================================================================
-# DOCKER
+# DEV DOCKER
 # ============================================================================
 
-docker-build:
-	docker compose build
+dev-build:
+	$(DEV_COMPOSE) build
 
-docker-up:
-	docker compose up --build
+dev-up:
+	$(DEV_COMPOSE) up --build
 
-docker-up-staging:
-	docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+dev-seed:
+	$(DEV_COMPOSE) exec backend python manage.py seed_blog_posts
+	$(DEV_COMPOSE) exec backend python manage.py seed_projects
 
-docker-seed:
-	docker compose exec backend python manage.py seed_blog_posts
-	docker compose exec backend python manage.py seed_projects
+dev-superuser:
+	$(DEV_COMPOSE) exec backend python manage.py createsuperuser
 
-docker-down:
-	docker compose down
+dev-down:
+	$(DEV_COMPOSE) down
 
-docker-logs:
-	docker compose logs -f
+dev-logs:
+	$(DEV_COMPOSE) logs -f
+
+# ============================================================================
+# PROD/STAGING DOCKER
+# ============================================================================
+
+prod-build:
+	$(PROD_COMPOSE) build
+
+prod-up:
+	$(PROD_COMPOSE) up -d --build
+
+prod-seed:
+	$(PROD_COMPOSE) exec backend python manage.py seed_blog_posts
+	$(PROD_COMPOSE) exec backend python manage.py seed_projects
+
+prod-superuser:
+	$(PROD_COMPOSE) exec backend python manage.py createsuperuser
+
+prod-down:
+	$(PROD_COMPOSE) down
+
+prod-logs:
+	$(PROD_COMPOSE) logs -f
