@@ -12,7 +12,7 @@ SECRET_KEY = "replace-me-in-production"
 DEBUG = True
 ALLOWED_HOSTS = _csv_env(
     "ALLOWED_HOSTS",
-    "testing.ntakemori.com,localhost,127.0.0.1",
+    "testing.ntakemori.com,localhost,127.0.0.1,backend,nginx",
 )
 
 # Respect TLS termination at reverse proxy (nginx/cloudflare).

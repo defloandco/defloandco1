@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DefloBlogPostPage from "../../components/deflo/views/blog-post-view";
-import { getBlogPost, getBlogSlugs } from "@/lib/blog-data";
+import { getBlogPost } from "@/lib/blog-data";
+
+export const dynamic = "force-dynamic";
 
 /** Dynamic params contract for the blog post route. */
 type PageProps = {
   params: Promise<{ blog_id: string }>;
 };
-
-/** Generates static params for all known blog post slugs. */
-export function generateStaticParams() {
-  return getBlogSlugs().then((slugs) => slugs.map((slug) => ({ blog_id: slug })));
-}
 
 /** Generates per-post metadata for SEO and social previews. */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

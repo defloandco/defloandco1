@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import DefloBlogPage from "../components/deflo/views/blog-view";
 import { getBlogPosts } from "@/lib/blog-data";
 
+export const dynamic = "force-dynamic";
+
 /** Metadata for the blog index route. */
 export const metadata: Metadata = {
   title: "Blog | Deflo & Co",

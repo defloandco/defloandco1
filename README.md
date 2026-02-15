@@ -45,7 +45,6 @@ App Router routes:
 Dynamic content loading strategy:
 
 - uses backend API when `BACKEND_API_BASE_URL` is set
-- falls back to local seed data when backend is unavailable
 
 ### Backend (`backend/`)
 
@@ -90,6 +89,7 @@ Local seed assets live in `backend/seed_media`.
 
 - `backend/seed_media` is for seed/reference files
 - it is not mounted into runtime Compose containers
+- Compose startup seeds blog + project records by default (`RUN_SEEDS_ON_STARTUP=1`) only when no blog/project records exist.
 
 ## Local Development (non-Docker)
 
@@ -179,6 +179,12 @@ Supported flags:
 
 - `--file <path>`
 - `--reset`
+
+For Docker containers (running backend service):
+
+```bash
+make docker-seed
+```
 
 ## Repo Structure
 

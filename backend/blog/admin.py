@@ -115,6 +115,15 @@ class BlogPostAdminForm(forms.ModelForm):
         cleaned_data["content_sections"] = _editor_text_to_sections(article_body)
         return cleaned_data
 
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        # `content_sections` is not rendered in the admin fieldset; persist parsed article body explicitly.
+        instance.content_sections = self.cleaned_data.get("content_sections", [])
+        if commit:
+            instance.save()
+            self.save_m2m()
+        return instance
+
 
 @admin.register(BlogPost)
 class BlogPostAdmin(admin.ModelAdmin):

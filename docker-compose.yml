@@ -6,6 +6,7 @@ services:
       SQLITE_PATH: ${DOCKER_SQLITE_PATH:-/data/db.sqlite3}
       MEDIA_ROOT: ${DOCKER_MEDIA_ROOT:-/data/media}
       STATIC_ROOT: ${DOCKER_STATIC_ROOT:-/data/static}
+      RUN_SEEDS_ON_STARTUP: ${RUN_SEEDS_ON_STARTUP:-1}
     # Runtime persistence for SQLite + uploads (not backend/seed_media).
     volumes:
       - backend_data:/data

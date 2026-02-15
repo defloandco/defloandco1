@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DefloProjectPage from "../../components/deflo/views/project-view";
-import { getProjectRecord, getProjectSlugs } from "@/lib/project-data";
+import { getProjectRecord } from "@/lib/project-data";
+
+export const dynamic = "force-dynamic";
 
 /** Dynamic params contract for the project detail route. */
 type PageProps = {
   params: Promise<{ project_id: string }>;
 };
-
-/** Generates static params for all known project slugs. */
-export function generateStaticParams() {
-  return getProjectSlugs().then((slugs) => slugs.map((slug) => ({ project_id: slug })));
-}
 
 /** Generates per-project metadata for SEO and social previews. */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
