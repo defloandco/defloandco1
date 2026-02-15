@@ -128,13 +128,26 @@ export function DefloNavbar({
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="inline-flex h-[25px] w-[30px] flex-col justify-between bg-transparent p-[5px] md:hidden"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
-          <span className="h-0.5 w-6 bg-white" />
-          <span className="h-0.5 w-6 bg-white" />
-          <span className="h-0.5 w-6 bg-white" />
+          <span
+            className={`block h-[3px] w-full origin-center bg-white transition-all duration-300 ease-in-out ${
+              menuOpen ? "translate-x-[6px] translate-y-[6px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`block h-[3px] w-full origin-center bg-white transition-all duration-300 ease-in-out ${
+              menuOpen ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`block h-[3px] w-full origin-center bg-white transition-all duration-300 ease-in-out ${
+              menuOpen ? "translate-x-[7px] -translate-y-[6px] -rotate-45" : ""
+            }`}
+          />
         </button>
 
         <div className="hidden items-center gap-8 md:flex lg:gap-11">
