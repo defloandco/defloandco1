@@ -1,13 +1,62 @@
 """Custom Django admin hub views for content, automation, and settings."""
 
+import os
+import re
 from django.contrib import admin
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.safestring import mark_safe
 
 from blog.models import BlogPost
 from cms.models import Asset
 from projects.models import Project
+
+
+def _parse_markdown_to_html(markdown_text: str) -> str:
+    """Convert basic markdown to HTML."""
+    html = markdown_text
+    
+    # Headings
+    html = re.sub(r'^### (.*?)$', r'<h3>\1</h3>', html, flags=re.MULTILINE)
+    html = re.sub(r'^## (.*?)$', r'<h2>\1</h2>', html, flags=re.MULTILINE)
+    html = re.sub(r'^# (.*?)$', r'<h1>\1</h1>', html, flags=re.MULTILINE)
+    
+    # Bold
+    html = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', html)
+    
+    # Italic
+    html = re.sub(r'\*(.*?)\*', r'<em>\1</em>', html)
+    
+    # Links
+    html = re.sub(r'\[(.*?)\]\((.*?)\)', r'<a href="\2">\1</a>', html)
+    
+    # Lists
+    html = re.sub(r'^\- (.*?)$', r'<li>\1</li>', html, flags=re.MULTILINE)
+    html = re.sub(r'(<li>.*?</li>)', r'<ul>\1</ul>', html, flags=re.DOTALL)
+    html = html.replace('</ul>\n<ul>', '\n')
+    
+    # Horizontal rule
+    html = re.sub(r'^\-{3,}$', r'<hr>', html, flags=re.MULTILINE)
+    
+    # Line breaks to paragraphs
+    paragraphs = [p.strip() for p in html.split('\n\n') if p.strip()]
+    html = ''.join(f'<p>{p}</p>' if not any(tag in p for tag in ['<h', '<ul>', '<hr', '<li>']) else p for p in paragraphs)
+    
+    return html
+
+
+def _read_patch_notes() -> str:
+    """Read and parse PATCH_NOTES.md from project root."""
+    try:
+        patch_notes_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'PATCH_NOTES.md')
+        if os.path.exists(patch_notes_path):
+            with open(patch_notes_path, 'r') as f:
+                markdown_content = f.read()
+            return mark_safe(_parse_markdown_to_html(markdown_content))
+    except Exception:
+        pass
+    return ""
 
 
 def _admin_context(request, title: str) -> dict:

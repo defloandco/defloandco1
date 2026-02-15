@@ -1,5 +1,6 @@
 {% extends "admin/base_site.html" %}
 {% load i18n %}
+{% load cms_tags %}
 
 {% block extrastyle %}
 {{ block.super }}
@@ -92,6 +93,69 @@
     color: #ffffff;
     filter: brightness(1.06);
   }
+
+  .sn-patch-notes {
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sn-border);
+  }
+
+  .sn-patch-notes h1,
+  .sn-patch-notes h2,
+  .sn-patch-notes h3 {
+    margin: 12px 0 8px 0;
+    color: var(--sn-text);
+  }
+
+  .sn-patch-notes h1 {
+    font-size: 20px;
+    margin-top: 0;
+  }
+
+  .sn-patch-notes h2 {
+    font-size: 18px;
+  }
+
+  .sn-patch-notes h3 {
+    font-size: 16px;
+  }
+
+  .sn-patch-notes p {
+    margin: 8px 0;
+    color: var(--sn-subtle);
+    line-height: 1.5;
+  }
+
+  .sn-patch-notes ul {
+    margin: 8px 0;
+    padding-left: 24px;
+  }
+
+  .sn-patch-notes li {
+    margin: 4px 0;
+    color: var(--sn-subtle);
+    line-height: 1.5;
+  }
+
+  .sn-patch-notes strong {
+    color: var(--sn-text);
+    font-weight: 600;
+  }
+
+  .sn-patch-notes a {
+    color: var(--sn-accent);
+    text-decoration: none;
+  }
+
+  .sn-patch-notes a:hover {
+    text-decoration: underline;
+  }
+
+  .sn-patch-notes hr {
+    margin: 12px 0;
+    border: none;
+    border-top: 1px solid var(--sn-border);
+  }
 </style>
 {% endblock %}
 
@@ -102,6 +166,11 @@
     <p class="sn-home-subtitle">
       Choose where to work. Content is for frontend site data management. Automation is reserved for internal tools, jobs, and utility workflows.
     </p>
+    {% with patch_notes_content=patch_notes %}
+      {% if patch_notes_content %}
+        <div class="sn-patch-notes">{{ patch_notes_content }}</div>
+      {% endif %}
+    {% endwith %}
   </section>
 
   <section class="sn-main-grid">
