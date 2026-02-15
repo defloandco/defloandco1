@@ -2,6 +2,7 @@
 
 import os
 import re
+from pathlib import Path
 from django.contrib import admin
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render
@@ -49,10 +50,14 @@ def _parse_markdown_to_html(markdown_text: str) -> str:
 def _read_patch_notes() -> str:
     """Read and parse PATCH_NOTES.md from project root."""
     try:
-        patch_notes_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'PATCH_NOTES.md')
-        if os.path.exists(patch_notes_path):
-            with open(patch_notes_path, 'r') as f:
-                markdown_content = f.read()
+        current_path = Path(__file__).resolve()
+        candidate_paths = [
+            current_path.parents[1] / "PATCH_NOTES.md",  # /app/PATCH_NOTES.md in Docker
+            current_path.parents[2] / "PATCH_NOTES.md",  # repo-root/PATCH_NOTES.md in local dev
+        ]
+        patch_notes_path = next((path for path in candidate_paths if path.exists()), None)
+        if patch_notes_path:
+            markdown_content = patch_notes_path.read_text(encoding="utf-8")
             return mark_safe(_parse_markdown_to_html(markdown_content))
     except Exception:
         pass

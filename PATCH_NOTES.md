@@ -3,7 +3,7 @@
 ## Latest Updates
 
 ### Contact Form + Inbox (Feb 15, 2026)
-Great news, Sarah: contact submissions are now live and flowing into your admin inbox. You can review messages from the new **Contact Inbox** card on the dashboard or from the **Contacts** link in the top navigation.
+Contact submissions are now live and flowing into your admin inbox. You can review messages from the new **Contact Inbox** card on the dashboard or from the **Contacts** link in the top navigation.
 
 ---
 

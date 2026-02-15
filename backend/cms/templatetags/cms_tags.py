@@ -2,6 +2,7 @@
 
 import os
 import re
+from pathlib import Path
 from django import template
 from django.utils.safestring import mark_safe
 
@@ -77,16 +78,19 @@ def _parse_markdown_to_html(markdown_text: str) -> str:
 def patch_notes():
     """Load and parse PATCH_NOTES.md from project root."""
     try:
-        # Get the project root (three levels up from this file)
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        project_root = os.path.dirname(os.path.dirname(os.path.dirname(current_dir)))
-        patch_notes_path = os.path.join(project_root, 'PATCH_NOTES.md')
-        
-        if os.path.exists(patch_notes_path):
-            with open(patch_notes_path, 'r') as f:
-                markdown_content = f.read()
-            html = _parse_markdown_to_html(markdown_content)
-            return mark_safe(html)
+        current_path = Path(__file__).resolve()
+        candidate_paths = [
+            current_path.parents[2] / "PATCH_NOTES.md",  # /app/PATCH_NOTES.md in Docker
+            current_path.parents[3] / "PATCH_NOTES.md",  # repo-root/PATCH_NOTES.md in local dev
+        ]
+
+        patch_notes_path = next((path for path in candidate_paths if path.exists()), None)
+        if not patch_notes_path:
+            return ""
+
+        markdown_content = patch_notes_path.read_text(encoding="utf-8")
+        html = _parse_markdown_to_html(markdown_content)
+        return mark_safe(html)
     except Exception:
         pass
     

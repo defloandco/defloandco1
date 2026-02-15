@@ -13,6 +13,7 @@ services:
     volumes:
       - backend_data:/data
       - static_data:/data/static
+      - ./PATCH_NOTES.md:/app/PATCH_NOTES.md:ro
 
   frontend:
     build:
