@@ -116,7 +116,9 @@
         <p class="sn-desc">{{ card.description }}</p>
         <div class="sn-actions">
           <a class="sn-btn" href="{{ card.view_url }}">View</a>
-          <a class="sn-btn primary" href="{{ card.add_url }}">Add New</a>
+          {% if card.add_url %}
+            <a class="sn-btn primary" href="{{ card.add_url }}">{{ card.add_label|default:"Add New" }}</a>
+          {% endif %}
         </div>
       </article>
     {% endfor %}

@@ -19,7 +19,7 @@ This repository is used to:
 
 ## Current Site Behavior
 
-- Contact form UI is present but submissions are intentionally disabled for staging preview.
+- Contact form submissions are enabled and persisted through `POST /api/contact/`.
 - The site is configured with anti-indexing signals:
   - `robots.txt` disallow all
   - page-level `meta robots` noindex/nofollow
@@ -59,6 +59,7 @@ API endpoints:
 - `GET /api/projects/<slug>/`
 - `GET /api/blog/`
 - `GET /api/blog/<slug>/`
+- `POST /api/contact/`
 
 Admin:
 

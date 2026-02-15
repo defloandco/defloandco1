@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.urls import include, path
 
 from cms.admin_views import automation_hub, content_hub, settings_hub
+from cms.api_views import contact_submission_api
 
 admin.site.site_header = "Deflo & Co Admin"
 admin.site.site_title = "Deflo & Co CMS"
@@ -24,6 +25,7 @@ urlpatterns = [
     path("health/", health),
     path("api/projects/", include("projects.urls")),
     path("api/blog/", include("blog.urls")),
+    path("api/contact/", contact_submission_api, name="contact-submission-api"),
 ]
 
 if settings.DEBUG:

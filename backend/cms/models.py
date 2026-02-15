@@ -127,3 +127,23 @@ class WebmasterSettings(models.Model):
     def __str__(self) -> str:
         """Human-readable label for admin interface."""
         return f"Settings for {self.user.get_full_name() or self.user.username}"
+
+
+class Contact(models.Model):
+    """User-submitted contact form entry captured from the public site."""
+
+    first_name = models.CharField(max_length=100)
+    last_name = models.CharField(max_length=100)
+    email = models.EmailField(max_length=254)
+    referral_source = models.CharField(max_length=255, blank=True)
+    message = models.TextField()
+    submitted_from = models.GenericIPAddressField(blank=True, null=True)
+    user_agent = models.CharField(max_length=512, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self) -> str:
+        full_name = f"{self.first_name} {self.last_name}".strip()
+        return f"{full_name or 'Contact'} <{self.email}>"

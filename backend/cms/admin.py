@@ -4,7 +4,7 @@ from django.utils.html import format_html
 from blog.models import BlogPost
 from projects.models import Project
 
-from .models import Asset, WebmasterSettings
+from .models import Asset, Contact, WebmasterSettings
 
 
 class AssetProjectFilter(admin.SimpleListFilter):
@@ -140,4 +140,31 @@ class WebmasterSettingsAdmin(admin.ModelAdmin):
     
     def has_delete_permission(self, request, obj=None):
         """Prevent accidental deletion of settings."""
+        return False
+
+
+@admin.register(Contact)
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ("first_name", "last_name", "contacted_on", "email", "message")
+    list_filter = ("created_at",)
+    search_fields = ("first_name", "last_name", "email", "referral_source", "message")
+    ordering = ("-created_at", "-id")
+    readonly_fields = (
+        "first_name",
+        "last_name",
+        "email",
+        "referral_source",
+        "message",
+        "submitted_from",
+        "user_agent",
+        "created_at",
+    )
+    fields = readonly_fields
+
+    @admin.display(ordering="created_at", description="Contacted On")
+    def contacted_on(self, obj: Contact):
+        return obj.created_at
+
+    def has_add_permission(self, request):
+        del request
         return False

@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.utils.safestring import mark_safe
 
 from blog.models import BlogPost
-from cms.models import Asset
+from cms.models import Asset, Contact
 from projects.models import Project
 
 
@@ -93,6 +93,12 @@ def content_hub(request):
             "description": "Manage all static assets (images, video, docs) in one library.",
             "view_url": reverse("admin:cms_asset_changelist"),
             "add_url": reverse("admin:cms_asset_add"),
+        },
+        {
+            "name": "Contact Submissions",
+            "count": Contact.objects.count(),
+            "description": "Review messages submitted by visitors from the contact form.",
+            "view_url": reverse("admin:cms_contact_changelist"),
         },
     ]
     return render(request, "admin/content_hub.html", context)
