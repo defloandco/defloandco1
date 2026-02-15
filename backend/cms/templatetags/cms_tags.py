@@ -29,9 +29,27 @@ def _parse_markdown_to_html(markdown_text: str) -> str:
     # Horizontal rule
     html = re.sub(r'^\-{3,}$', r'<hr>', html, flags=re.MULTILINE)
     
-    # Lists
-    html = re.sub(r'^\- (.*?)$', r'<li>\1</li>', html, flags=re.MULTILINE)
-    html = re.sub(r'(?:^|\n)(<li>.*?(?:</li>\n?)*)', lambda m: '<ul>\n' + m.group(1) + '</ul>', html, flags=re.MULTILINE)
+    # Lists - handle before paragraphs
+    lines = html.split('\n')
+    list_html = []
+    in_list = False
+    
+    for line in lines:
+        if line.strip().startswith('- '):
+            if not in_list:
+                list_html.append('<ul>')
+                in_list = True
+            list_html.append('<li>' + line.strip()[2:] + '</li>')
+        else:
+            if in_list:
+                list_html.append('</ul>')
+                in_list = False
+            list_html.append(line)
+    
+    if in_list:
+        list_html.append('</ul>')
+    
+    html = '\n'.join(list_html)
     
     # Paragraphs (wrap text not already in tags)
     lines = html.split('\n')

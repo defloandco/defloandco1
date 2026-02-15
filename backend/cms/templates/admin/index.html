@@ -129,10 +129,12 @@
   .sn-patch-notes ul {
     margin: 8px 0;
     padding-left: 24px;
+    list-style-position: outside;
   }
 
   .sn-patch-notes li {
-    margin: 4px 0;
+    margin: 0;
+    padding: 0 0 4px 0;
     color: var(--sn-subtle);
     line-height: 1.5;
   }
@@ -162,15 +164,11 @@
 {% block content %}
 <div class="sn-home-shell">
   <section class="sn-home-hero">
-    <h1 class="sn-home-title">Backend Dashboard</h1>
-    <p class="sn-home-subtitle">
-      Choose where to work. Content is for frontend site data management. Automation is reserved for internal tools, jobs, and utility workflows.
-    </p>
-    {% with patch_notes_content=patch_notes %}
-      {% if patch_notes_content %}
-        <div class="sn-patch-notes">{{ patch_notes_content }}</div>
-      {% endif %}
-    {% endwith %}
+    <h1 class="sn-home-title">Hi Sarah, this is written from Nick! Below you'll find a list of the recent changes and updates.</h1>
+    {% patch_notes as patch_notes_content %}
+    {% if patch_notes_content %}
+      <div class="sn-patch-notes">{{ patch_notes_content }}</div>
+    {% endif %}
   </section>
 
   <section class="sn-main-grid">
