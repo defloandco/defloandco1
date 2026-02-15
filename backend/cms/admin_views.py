@@ -114,14 +114,28 @@ def automation_hub(request):
 @staff_member_required
 def settings_hub(request):
     """Render the settings hub with common administrative actions."""
+    
+    from django.shortcuts import redirect
+    from .models import WebmasterSettings
+
+    # Get or create WebmasterSettings for the current user
+    webmaster_settings, _ = WebmasterSettings.objects.get_or_create(user=request.user)
+    
+    # Handle POST requests to save API keys
+    if request.method == "POST":
+        webmaster_settings.api_key_1 = request.POST.get("api_key_1", "").strip()
+        webmaster_settings.api_key_2 = request.POST.get("api_key_2", "").strip()
+        webmaster_settings.api_key_3 = request.POST.get("api_key_3", "").strip()
+        webmaster_settings.save()
+        # Redirect to GET to avoid form resubmission
+        return redirect("admin_settings_hub")
 
     context = _admin_context(request, "Settings")
     context["settings_links"] = [
         {"label": "Change Password", "url": reverse("admin:password_change")},
         {"label": "Users", "url": reverse("admin:auth_user_changelist")},
         {"label": "Groups", "url": reverse("admin:auth_group_changelist")},
-        {"label": "Content Hub", "url": reverse("admin_content_hub")},
-        {"label": "Automation Hub", "url": reverse("admin_automation_hub")},
         {"label": "Logout", "url": reverse("admin:logout"), "method": "post"},
     ]
+    context["webmaster_settings"] = webmaster_settings
     return render(request, "admin/settings_hub.html", context)

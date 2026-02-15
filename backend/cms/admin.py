@@ -4,7 +4,7 @@ from django.utils.html import format_html
 from blog.models import BlogPost
 from projects.models import Project
 
-from .models import Asset
+from .models import Asset, WebmasterSettings
 
 
 class AssetProjectFilter(admin.SimpleListFilter):
@@ -126,3 +126,18 @@ class AssetAdmin(admin.ModelAdmin):
             resolved_src,
             obj.alt_text or obj.title or "Asset preview",
         )
+
+
+@admin.register(WebmasterSettings)
+class WebmasterSettingsAdmin(admin.ModelAdmin):
+    list_display = ("user", "updated_at")
+    readonly_fields = ("user", "created_at", "updated_at")
+    fields = ("user", "api_key_1", "api_key_2", "api_key_3", "created_at", "updated_at")
+    
+    def has_add_permission(self, request):
+        """Only allow one WebmasterSettings instance."""
+        return not WebmasterSettings.objects.exists()
+    
+    def has_delete_permission(self, request, obj=None):
+        """Prevent accidental deletion of settings."""
+        return False

@@ -88,6 +88,11 @@
     gap: 8px;
   }
 
+  .sn-settings-links li {
+    list-style: none;
+    margin: 0;
+  }
+
   .sn-settings-links a {
     display: block;
     text-decoration: none;
@@ -124,6 +129,65 @@
   .sn-settings-links button:hover {
     border-color: var(--sn-accent);
     color: var(--sn-accent);
+  }
+
+  .sn-settings-form {
+    margin: 0;
+  }
+
+  .sn-settings-form-field {
+    margin-bottom: 14px;
+  }
+
+  .sn-settings-form-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--sn-text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .sn-settings-form-field input {
+    width: 100%;
+    max-width: 500px;
+    padding: 8px 10px;
+    border: 1px solid var(--sn-border);
+    border-radius: 8px;
+    background: var(--sn-panel);
+    color: var(--sn-text);
+    font-family: monospace;
+    font-size: 12px;
+    box-sizing: border-box;
+  }
+
+  .sn-settings-form-field input:focus {
+    outline: none;
+    border-color: var(--sn-accent);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.1);
+  }
+
+  .sn-settings-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .sn-settings-submit {
+    background: linear-gradient(90deg, var(--sn-accent) 0%, var(--sn-accent-2) 100%);
+    color: #ecfeff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .sn-settings-submit:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
   }
 </style>
 {% endblock %}
@@ -176,6 +240,29 @@
           </li>
         {% endfor %}
       </ul>
+    </article>
+
+    <article class="sn-settings-card">
+      <h2>Integration Settings</h2>
+      <p>API keys and credentials for third-party service integrations.</p>
+      <form method="post" class="sn-settings-form">
+        {% csrf_token %}
+        <div class="sn-settings-form-field">
+          <label for="api_key_1">API Key 1</label>
+          <input type="text" id="api_key_1" name="api_key_1" value="{{ webmaster_settings.api_key_1 }}" placeholder="Paste your API key here">
+        </div>
+        <div class="sn-settings-form-field">
+          <label for="api_key_2">API Key 2</label>
+          <input type="text" id="api_key_2" name="api_key_2" value="{{ webmaster_settings.api_key_2 }}" placeholder="Paste your API key here">
+        </div>
+        <div class="sn-settings-form-field">
+          <label for="api_key_3">API Key 3</label>
+          <input type="text" id="api_key_3" name="api_key_3" value="{{ webmaster_settings.api_key_3 }}" placeholder="Paste your API key here">
+        </div>
+        <div class="sn-settings-form-actions">
+          <button type="submit" class="sn-settings-submit">Save Settings</button>
+        </div>
+      </form>
     </article>
   </section>
 </div>

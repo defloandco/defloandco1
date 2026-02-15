@@ -2,6 +2,7 @@
 
 import re
 
+from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -83,3 +84,46 @@ class Asset(models.Model):
             label = re.sub(r"[-_]+", " ", slug).strip().title()
             labels.append(label or slug)
         return labels
+
+
+class WebmasterSettings(models.Model):
+    """Webmaster configuration and API credentials for integrations."""
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='webmaster_settings',
+        help_text="The webmaster user account"
+    )
+    
+    # API Keys and credentials (flexible for future integrations)
+    api_key_1 = models.CharField(
+        max_length=500,
+        blank=True,
+        verbose_name="API Key 1",
+        help_text="Reserved for future integrations"
+    )
+    api_key_2 = models.CharField(
+        max_length=500,
+        blank=True,
+        verbose_name="API Key 2",
+        help_text="Reserved for future integrations"
+    )
+    api_key_3 = models.CharField(
+        max_length=500,
+        blank=True,
+        verbose_name="API Key 3",
+        help_text="Reserved for future integrations"
+    )
+    
+    # Metadata
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Webmaster Settings"
+        verbose_name_plural = "Webmaster Settings"
+
+    def __str__(self) -> str:
+        """Human-readable label for admin interface."""
+        return f"Settings for {self.user.get_full_name() or self.user.username}"

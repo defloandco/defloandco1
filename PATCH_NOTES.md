@@ -2,6 +2,11 @@
 
 ## Latest Updates
 
+### API Key Management (Feb 14, 2026)
+Settings now has an Integration Settings section where you can securely store API keys for future third-party integrations. Just head to Settings and scroll down to manage your integration credentials.
+
+---
+
 ### Patch Notes System (Feb 14, 2026)
 We've added a new patch notes feature so we can communicate important updates directly from the dashboard. Any changes we make will be announced here.
 
