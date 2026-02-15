@@ -129,6 +129,7 @@ class BlogPostAdminForm(forms.ModelForm):
 class BlogPostAdmin(admin.ModelAdmin):
     form = BlogPostAdminForm
     change_form_template = "admin/blog/blogpost/change_form.html"
+    change_list_template = "admin/blog/blogpost/change_list.html"
     list_display = (
         "title",
         "slug",

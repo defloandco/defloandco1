@@ -1,0 +1,19 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block content_title %}
+<section class="sn-contact-list-head">
+  <div>
+    <h1 class="sn-contact-list-title">Contact Inbox</h1>
+    <p class="sn-contact-list-subtitle">
+      Review inbound website leads and follow up quickly with new inquiries.
+    </p>
+  </div>
+  <div class="sn-contact-list-badges">
+    <span class="sn-contact-list-badge">Total: {{ cl.result_count }}</span>
+    {% if cl.is_filtered %}
+      <span class="sn-contact-list-badge">Filtered</span>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

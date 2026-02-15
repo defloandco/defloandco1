@@ -1,0 +1,19 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block content_title %}
+<section class="sn-blog-list-head">
+  <div>
+    <h1 class="sn-blog-list-title">Blog Posts</h1>
+    <p class="sn-blog-list-subtitle">
+      Manage publication status, featured flags, and ordering for your editorial feed.
+    </p>
+  </div>
+  <div class="sn-blog-list-badges">
+    <span class="sn-blog-list-badge">Total: {{ cl.result_count }}</span>
+    {% if cl.is_filtered %}
+      <span class="sn-blog-list-badge">Filtered</span>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

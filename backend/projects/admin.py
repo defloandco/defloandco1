@@ -56,6 +56,7 @@ class ProjectAssetInline(admin.TabularInline):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     change_form_template = "admin/projects/project/change_form.html"
+    change_list_template = "admin/projects/project/change_list.html"
     list_display = (
         "title",
         "slug",

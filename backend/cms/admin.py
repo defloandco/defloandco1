@@ -145,6 +145,7 @@ class WebmasterSettingsAdmin(admin.ModelAdmin):
 
 @admin.register(Contact)
 class ContactAdmin(admin.ModelAdmin):
+    change_list_template = "admin/cms/contact/change_list.html"
     list_display = ("first_name", "last_name", "contacted_on", "email", "message")
     list_filter = ("created_at",)
     search_fields = ("first_name", "last_name", "email", "referral_source", "message")
@@ -160,6 +161,9 @@ class ContactAdmin(admin.ModelAdmin):
         "created_at",
     )
     fields = readonly_fields
+
+    class Media:
+        css = {"all": ("cms/admin/contact-list.css",)}
 
     @admin.display(ordering="created_at", description="Contacted On")
     def contacted_on(self, obj: Contact):
