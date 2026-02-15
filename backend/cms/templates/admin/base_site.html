@@ -127,6 +127,28 @@
     });
   })();
 </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var menuToggle = document.getElementById("sn-menu-toggle");
+    var nav = document.querySelector(".sn-topnav");
+
+    if (menuToggle && nav) {
+      menuToggle.addEventListener("click", function () {
+        menuToggle.classList.toggle("open");
+        nav.classList.toggle("sn-menu-open");
+      });
+
+      // Close menu when a link is clicked
+      var navLinks = nav.querySelectorAll("a");
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          menuToggle.classList.remove("open");
+          nav.classList.remove("sn-menu-open");
+        });
+      });
+    }
+  });
+</script>
 {% endif %}
 {% endblock %}
 
@@ -172,7 +194,7 @@
   #header {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -305,19 +327,59 @@
   .sn-settings-gear-link {
     padding: 8px 10px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
   }
 
   .sn-settings-gear-link svg {
-    display: block;
+    display: inline-block;
     transition: transform 0.3s ease;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    vertical-align: middle;
   }
 
   .sn-settings-gear-link:hover svg {
     transform: rotate(20deg);
+  }
+
+  .sn-settings-text {
+    display: none;
+    margin-left: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 1080px) {
+    .sn-topnav.sn-menu-open .sn-settings-gear-link {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--sn-panel-2);
+      margin-top: 6px;
+      gap: 8px;
+    }
+
+    .sn-topnav.sn-menu-open .sn-settings-gear-link .sn-settings-text {
+      display: inline;
+      margin-left: 0;
+    }
+
+    .sn-topnav.sn-menu-open .sn-settings-gear-link:hover {
+      background: var(--sn-accent);
+      color: #ecfeff;
+    }
+
+    .sn-topnav.sn-menu-open .sn-settings-gear-link:hover svg {
+      transform: rotate(20deg);
+    }
   }
 
   .sn-topnav-dropdown {
@@ -517,9 +579,161 @@
     background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
   }
 
+  #sn-menu-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #sn-menu-toggle:hover {
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: 6px;
+  }
+
+  #sn-menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+
+  #sn-menu-toggle.open span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+
+  #sn-menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  #sn-menu-toggle.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+
   @media (max-width: 1080px) {
+    #sn-menu-toggle {
+      display: flex;
+    }
+
     .sn-topnav {
       display: none;
+    }
+
+    .sn-topnav.sn-menu-open {
+      display: block;
+      position: fixed;
+      top: 92px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100vh - 92px);
+      background: var(--sn-bg);
+      border-top: 1px solid var(--sn-border);
+      z-index: 50;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .sn-topnav.sn-menu-open ul.sn-topnav-list {
+      flex-direction: column;
+      background: none;
+      border-radius: 0;
+      padding: 0;
+      gap: 0;
+      height: 100%;
+      width: 100%;
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-list > li {
+      width: 100%;
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-link {
+      width: 100%;
+      display: block;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--sn-panel-2);
+      color: var(--sn-text);
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: capitalize;
+      letter-spacing: 0;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-link:hover {
+      background: var(--sn-accent);
+      color: #ecfeff;
+      border-color: var(--sn-accent-2);
+      transform: translateX(4px);
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-dropdown {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      margin: 6px 0 6px 20px;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-dropdown li {
+      margin-bottom: 0;
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-dropdown a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: var(--sn-subtle);
+      font-size: 13px;
+      background: none;
+      margin-bottom: 4px;
+      border-left: 2px solid var(--sn-accent);
+      padding-left: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .sn-topnav.sn-menu-open .sn-topnav-dropdown a:hover {
+      background: rgba(34, 197, 94, 0.08);
+      color: var(--sn-text);
+      padding-left: 14px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #header {
+      gap: 8px;
+      padding: 8px 12px;
+      min-height: 56px;
+    }
+
+    #site-name a {
+      font-size: 14px;
+    }
+
+    #sn-menu-toggle {
+      width: 36px;
+      height: 36px;
     }
   }
 
@@ -622,16 +836,19 @@
 <div id="site-name">
   <a href="{% url 'admin:index' %}">Deflo & Co CMS</a>
 </div>
+<button id="sn-menu-toggle" aria-label="Toggle navigation menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
 <nav class="sn-topnav" aria-label="Primary admin navigation">
   <ul class="sn-topnav-list">
     <li><a class="sn-topnav-link" href="{% url 'admin:index' %}">Dashboard</a></li>
     <li>
       <a class="sn-topnav-link" href="{% url 'admin_content_hub' %}">Content</a>
       <ul class="sn-topnav-dropdown">
-        <li><a href="{% url 'admin_content_hub' %}">Content Hub</a></li>
         <li><a href="{% url 'admin:projects_project_changelist' %}">Projects</a></li>
         <li><a href="{% url 'admin:blog_blogpost_changelist' %}">Blog Posts</a></li>
-        <li><a href="{% url 'admin:projects_projectasset_changelist' %}">Project Assets</a></li>
         <li><a href="{% url 'admin:cms_asset_changelist' %}">Asset Library</a></li>
       </ul>
     </li>
@@ -640,9 +857,14 @@
     <li style="margin-left: 6px; border-left: 1px solid rgba(255, 255, 255, 0.1); padding-left: 6px;">
       <a href="{% url 'admin_settings_hub' %}" class="sn-topnav-link sn-settings-gear-link" aria-label="Settings" title="Settings">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L13 6H11L12 2ZM12 22L13 18H11L12 22ZM2 12L6 11V13L2 12ZM22 12L18 11V13L22 12ZM5.5 5.5L8.5 8.5L7 10L4 7L5.5 5.5ZM18.5 18.5L15.5 15.5L17 14L20 17L18.5 18.5ZM18.5 5.5L20 7L17 10L15.5 8.5L18.5 5.5ZM5.5 18.5L4 17L7 14L8.5 15.5L5.5 18.5Z" fill="currentColor"/>
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <!-- Outer cog teeth -->
+          <path d="M12 2V5M12 19V22M22 12H19M5 12H2M19.07 4.93L16.95 7.05M7.05 16.95L4.93 19.07M19.07 19.07L16.95 16.95M7.05 7.05L4.93 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Center circle -->
+          <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+          <!-- Inner center dot -->
+          <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
         </svg>
+        <span class="sn-settings-text">Settings</span>
       </a>
     </li>
   </ul>
