@@ -1,6 +1,6 @@
-# Deflo & Co Staging Site
+# Deflo & Co Site
 
-A staging-focused rebuild of the Deflo & Co portfolio site using a Next.js frontend and a Django backend.
+A rebuild of the Deflo & Co portfolio site using a Next.js frontend and a Django backend.
 
 ## Purpose
 
@@ -8,7 +8,6 @@ This repository is used to:
 
 - preview and iterate on the public-facing design
 - manage project/blog content from Django
-- expose a staging deployment path that is intentionally not indexable by search engines
 
 ## Stack
 
@@ -26,7 +25,6 @@ This repository is used to:
   - Nginx `X-Robots-Tag` noindex/nofollow
 - Nginx host filtering:
   - Docker dev (`nginx/default.conf`) allows only `localhost` and `127.0.0.1`
-  - Staging (`nginx/default.staging.conf`) allows only `testing.ntakemori.com`
 
 ## Architecture
 
@@ -168,95 +166,6 @@ To change host port:
 NGINX_HOST_PORT=8080 make dev-up
 ```
 
-## Staging / Production-Like (`prod-*`)
-
-Staging TLS deployment (keeps base dev compose unchanged):
-
-```bash
-make prod-up
-```
-
-The staging override (`docker-compose.staging.yml`) sets backend host policy to:
-
-- `ALLOWED_HOSTS=testing.ntakemori.com,backend`
-- `CSRF_TRUSTED_ORIGINS=https://testing.ntakemori.com`
-
-These can be overridden via:
-
-- `STAGING_ALLOWED_HOSTS`
-- `STAGING_CSRF_TRUSTED_ORIGINS`
-
-Other staging stack commands:
-
-```bash
-make prod-build
-make prod-seed
-make prod-superuser
-make prod-logs
-make prod-down
-```
-
-The staging override expects cert files at:
-
-- `nginx/certs/testing.ntakemori.com.crt`
-- `nginx/certs/testing.ntakemori.com.key`
-
-## Staging Deploy Runbook
-
-Run from repo root on the staging host.
-
-### Standard Deploy (Keep Existing Data)
-
-1. Pull latest code.
-```bash
-git pull
-```
-2. Recreate/update staging stack.
-```bash
-make prod-up
-```
-3. Check logs until services are healthy.
-```bash
-make prod-logs
-```
-4. Run one-time setup only if needed:
-- Seed content: `make prod-seed`
-- Create admin user: `make prod-superuser`
-5. Smoke-check endpoints:
-```bash
-curl -I https://testing.ntakemori.com/
-curl -I https://testing.ntakemori.com/health/
-curl -I https://testing.ntakemori.com/admin/
-```
-
-### Full Reset Deploy (Destroy Existing Data)
-
-Use this when you intentionally want a fresh DB/media state.
-
-1. Pull latest code.
-```bash
-git pull
-```
-2. Stop stack and remove project volumes (destructive).
-```bash
-docker compose -f docker-compose.yml -f docker-compose.staging.yml down -v --remove-orphans
-```
-3. Recreate stack.
-```bash
-make prod-up
-```
-4. Seed fresh content and create admin user.
-```bash
-make prod-seed
-make prod-superuser
-```
-5. Run the same smoke checks:
-```bash
-curl -I https://testing.ntakemori.com/
-curl -I https://testing.ntakemori.com/health/
-curl -I https://testing.ntakemori.com/admin/
-```
-
 ## Seed Commands
 
 Seed projects:
@@ -288,12 +197,6 @@ Seed Docker dev backend (running backend service):
 make dev-seed
 ```
 
-Seed Docker staging/prod-like backend (running backend service):
-
-```bash
-make prod-seed
-```
-
 ## Superuser Commands
 
 Create local Django superuser:
@@ -306,12 +209,6 @@ Create Docker dev Django superuser:
 
 ```bash
 make dev-superuser
-```
-
-Create Docker staging/prod-like Django superuser:
-
-```bash
-make prod-superuser
 ```
 
 ## Repo Structure

@@ -4,15 +4,13 @@
 	local-kill-ports \
 	local-migrate local-superuser local-reset-db local-seed local-seed-projects local-seed-blog \
 	local-build local-lint local-clean \
-	dev-build dev-up dev-down dev-logs dev-seed dev-superuser \
-	prod-build prod-up prod-down prod-logs prod-seed prod-superuser
+	dev-build dev-up dev-down dev-logs dev-seed dev-superuser
 
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
 LOCAL_BACKEND_API_BASE_URL ?= http://127.0.0.1:8000
 LOCAL_KILL_PORTS ?= 8000 3000 3001 8001
 DEV_COMPOSE := docker compose
-PROD_COMPOSE := docker compose -f docker-compose.yml -f docker-compose.staging.yml
 
 # ============================================================================
 # HELP
@@ -44,14 +42,6 @@ help:
 	@echo "  make dev-superuser        - Create Django superuser in running dev backend"
 	@echo "  make dev-down             - Stop and remove dev Docker stack"
 	@echo "  make dev-logs             - Stream dev Docker logs"
-	@echo ""
-	@echo "Prod/Staging Docker Commands:"
-	@echo "  make prod-build           - Build Docker images using staging override"
-	@echo "  make prod-up              - Start staging stack in detached mode"
-	@echo "  make prod-seed            - Seed blog + project data into running staging backend"
-	@echo "  make prod-superuser       - Create Django superuser in running staging backend"
-	@echo "  make prod-down            - Stop and remove staging stack"
-	@echo "  make prod-logs            - Stream staging stack logs"
 	@echo ""
 	@echo "Override local frontend API base with: make local-run-frontend LOCAL_BACKEND_API_BASE_URL=http://127.0.0.1:8000"
 
@@ -185,26 +175,3 @@ dev-down:
 
 dev-logs:
 	$(DEV_COMPOSE) logs -f
-
-# ============================================================================
-# PROD/STAGING DOCKER
-# ============================================================================
-
-prod-build:
-	$(PROD_COMPOSE) build
-
-prod-up:
-	$(PROD_COMPOSE) up -d --build
-
-prod-seed:
-	$(PROD_COMPOSE) exec backend python manage.py seed_blog_posts
-	$(PROD_COMPOSE) exec backend python manage.py seed_projects
-
-prod-superuser:
-	$(PROD_COMPOSE) exec backend python manage.py createsuperuser
-
-prod-down:
-	$(PROD_COMPOSE) down
-
-prod-logs:
-	$(PROD_COMPOSE) logs -f
