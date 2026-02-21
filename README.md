@@ -126,7 +126,7 @@ Local endpoints:
 - Backend: `http://127.0.0.1:8000`
 - Admin: `http://127.0.0.1:8000/admin`
 
-## Docker Development (`dev-*`)
+## Docker Development (`docker-*`)
 
 Compose defaults are read from root `.env` (template: `.env.example`).
 Dev defaults are localhost-only at the proxy layer and set backend host checks to
@@ -135,25 +135,25 @@ Dev defaults are localhost-only at the proxy layer and set backend host checks t
 Start:
 
 ```bash
-make dev-up
+make docker-up
 ```
 
 Stop:
 
 ```bash
-make dev-down
+make docker-down
 ```
 
 Logs:
 
 ```bash
-make dev-logs
+make docker-logs
 ```
 
 Create backend admin user (running dev backend service):
 
 ```bash
-make dev-superuser
+make docker-superuser
 ```
 
 Default Docker endpoint:
@@ -163,7 +163,7 @@ Default Docker endpoint:
 To change host port:
 
 ```bash
-NGINX_HOST_PORT=8080 make dev-up
+NGINX_HOST_PORT=8080 make docker-up
 ```
 
 ## Seed Commands
@@ -194,7 +194,7 @@ make local-seed
 Seed Docker dev backend (running backend service):
 
 ```bash
-make dev-seed
+make docker-seed
 ```
 
 ## Superuser Commands
@@ -208,7 +208,7 @@ make local-superuser
 Create Docker dev Django superuser:
 
 ```bash
-make dev-superuser
+make docker-superuser
 ```
 
 ## Repo Structure

@@ -4,7 +4,7 @@
 	local-kill-ports \
 	local-migrate local-superuser local-reset-db local-seed local-seed-projects local-seed-blog \
 	local-build local-lint local-clean \
-	dev-build dev-up dev-down dev-logs dev-seed dev-superuser
+	docker-build docker-up docker-down docker-logs docker-seed docker-superuser
 
 BACKEND_PYTHON := backend/.venv/bin/python
 BACKEND_MANAGE := $(BACKEND_PYTHON) backend/manage.py
@@ -35,13 +35,13 @@ help:
 	@echo "  make local-lint           - Run frontend linter"
 	@echo "  make local-clean          - Remove local build artifacts and cache"
 	@echo ""
-	@echo "Dev Docker Commands:"
-	@echo "  make dev-build            - Build Docker images with base compose file"
-	@echo "  make dev-up               - Start dev Docker stack"
-	@echo "  make dev-seed             - Seed blog + project data into running dev backend"
-	@echo "  make dev-superuser        - Create Django superuser in running dev backend"
-	@echo "  make dev-down             - Stop and remove dev Docker stack"
-	@echo "  make dev-logs             - Stream dev Docker logs"
+	@echo "Docker Commands:"
+	@echo "  make docker-build            - Build Docker images with base compose file"
+	@echo "  make docker-up               - Start Docker stack"
+	@echo "  make docker-seed             - Seed blog + project data into running Docker backend"
+	@echo "  make docker-superuser        - Create Django superuser in running Docker backend"
+	@echo "  make docker-down             - Stop and remove Docker stack"
+	@echo "  make docker-logs             - Stream Docker logs"
 	@echo ""
 	@echo "Override local frontend API base with: make local-run-frontend LOCAL_BACKEND_API_BASE_URL=http://127.0.0.1:8000"
 
@@ -157,21 +157,21 @@ local-clean:
 # DEV DOCKER
 # ============================================================================
 
-dev-build:
+docker-build:
 	$(DEV_COMPOSE) build
 
-dev-up:
+docker-up:
 	$(DEV_COMPOSE) up --build
 
-dev-seed:
+docker-seed:
 	$(DEV_COMPOSE) exec backend python manage.py seed_blog_posts
 	$(DEV_COMPOSE) exec backend python manage.py seed_projects
 
-dev-superuser:
+docker-superuser:
 	$(DEV_COMPOSE) exec backend python manage.py createsuperuser
 
-dev-down:
+docker-down:
 	$(DEV_COMPOSE) down
 
-dev-logs:
+docker-logs:
 	$(DEV_COMPOSE) logs -f
