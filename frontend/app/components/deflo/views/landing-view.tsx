@@ -59,13 +59,15 @@ export default function DefloLandingView() {
       <DefloNavbar />
 
       <main>
-        {/* Hero — full-bleed image with centered text */}
+        {/* Hero — full-bleed video with centered text */}
         <section className="relative min-h-screen w-full overflow-hidden">
-          <ParallaxImage
-            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80"
-            alt="Interior design by DeFlo & Co"
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
             className="absolute inset-0 h-full w-full object-cover"
-            speed={0.3}
+            src="/hero.mp4"
           />
           <div className="absolute inset-0 bg-black/30" />
           <div className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
