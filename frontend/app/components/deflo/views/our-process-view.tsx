@@ -126,10 +126,7 @@ function ProcessStepBlock({ step }: { step: ProcessStep }) {
 export default function DefloOurProcessPage() {
   return (
     <div className="bg-white text-[#2c2c2c]">
-      <DefloNavbar
-        activeDropdownLabel="The Studio"
-        activeDropdownLinkHref="/our-process"
-      />
+      <DefloNavbar />
 
       <main>
         <section className="relative min-h-[calc(100dvh-80px)] overflow-hidden">

@@ -97,8 +97,16 @@ export async function getProjectRecord(slug: string): Promise<ProjectRecord | un
   }
 }
 
-/** Returns available project slugs from backend API only. */
-export async function getProjectSlugs(): Promise<string[]> {
+/** Summary shape returned by the projects list API. */
+export type ProjectListItem = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  hero: ProjectImage;
+};
+
+/** Returns all published projects for listing. */
+export async function getProjectList(): Promise<ProjectListItem[]> {
   if (!backendApiBase) {
     return [];
   }
@@ -112,9 +120,15 @@ export async function getProjectSlugs(): Promise<string[]> {
       return [];
     }
 
-    const payload = (await response.json()) as { projects: Array<{ slug: string }> };
-    return payload.projects.map((project) => project.slug).filter(Boolean);
+    const payload = (await response.json()) as { projects: ProjectListItem[] };
+    return payload.projects;
   } catch {
     return [];
   }
+}
+
+/** Returns available project slugs from backend API only. */
+export async function getProjectSlugs(): Promise<string[]> {
+  const projects = await getProjectList();
+  return projects.map((p) => p.slug).filter(Boolean);
 }

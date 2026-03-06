@@ -21,8 +21,8 @@ const nav = Jost({
  * Staging policy: request that crawlers do not index or follow this site.
  */
 export const metadata: Metadata = {
-  title: "Deflo & Co Replica",
-  description: "Tailwind-based Next.js reconstruction of the Deflo & Co homepage.",
+  title: "DeFlo & Co — Interior Design & Remodeling",
+  description: "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
   robots: {
     index: false,
     follow: false,

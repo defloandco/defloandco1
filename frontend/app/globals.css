@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #2c2c2c;
-  --deflo-bg-secondary: #f4f1ed;
-  --deflo-text-secondary: #666666;
-  --deflo-accent-light: #c4b5a5;
+  /* Canvas */
+  --background: #faf8f5;
+  --foreground: #1a1a1a;
+
+  /* Brand */
   --deflo-primary: #8a5648;
-  --deflo-nav-bg: #844b40;
-  --deflo-dropdown-bg: #8a574a;
-  --deflo-services-bg: #98704c;
+  --deflo-primary-light: #a06b5c;
+  --deflo-primary-dark: #6e4439;
+
+  /* Neutrals */
+  --deflo-cream: #f5f1ec;
+  --deflo-warm-gray: #e8e2db;
+  --deflo-taupe: #c4b5a5;
+  --deflo-text-secondary: #6b6560;
+  --deflo-text-caption: #948c84;
+
+  /* Accents */
+  --deflo-rule: #d6cec5;
+  --deflo-rule-light: #e8e2db;
 }
 
 @theme inline {
@@ -43,15 +53,28 @@ body {
   font-family: var(--font-nav), sans-serif;
 }
 
+/* Editorial selection color */
+::selection {
+  background: var(--deflo-primary);
+  color: #fff;
+}
+
+/* Scrollbar — subtle, warm */
 ::-webkit-scrollbar {
-  height: 8px;
-  width: 8px;
+  height: 6px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1b0a7;
+  background: var(--deflo-taupe);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4ece7;
+  background: transparent;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }

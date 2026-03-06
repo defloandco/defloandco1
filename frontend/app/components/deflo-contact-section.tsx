@@ -2,14 +2,13 @@
 
 import { type FormEvent, useState } from "react";
 
-/** Upper social/footer links rendered in the contact section. */
-const socialTop = ["Pinterest", "Facebook", "Instagram", "Houzz"];
-/** Secondary social/footer links rendered in the contact section. */
-const socialBottom = ["Careers", "Press", "Newsletter", "Chronicles"];
+const footerLinks = [
+  { label: "Pinterest", href: "#" },
+  { label: "Instagram", href: "#" },
+  { label: "Facebook", href: "#" },
+  { label: "Houzz", href: "#" },
+];
 
-/**
- * Shared contact section used across all Deflo views.
- */
 export function DefloContactSection() {
   const [formValues, setFormValues] = useState({
     firstName: "",
@@ -26,9 +25,7 @@ export function DefloContactSection() {
   function updateValue(name: string, value: string) {
     setFormValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => {
-      if (!current[name] && !current.form) {
-        return current;
-      }
+      if (!current[name] && !current.form) return current;
       const next = { ...current };
       delete next[name];
       delete next.form;
@@ -39,28 +36,19 @@ export function DefloContactSection() {
 
   function validate() {
     const nextErrors: Record<string, string> = {};
-
-    if (!formValues.firstName.trim()) {
-      nextErrors.firstName = "First name is required.";
-    }
-    if (!formValues.lastName.trim()) {
-      nextErrors.lastName = "Last name is required.";
-    }
+    if (!formValues.firstName.trim()) nextErrors.firstName = "First name is required.";
+    if (!formValues.lastName.trim()) nextErrors.lastName = "Last name is required.";
     if (!formValues.email.trim()) {
       nextErrors.email = "Email is required.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email.trim())) {
       nextErrors.email = "Enter a valid email address.";
     }
-    if (!formValues.message.trim()) {
-      nextErrors.message = "Message is required.";
-    }
-
+    if (!formValues.message.trim()) nextErrors.message = "Message is required.";
     return nextErrors;
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     const clientErrors = validate();
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors);
@@ -97,14 +85,8 @@ export function DefloContactSection() {
         return;
       }
 
-      setFormValues({
-        firstName: "",
-        lastName: "",
-        email: "",
-        referralSource: "",
-        message: "",
-      });
-      setStatusMessage("Thanks, your message has been sent.");
+      setFormValues({ firstName: "", lastName: "", email: "", referralSource: "", message: "" });
+      setStatusMessage("Thank you — we'll be in touch soon.");
       setIsSuccess(true);
     } catch {
       setStatusMessage("Unable to submit right now. Please try again.");
@@ -115,142 +97,166 @@ export function DefloContactSection() {
   }
 
   return (
-    <section
-      id="contact"
-      className="mx-auto w-full max-w-[1350px] bg-[#844b40] px-5 pb-20 pt-16 text-white md:px-8 lg:px-12"
-    >
-      <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-        <form className="space-y-6 p-0 md:p-0" onSubmit={handleSubmit} noValidate>
-          <div className="grid gap-5 md:grid-cols-2">
-            <label className="flex flex-col gap-2">
-              <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                First Name
-              </span>
-              <input
-                type="text"
-                name="firstName"
-                value={formValues.firstName}
-                onChange={(event) => updateValue("firstName", event.target.value)}
-                aria-invalid={Boolean(errors.firstName)}
-                className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-              />
-              {errors.firstName ? (
-                <span className="font-nav text-[0.6rem] uppercase tracking-[0.2em] text-[#ffd9d1]">{errors.firstName}</span>
-              ) : null}
-            </label>
-            <label className="flex flex-col gap-2">
-              <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                Last Name
-              </span>
-              <input
-                type="text"
-                name="lastName"
-                value={formValues.lastName}
-                onChange={(event) => updateValue("lastName", event.target.value)}
-                aria-invalid={Boolean(errors.lastName)}
-                className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-              />
-              {errors.lastName ? (
-                <span className="font-nav text-[0.6rem] uppercase tracking-[0.2em] text-[#ffd9d1]">{errors.lastName}</span>
-              ) : null}
-            </label>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            <label className="flex flex-col gap-2">
-              <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                Email Address
-              </span>
-              <input
-                type="email"
-                name="email"
-                value={formValues.email}
-                onChange={(event) => updateValue("email", event.target.value)}
-                aria-invalid={Boolean(errors.email)}
-                className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-              />
-              {errors.email ? (
-                <span className="font-nav text-[0.6rem] uppercase tracking-[0.2em] text-[#ffd9d1]">{errors.email}</span>
-              ) : null}
-            </label>
-            <label className="flex flex-col gap-2">
-              <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-                How Did You Hear About Us?
-              </span>
-              <input
-                type="text"
-                name="referralSource"
-                value={formValues.referralSource}
-                onChange={(event) => updateValue("referralSource", event.target.value)}
-                aria-invalid={Boolean(errors.referralSource)}
-                className="h-11 border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-              />
-              {errors.referralSource ? (
-                <span className="font-nav text-[0.6rem] uppercase tracking-[0.2em] text-[#ffd9d1]">{errors.referralSource}</span>
-              ) : null}
-            </label>
-          </div>
-
-          <label className="flex flex-col gap-2">
-            <span className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-white/70">
-              Message
-            </span>
-            <textarea
-              name="message"
-              value={formValues.message}
-              onChange={(event) => updateValue("message", event.target.value)}
-              aria-invalid={Boolean(errors.message)}
-              className="min-h-24 resize-y border-b border-white/70 bg-transparent text-sm text-white outline-none focus:border-white/90"
-            />
-            {errors.message ? (
-              <span className="font-nav text-[0.6rem] uppercase tracking-[0.2em] text-[#ffd9d1]">{errors.message}</span>
-            ) : null}
-          </label>
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="font-nav inline-flex h-11 w-full items-center justify-center bg-white px-7 text-[0.68rem] uppercase tracking-[0.26em] text-[#82594b] transition hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {isSubmitting ? "Submitting..." : "Submit"}
-          </button>
-          {statusMessage ? (
-            <p className={`font-nav text-[0.62rem] uppercase tracking-[0.2em] ${isSuccess ? "text-[#e4f4e8]" : "text-[#ffd9d1]"}`}>
-              {statusMessage}
+    <>
+      {/* Contact Section */}
+      <section id="contact" className="bg-[var(--deflo-primary)]">
+        <div className="mx-auto max-w-[1200px] px-6 py-24 md:px-10 md:py-32">
+          {/* Section header */}
+          <div className="mb-16 max-w-xl">
+            <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-white/50">
+              Get in Touch
             </p>
-          ) : null}
-        </form>
+            <h2 className="font-display text-5xl leading-[1.05] text-white md:text-6xl">
+              Let&rsquo;s Create Together
+            </h2>
+          </div>
 
-        <div className="flex flex-col justify-between gap-8">
-          <h2 className="font-display whitespace-pre-line text-6xl uppercase leading-[1.05] tracking-[0.14em] text-black md:text-7xl lg:text-8xl">
-            {"Lets\nCreate\nTogether"}
-          </h2>
-          <div className="space-y-3 border-t border-white/20 pt-10">
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {socialTop.map((item) => (
-                <a
-                  key={item}
-                  href="#"
-                  className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-black hover:opacity-70"
+          <div className="grid gap-16 lg:grid-cols-[1fr_1fr]">
+            {/* Form */}
+            <form className="space-y-8" onSubmit={handleSubmit} noValidate>
+              <div className="grid gap-6 md:grid-cols-2">
+                <InputField
+                  label="First Name"
+                  name="firstName"
+                  value={formValues.firstName}
+                  error={errors.firstName}
+                  onChange={(v) => updateValue("firstName", v)}
+                />
+                <InputField
+                  label="Last Name"
+                  name="lastName"
+                  value={formValues.lastName}
+                  error={errors.lastName}
+                  onChange={(v) => updateValue("lastName", v)}
+                />
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                <InputField
+                  label="Email"
+                  name="email"
+                  type="email"
+                  value={formValues.email}
+                  error={errors.email}
+                  onChange={(v) => updateValue("email", v)}
+                />
+                <InputField
+                  label="How Did You Hear About Us?"
+                  name="referralSource"
+                  value={formValues.referralSource}
+                  error={errors.referralSource}
+                  onChange={(v) => updateValue("referralSource", v)}
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label className="font-nav text-[11px] uppercase tracking-[0.15em] text-white/50">
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  value={formValues.message}
+                  onChange={(e) => updateValue("message", e.target.value)}
+                  aria-invalid={Boolean(errors.message)}
+                  className="min-h-32 resize-y border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none transition-colors focus:border-white/70"
+                />
+                {errors.message && (
+                  <span className="font-nav text-[10px] uppercase tracking-[0.15em] text-red-300">
+                    {errors.message}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="font-nav inline-block border border-white bg-transparent px-10 py-3.5 text-[11px] uppercase tracking-[0.2em] text-white transition-all duration-200 hover:bg-white hover:text-[var(--deflo-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+              </button>
+              {statusMessage && (
+                <p
+                  className={`font-nav text-[11px] uppercase tracking-[0.15em] ${
+                    isSuccess ? "text-green-300" : "text-red-300"
+                  }`}
                 >
-                  {item}
-                </a>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {socialBottom.map((item) => (
-                <a
-                  key={item}
-                  href="#"
-                  className="font-nav text-[0.66rem] uppercase tracking-[0.24em] text-black hover:opacity-70"
-                >
-                  {item}
-                </a>
-              ))}
+                  {statusMessage}
+                </p>
+              )}
+            </form>
+
+            {/* Right side — philosophy text */}
+            <div className="flex flex-col justify-center">
+              <blockquote className="border-l-2 border-white/30 pl-8">
+                <p className="font-display text-2xl leading-relaxed text-white md:text-3xl">
+                  We believe every space tells a story. Let us help you write yours.
+                </p>
+              </blockquote>
+              <p className="mt-8 font-nav text-sm leading-relaxed text-white/70">
+                Whether you&rsquo;re reimagining a single room or transforming an entire home,
+                we&rsquo;d love to hear about your vision.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 bg-[var(--deflo-primary-dark)]">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row md:px-10">
+          <p className="font-nav text-[10px] uppercase tracking-[0.15em] text-white/40">
+            &copy; {new Date().getFullYear()} DeFlo &amp; Co. All rights reserved.
+          </p>
+          <div className="flex gap-8">
+            {footerLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="font-nav text-[10px] uppercase tracking-[0.15em] text-white/40 transition-colors hover:text-white/70"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function InputField({
+  label,
+  name,
+  type = "text",
+  value,
+  error,
+  onChange,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="font-nav text-[11px] uppercase tracking-[0.15em] text-white/50">
+        {label}
+      </label>
+      <input
+        type={type}
+        name={name}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={Boolean(error)}
+        className="border-b border-white/30 bg-transparent py-3 text-sm text-white outline-none transition-colors focus:border-white/70"
+      />
+      {error && (
+        <span className="font-nav text-[10px] uppercase tracking-[0.15em] text-red-300">
+          {error}
+        </span>
+      )}
+    </div>
   );
 }

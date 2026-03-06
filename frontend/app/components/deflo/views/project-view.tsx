@@ -1,176 +1,185 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
 import type { ProjectRecord } from "@/lib/project-data";
 
-/** Alternating width/height pattern used for non-full-width gallery rows. */
-const gridPattern = [
-  { left: 60, right: 40, height: 600, side: "left" as const },
-  { left: 60, right: 40, height: 500, side: "right" as const },
-  { left: 65, right: 35, height: 550, side: "left" as const },
-  { left: 55, right: 45, height: 480, side: "right" as const },
-  { left: 70, right: 30, height: 620, side: "left" as const },
-  { left: 50, right: 50, height: 520, side: "right" as const },
-  { left: 55, right: 45, height: 580, side: "left" as const },
-  { left: 58, right: 42, height: 460, side: "right" as const },
-  { left: 68, right: 32, height: 600, side: "left" as const },
-  { left: 52, right: 48, height: 540, side: "right" as const },
-];
-
-/** Project detail view for `/project/[project_id]`. */
 export default function DefloProjectPage({ project }: { project: ProjectRecord }) {
-  const fullWidthIndices = useMemo(
-    () => (project.gallery.length <= 6 ? new Set([3]) : new Set([5])),
-    [project.gallery.length],
-  );
-
   return (
-    <div className="bg-white text-[#2c2c2c]">
-      <DefloNavbar activeDropdownLabel="Projects" />
+    <div className="bg-[var(--background)] text-[var(--foreground)]">
+      <DefloNavbar activeHref="/projects" />
 
       <main>
-        <section className="relative min-h-[calc(100dvh-80px)] overflow-hidden">
+        {/* Hero */}
+        <section className="relative min-h-[85vh] overflow-hidden">
           <img
             src={project.hero.src}
             alt={project.hero.alt}
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40" />
-          <div className="relative z-10 flex min-h-[calc(100dvh-80px)] items-center justify-center px-5 text-center text-white">
-            <div>
-              <h1 className="font-display text-5xl font-normal md:text-6xl">{project.title}</h1>
-              <p className="mt-5 text-lg uppercase tracking-[2px] text-white/90 md:text-xl">
+          <div className="absolute inset-0 bg-black/30" />
+          <div className="relative flex min-h-[85vh] flex-col items-center justify-end px-6 pb-20 text-center text-white">
+            <h1 className="font-display text-5xl text-white md:text-7xl">
+              {project.title}
+            </h1>
+            {project.subtitle && (
+              <p className="mt-4 font-nav text-[12px] uppercase tracking-[0.25em] text-white/80">
                 {project.subtitle}
               </p>
-            </div>
+            )}
           </div>
         </section>
 
-        <section className="bg-white px-6 py-24 md:px-12">
-          <div className="mx-auto max-w-[1200px]">
-            <div className="grid gap-16 md:grid-cols-[2fr_1fr] md:gap-20">
-              <div>
-                <h2 className="font-display text-4xl text-[#2c2c2c] md:text-5xl">
-                  {project.overviewTitle}
-                </h2>
-                {project.overviewParagraphs.map((paragraph) => (
-                  <p key={paragraph} className="mt-8 text-lg leading-8 text-[#666666]">
-                    {paragraph}
+        {/* Overview */}
+        <section className="mx-auto max-w-[1200px] px-6 py-24 md:px-10 md:py-32">
+          <div className="grid gap-16 lg:grid-cols-[1.5fr_1fr] lg:gap-24">
+            <div>
+              <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
+                Overview
+              </p>
+              <h2 className="font-display text-4xl text-[var(--foreground)] md:text-5xl">
+                {project.overviewTitle}
+              </h2>
+              {project.overviewParagraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="mt-6 text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <aside className="lg:pt-12">
+              {project.details.map((detail) => (
+                <div
+                  key={detail.label}
+                  className="border-b border-[var(--deflo-rule-light)] py-5"
+                >
+                  <p className="font-nav text-[10px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
+                    {detail.label}
                   </p>
-                ))}
-              </div>
-              <aside>
-                {project.details.map((detail) => (
-                  <div key={detail.label} className="mb-10">
-                    <h3 className="font-display mb-2 text-base uppercase tracking-[2px] text-[#8a5648]">
-                      {detail.label}
-                    </h3>
-                    <p className="text-[1.1rem] text-[#2c2c2c]">{detail.value}</p>
-                  </div>
-                ))}
-              </aside>
-            </div>
+                  <p className="mt-1 text-[15px] text-[var(--foreground)]">
+                    {detail.value}
+                  </p>
+                </div>
+              ))}
+            </aside>
           </div>
         </section>
 
-        <section className="bg-[#f4f1ed] px-0 py-20">
-          <div className="mx-auto max-w-[1400px] px-6 md:px-12">
+        {/* Gallery */}
+        <section className="mx-auto max-w-[1400px] px-6 pb-24 md:px-10 md:pb-32">
+          <div className="space-y-4">
             {project.gallery.map((image, index) => {
-              if (fullWidthIndices.has(index)) {
+              const isOdd = index % 3 === 1;
+              const isFull = index % 5 === 0;
+
+              if (isFull) {
                 return (
-                  <article key={image.src} className="mb-20 overflow-hidden">
+                  <div key={image.src} className="overflow-hidden">
                     <img
                       src={image.src}
                       alt={image.alt}
-                      className="h-[70vh] w-full object-cover object-center"
+                      className="aspect-[16/9] w-full object-cover"
+                      loading="lazy"
                     />
-                  </article>
+                  </div>
                 );
               }
 
-              const nonFullIndex = project.gallery
-                .slice(0, index)
-                .filter((_, i) => !fullWidthIndices.has(i)).length;
-              const pattern = gridPattern[nonFullIndex % gridPattern.length];
-
-              if (pattern.side === "left") {
+              if (isOdd && index + 1 < project.gallery.length) {
+                const next = project.gallery[index + 1];
                 return (
-                  <article
-                    key={image.src}
-                    className="mb-20 grid items-center"
-                    style={{ gridTemplateColumns: `${pattern.left}% ${pattern.right}%` }}
-                  >
-                    <div className="overflow-hidden" style={{ height: `${pattern.height}px` }}>
+                  <div key={image.src} className="grid grid-cols-2 gap-4">
+                    <div className="overflow-hidden">
                       <img
                         src={image.src}
                         alt={image.alt}
-                        className="h-full w-full object-cover object-center"
+                        className="aspect-[4/5] w-full object-cover"
+                        loading="lazy"
                       />
                     </div>
-                    <div />
-                  </article>
+                    <div className="overflow-hidden">
+                      <img
+                        src={next.src}
+                        alt={next.alt}
+                        className="aspect-[4/5] w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
                 );
               }
 
+              if (index > 0 && index % 3 === 2) {
+                return null;
+              }
+
               return (
-                <article
-                  key={image.src}
-                  className="mb-20 grid items-center"
-                  style={{ gridTemplateColumns: `${pattern.left}% ${pattern.right}%` }}
-                >
-                  <div />
-                  <div className="overflow-hidden" style={{ height: `${pattern.height}px` }}>
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                </article>
+                <div key={image.src} className="overflow-hidden">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="aspect-[16/9] w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
               );
             })}
           </div>
         </section>
 
-        <section className="bg-[#8a5648] px-6 py-24 text-center text-white md:px-12">
-          <div className="mx-auto max-w-[800px]">
-            <h2 className="font-display text-4xl md:text-5xl">{project.philosophyTitle}</h2>
-            <p className="mt-8 text-xl leading-9 text-white/90">&quot;{project.philosophyQuote}&quot;</p>
-            <p className="mt-7 text-base italic text-white/70">— {project.philosophyAttribution}</p>
-          </div>
-        </section>
+        {/* Philosophy quote */}
+        {project.philosophyQuote && (
+          <section className="border-t border-[var(--deflo-rule-light)] py-24 md:py-32">
+            <div className="mx-auto max-w-[800px] px-6 text-center md:px-10">
+              <blockquote>
+                <p className="font-display text-3xl leading-snug text-[var(--foreground)] md:text-4xl">
+                  &ldquo;{project.philosophyQuote}&rdquo;
+                </p>
+              </blockquote>
+              {project.philosophyAttribution && (
+                <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
+                  {project.philosophyAttribution}
+                </p>
+              )}
+            </div>
+          </section>
+        )}
 
-        <section className="border-t border-[#eeeeee] bg-white px-6 py-16 md:px-12">
-          <div className="mx-auto max-w-[1200px]">
-            <div className="grid gap-10 md:grid-cols-2">
-              <div className="text-left">
-                <p className="mb-2 text-sm uppercase tracking-[2px] text-[#8a5648]">Previous Project</p>
-                <Link
-                  href={`/project/${project.previousSlug}`}
-                  className="font-display text-2xl text-[#2c2c2c] transition hover:text-[#8a5648]"
-                >
+        {/* Prev / Next navigation */}
+        <section className="border-t border-[var(--deflo-rule-light)]">
+          <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+            <div className="grid md:grid-cols-2 md:divide-x md:divide-[var(--deflo-rule-light)]">
+              <Link
+                href={`/project/${project.previousSlug}`}
+                className="group flex flex-col py-14 pr-10 transition-colors"
+              >
+                <span className="font-nav text-[10px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
+                  Previous
+                </span>
+                <span className="mt-2 font-display text-2xl text-[var(--foreground)] transition-colors group-hover:text-[var(--deflo-primary)]">
                   {project.previousLabel}
-                </Link>
-              </div>
-
-              <div className="text-left md:text-right">
-                <p className="mb-2 text-sm uppercase tracking-[2px] text-[#8a5648]">Next Project</p>
-                <Link
-                  href={`/project/${project.nextSlug}`}
-                  className="font-display text-2xl text-[#2c2c2c] transition hover:text-[#8a5648]"
-                >
+                </span>
+              </Link>
+              <Link
+                href={`/project/${project.nextSlug}`}
+                className="group flex flex-col py-14 md:items-end md:pl-10"
+              >
+                <span className="font-nav text-[10px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
+                  Next
+                </span>
+                <span className="mt-2 font-display text-2xl text-[var(--foreground)] transition-colors group-hover:text-[var(--deflo-primary)]">
                   {project.nextLabel}
-                </Link>
-              </div>
+                </span>
+              </Link>
             </div>
 
-            <div className="mt-14 text-center">
+            <div className="border-t border-[var(--deflo-rule-light)] py-10 text-center">
               <Link
-                href="/"
-                className="inline-block border-2 border-[#8a5648] px-10 py-4 text-base uppercase tracking-[1px] text-[#8a5648] transition hover:bg-[#8a5648] hover:text-white"
+                href="/projects"
+                className="font-nav text-[11px] uppercase tracking-[0.2em] text-[var(--foreground)] border-b border-[var(--foreground)] pb-1 transition-colors hover:text-[var(--deflo-primary)] hover:border-[var(--deflo-primary)]"
               >
                 View All Projects
               </Link>
