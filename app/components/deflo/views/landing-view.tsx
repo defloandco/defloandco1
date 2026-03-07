@@ -17,25 +17,25 @@ const featuredProjects: FeaturedProject[] = [
   {
     slug: "toy-factory-loft",
     title: "Toy Factory Loft",
-    image: "/portfolio/toy-factory-loft-hero.jpg",
+    image: "/portfolio/toy-factory-loft/hero.jpeg",
     alt: "Industrial loft with exposed concrete, steel columns, and mid-century dining setup",
   },
   {
     slug: "chateau-marmont",
     title: "Chateau Marmont",
-    image: "/portfolio/chateau-marmont-hero.jpg",
+    image: "/portfolio/chateau-marmont/hero.jpg",
     alt: "Luxurious white marble bathroom with freestanding tub and garden view",
   },
   {
     slug: "craftsman-bungalow",
     title: "Craftsman Bungalow",
-    image: "/portfolio/craftsman-bungalow-hero.jpg",
+    image: "/portfolio/craftsman-bungalow/hero.jpg",
     alt: "Aerial view of craftsman home at sunset with pool and ocean views",
   },
   {
     slug: "sunset-park",
     title: "Sunset Park",
-    image: "/portfolio/sunset-park-hero.jpg",
+    image: "/portfolio/sunset-park/hero.jpg",
     alt: "Modern outdoor deck with dining and lounge areas",
   },
 ];

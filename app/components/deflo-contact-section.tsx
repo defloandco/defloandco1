@@ -3,10 +3,10 @@
 import { type FormEvent, useState } from "react";
 
 const footerLinks = [
-  { label: "Pinterest", href: "#" },
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "Houzz", href: "#" },
+  { label: "Pinterest", href: "https://www.pinterest.com/defloandco/" },
+  { label: "Instagram", href: "https://www.instagram.com/defloandco/" },
+  { label: "Facebook", href: "https://www.facebook.com/people/Deflo-Co/61573634521549/" },
+  { label: "Houzz", href: "https://www.houzz.com/professionals/interior-designers-and-decorators/defloandco-pfvwus-pf~1674774274/__public" },
 ];
 
 export function DefloContactSection() {
