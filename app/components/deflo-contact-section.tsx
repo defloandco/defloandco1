@@ -78,7 +78,7 @@ export function DefloContactSection() {
             <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-white/50">
               Get in Touch
             </p>
-            <h2 className="font-display text-5xl leading-[1.05] text-white md:text-6xl">
+            <h2 className="font-display text-5xl font-thin leading-[1.05] text-white md:text-6xl">
               Let&rsquo;s Create Together
             </h2>
           </div>
@@ -160,11 +160,11 @@ export function DefloContactSection() {
             {/* Right side — philosophy text */}
             <div className="flex flex-col justify-center">
               <blockquote className="border-l-2 border-white/30 pl-8">
-                <p className="font-display text-2xl leading-relaxed text-white md:text-3xl">
+                <p className="font-display text-2xl font-thin leading-relaxed text-white md:text-3xl">
                   We believe every space tells a story. Let us help you write yours.
                 </p>
               </blockquote>
-              <p className="mt-8 font-nav text-sm leading-relaxed text-white/70">
+              <p className="mt-8 font-nav text-sm font-light leading-relaxed text-white/70">
                 Whether you&rsquo;re reimagining a single room or transforming an entire home,
                 we&rsquo;d love to hear about your vision.
               </p>

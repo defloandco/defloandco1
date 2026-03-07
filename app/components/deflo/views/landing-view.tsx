@@ -72,7 +72,7 @@ export default function DefloLandingView() {
           <div className="absolute inset-0 bg-black/30" />
           <div className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
             <Reveal direction="up" duration={900} distance={40}>
-              <h1 className="font-display text-5xl leading-[1.05] text-white md:text-7xl lg:text-8xl">
+              <h1 className="font-display text-5xl font-thin leading-[1.05] text-white md:text-7xl lg:text-8xl">
                 Design with
                 <br />
                 Intention
@@ -93,18 +93,18 @@ export default function DefloLandingView() {
               <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
                 The Studio
               </p>
-              <h2 className="font-display text-4xl leading-[1.1] text-[var(--foreground)] md:text-5xl">
+              <h2 className="font-display text-4xl font-thin leading-[1.1] text-[var(--foreground)] md:text-5xl">
                 The Art of
                 <br />
                 Interior Design
               </h2>
-              <p className="mt-8 max-w-lg text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+              <p className="mt-8 max-w-lg text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                 We specialize in creating personalized interior designs through a
                 multidisciplinary approach, tailored to meet each client&rsquo;s needs.
                 Our work highlights the transformative impact of thoughtful design,
                 where aesthetics meet functionality.
               </p>
-              <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+              <p className="mt-5 max-w-lg text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                 We take a holistic approach, focusing on human-centered experiences
                 and meaningful storytelling.
               </p>
@@ -133,7 +133,7 @@ export default function DefloLandingView() {
                 <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
                   Portfolio
                 </p>
-                <h2 className="font-display text-4xl text-[var(--foreground)] md:text-5xl">
+                <h2 className="font-display text-4xl font-thin leading-[1.1] text-[var(--foreground)] md:text-5xl">
                   Featured Projects
                 </h2>
               </div>
@@ -161,7 +161,7 @@ export default function DefloLandingView() {
                       />
                     </div>
                     <div className="mt-4">
-                      <h3 className="font-display text-xl text-[var(--foreground)]">
+                      <h3 className="font-nav text-[13px] font-normal uppercase tracking-[0.15em] text-[var(--foreground)]">
                         {project.title}
                       </h3>
                     </div>
@@ -188,7 +188,7 @@ export default function DefloLandingView() {
           <div className="mx-auto max-w-[800px] px-6 text-center md:px-10">
             <Reveal direction="none" duration={1200}>
               <blockquote>
-                <p className="font-display text-3xl leading-snug text-white md:text-4xl lg:text-5xl">
+                <p className="font-display text-3xl font-thin leading-snug text-white md:text-4xl lg:text-5xl">
                   &ldquo;Every space tells a story. We help you write yours.&rdquo;
                 </p>
               </blockquote>
@@ -206,10 +206,10 @@ export default function DefloLandingView() {
               <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
                 What We Do
               </p>
-              <h2 className="font-display text-4xl text-[var(--foreground)] md:text-5xl">
+              <h2 className="font-display text-4xl font-thin leading-[1.1] text-[var(--foreground)] md:text-5xl">
                 Services
               </h2>
-              <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+              <p className="mt-6 max-w-md text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                 From concept to completion, we offer a full spectrum of design
                 services tailored to your vision.
               </p>
@@ -240,7 +240,7 @@ export default function DefloLandingView() {
         </section>
 
         {/* Full-bleed image break */}
-        <section className="relative h-[60vh] w-full overflow-hidden bg-[var(--background)] md:h-[70vh]">
+        <section className="relative h-[60vh] w-full overflow-hidden bg-[var(--deflo-primary)] md:h-[70vh]">
           <ParallaxImage
             src="/portfolio/craftsman-bungalow-34.jpg"
             alt="Craftsman kitchen with globe pendants and soapstone countertops"
