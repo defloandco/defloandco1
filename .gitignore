@@ -37,6 +37,9 @@ yarn-error.log*
 # reference archives
 .ref/
 
+# claude
+CLAUDE.md
+
 # vercel
 .vercel
 
