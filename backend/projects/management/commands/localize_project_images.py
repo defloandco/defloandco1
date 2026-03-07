@@ -6,6 +6,7 @@ import posixpath
 import re
 import shutil
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -79,6 +80,8 @@ def _download_with_curl(source_url: str, timeout: int) -> tuple[bytes, str | Non
             "AppleWebKit/537.36 (KHTML, like Gecko) "
             "Chrome/124.0.0.0 Safari/537.36"
         ),
+        "-e",
+        "https://defloandco.com/",
         source_url,
     ]
     completed = subprocess.run(cmd, capture_output=True, check=False)
@@ -186,6 +189,7 @@ class Command(BaseCommand):
                             "AppleWebKit/537.36 (KHTML, like Gecko) "
                             "Chrome/124.0.0.0 Safari/537.36"
                         ),
+                        "Referer": "https://defloandco.com/",
                     },
                 )
                 try:
@@ -193,12 +197,14 @@ class Command(BaseCommand):
                         content = response.read()
                         content_type = response.headers.get("Content-Type")
                         selected_url = candidate_url
+                        time.sleep(1)
                         break
                 except (urllib.error.URLError, ValueError, TimeoutError) as exc:
-                    if isinstance(exc, urllib.error.HTTPError) and exc.code in {403, 404}:
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code in {400, 403, 404}:
                         try:
                             content, content_type = _download_with_curl(candidate_url, timeout)
                             selected_url = candidate_url
+                            time.sleep(1)
                             break
                         except Exception as curl_exc:
                             last_error = f"urllib {exc.code}; curl fallback failed: {curl_exc}"

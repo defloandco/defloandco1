@@ -71,6 +71,8 @@ def _download_with_curl(source_url: str, timeout: int) -> tuple[bytes, str | Non
             "AppleWebKit/537.36 (KHTML, like Gecko) "
             "Chrome/124.0.0.0 Safari/537.36"
         ),
+        "-e",
+        "https://defloandco.com/",
         source_url,
     ]
     completed = subprocess.run(cmd, capture_output=True, check=False)
@@ -82,40 +84,50 @@ def _download_with_curl(source_url: str, timeout: int) -> tuple[bytes, str | Non
 
 def _download_url(source_url: str, timeout: int) -> tuple[str, bytes, Optional[str]]:
     last_error: Optional[str] = None
+    has_curl = shutil.which("curl") is not None
     for candidate_url in _candidate_urls(source_url):
         for attempt in range(4):
-            request = urllib.request.Request(
-                candidate_url,
-                headers={
-                    "User-Agent": (
-                        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                        "AppleWebKit/537.36 (KHTML, like Gecko) "
-                        "Chrome/124.0.0.0 Safari/537.36"
-                    ),
-                },
-            )
-            try:
-                with urllib.request.urlopen(request, timeout=timeout) as response:
-                    content = response.read()
-                    return candidate_url, content, response.headers.get("Content-Type")
-            except (urllib.error.URLError, ValueError, TimeoutError) as exc:
-                if isinstance(exc, urllib.error.HTTPError) and exc.code == 429 and attempt < 3:
-                    retry_after = exc.headers.get("Retry-After") if hasattr(exc, "headers") else None
-                    try:
-                        wait_seconds = int(retry_after) if retry_after else 90
-                    except ValueError:
-                        wait_seconds = 90
-                    time.sleep(max(wait_seconds, 5))
-                    continue
-                if isinstance(exc, urllib.error.HTTPError) and exc.code in {403, 404}:
-                    try:
-                        content, content_type = _download_with_curl(candidate_url, timeout)
-                        return candidate_url, content, content_type
-                    except Exception as curl_exc:
-                        last_error = f"urllib {exc.code}; curl fallback failed: {curl_exc}"
+            # Prefer curl — urllib gets blocked by many WordPress security plugins.
+            if has_curl:
+                try:
+                    content, content_type = _download_with_curl(candidate_url, timeout)
+                    time.sleep(3)
+                    return candidate_url, content, content_type
+                except RuntimeError as exc:
+                    err_str = str(exc)
+                    if "429" in err_str and attempt < 3:
+                        time.sleep(90)
                         continue
-                last_error = str(exc)
-                continue
+                    last_error = f"curl failed: {exc}"
+                    break  # try next candidate URL
+            else:
+                request = urllib.request.Request(
+                    candidate_url,
+                    headers={
+                        "User-Agent": (
+                            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                            "AppleWebKit/537.36 (KHTML, like Gecko) "
+                            "Chrome/124.0.0.0 Safari/537.36"
+                        ),
+                        "Referer": "https://defloandco.com/",
+                    },
+                )
+                try:
+                    with urllib.request.urlopen(request, timeout=timeout) as response:
+                        content = response.read()
+                        time.sleep(3)
+                        return candidate_url, content, response.headers.get("Content-Type")
+                except (urllib.error.URLError, ValueError, TimeoutError) as exc:
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code == 429 and attempt < 3:
+                        retry_after = exc.headers.get("Retry-After") if hasattr(exc, "headers") else None
+                        try:
+                            wait_seconds = int(retry_after) if retry_after else 90
+                        except ValueError:
+                            wait_seconds = 90
+                        time.sleep(max(wait_seconds, 5))
+                        continue
+                    last_error = str(exc)
+                    break  # try next candidate URL
     raise RuntimeError(last_error or "download failed")
 
 
