@@ -21,7 +21,7 @@ export default function DefloOurTeamPage() {
             <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.25em] text-white/70">
               The Studio
             </p>
-            <h1 className="font-display text-5xl text-white md:text-7xl">
+            <h1 className="font-display text-5xl font-thin text-white md:text-7xl">
               Our Team
             </h1>
           </div>
@@ -29,7 +29,7 @@ export default function DefloOurTeamPage() {
 
         {/* Intro */}
         <section className="mx-auto max-w-[800px] px-6 py-24 text-center md:py-32">
-          <p className="font-display text-2xl leading-relaxed text-[var(--foreground)] md:text-3xl">
+          <p className="font-display text-2xl font-thin leading-relaxed text-[var(--foreground)] md:text-3xl">
             Sarah and Jeff&rsquo;s partnership represents the perfect fusion of
             creative vision and technical mastery — building a studio known for
             interiors that are deeply meaningful and expertly crafted.
@@ -51,24 +51,24 @@ export default function DefloOurTeamPage() {
                 <p className="font-nav mb-3 text-[10px] uppercase tracking-[0.2em] text-[var(--deflo-primary)]">
                   Creative Director
                 </p>
-                <h2 className="font-display text-4xl text-[var(--foreground)] md:text-5xl">
+                <h2 className="font-display text-4xl font-thin leading-[1.1] text-[var(--foreground)] md:text-5xl">
                   Sarah DeFlorio
                 </h2>
-                <p className="mt-8 text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+                <p className="mt-8 text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                   Sarah&rsquo;s journey in design began with her studies in architecture, where she
                   developed a deep appreciation for spatial relationships and the profound impact of
                   thoughtful design on human experience. Her travels through Europe exposed her to
                   centuries of craftsmanship and timeless design principles that continue to
                   influence her work today.
                 </p>
-                <p className="mt-5 text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+                <p className="mt-5 text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                   As Creative Director, Sarah brings a unique blend of architectural precision and
                   artistic vision to every project. Her philosophy centers on creating spaces that
                   not only reflect current aesthetics but also possess the timeless quality to evolve
                   gracefully with her clients&rsquo; lives.
                 </p>
                 <blockquote className="mt-10 border-l-2 border-[var(--deflo-primary)] pl-6">
-                  <p className="font-display text-xl leading-relaxed text-[var(--foreground)] md:text-2xl">
+                  <p className="font-display text-xl font-thin leading-relaxed text-[var(--foreground)] md:text-2xl">
                     &ldquo;Design is not just about creating beautiful spaces — it&rsquo;s about crafting
                     environments that enhance the way we live.&rdquo;
                   </p>
@@ -86,22 +86,22 @@ export default function DefloOurTeamPage() {
                 <p className="font-nav mb-3 text-[10px] uppercase tracking-[0.2em] text-[var(--deflo-primary)]">
                   Design Partner
                 </p>
-                <h2 className="font-display text-4xl text-[var(--foreground)] md:text-5xl">
+                <h2 className="font-display text-4xl font-thin leading-[1.1] text-[var(--foreground)] md:text-5xl">
                   Jeff DeFlorio
                 </h2>
-                <p className="mt-8 text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+                <p className="mt-8 text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                   Jeff&rsquo;s extensive background in construction and project management brings a
                   unique perspective to the design process. Having worked on projects across the
                   globe, he understands the intricate balance between creative vision and practical
                   execution.
                 </p>
-                <p className="mt-5 text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
+                <p className="mt-5 text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
                   As Design Partner, Jeff ensures that every creative concept can be successfully
                   realized, managing complex timelines, coordinating with skilled craftsmen, and
                   maintaining the highest standards of quality throughout the construction process.
                 </p>
                 <blockquote className="mt-10 border-l-2 border-[var(--deflo-primary)] pl-6">
-                  <p className="font-display text-xl leading-relaxed text-[var(--foreground)] md:text-2xl">
+                  <p className="font-display text-xl font-thin leading-relaxed text-[var(--foreground)] md:text-2xl">
                     &ldquo;Great design happens when creative vision meets flawless execution.&rdquo;
                   </p>
                 </blockquote>
