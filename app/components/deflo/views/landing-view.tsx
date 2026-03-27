@@ -69,7 +69,9 @@ export default function DefloLandingView() {
             playsInline
             className="absolute inset-0 h-full w-full object-cover"
             src="/hero.mp4"
-          />
+          >
+            <track kind="captions" />
+          </video>
           <div className="absolute inset-0 bg-black/30" />
           <div className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
             <Reveal direction="up" duration={900} distance={40}>

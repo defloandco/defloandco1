@@ -146,6 +146,7 @@ export default function DefloOurProcessPage() {
               src="https://defloandco.com/wp-content/uploads/2025/07/best-interior-design-firm.mp4"
               type="video/mp4"
             />
+            <track kind="captions" />
           </video>
           <div className="absolute inset-0 bg-black/35" />
           <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-80px)] max-w-[1400px] items-end px-6 pb-16 md:px-12 lg:px-16">

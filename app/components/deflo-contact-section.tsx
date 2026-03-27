@@ -75,7 +75,7 @@ export function DefloContactSection() {
         <div className="mx-auto max-w-[1200px] px-6 py-24 md:px-10 md:py-32">
           {/* Section header */}
           <div className="mb-16 max-w-xl">
-            <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-white/50">
+            <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-white/70">
               Get in Touch
             </p>
             <h2 className="font-display text-5xl font-thin leading-[1.05] text-white md:text-6xl">
@@ -122,10 +122,11 @@ export function DefloContactSection() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="font-nav text-[11px] uppercase tracking-[0.15em] text-white/50">
+                <label htmlFor="contact-message" className="font-nav text-[11px] uppercase tracking-[0.15em] text-white/70">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formValues.message}
                   onChange={(e) => updateValue("message", e.target.value)}
@@ -164,7 +165,7 @@ export function DefloContactSection() {
                   We believe every space tells a story. Let us help you write yours.
                 </p>
               </blockquote>
-              <p className="mt-8 font-nav text-sm font-light leading-relaxed text-white/70">
+              <p className="mt-8 font-nav text-sm font-light leading-relaxed text-white/80">
                 Whether you&rsquo;re reimagining a single room or transforming an entire home,
                 we&rsquo;d love to hear about your vision.
               </p>
@@ -176,7 +177,7 @@ export function DefloContactSection() {
       {/* Footer */}
       <footer className="border-t border-white/10 bg-[var(--deflo-primary-dark)]">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row md:px-10">
-          <p className="font-nav text-[10px] uppercase tracking-[0.15em] text-white/40">
+          <p className="font-nav text-[10px] uppercase tracking-[0.15em] text-white/60">
             &copy; {new Date().getFullYear()} DeFlo &amp; Co. All rights reserved.
           </p>
           <div className="flex gap-8">
@@ -184,7 +185,7 @@ export function DefloContactSection() {
               <a
                 key={link.label}
                 href={link.href}
-                className="font-nav text-[10px] uppercase tracking-[0.15em] text-white/40 transition-colors hover:text-white/70"
+                className="font-nav text-[10px] uppercase tracking-[0.15em] text-white/60 transition-colors hover:text-white/80"
               >
                 {link.label}
               </a>
@@ -211,12 +212,14 @@ function InputField({
   error?: string;
   onChange: (value: string) => void;
 }) {
+  const id = `contact-${name}`;
   return (
     <div className="flex flex-col gap-2">
-      <label className="font-nav text-[11px] uppercase tracking-[0.15em] text-white/50">
+      <label htmlFor={id} className="font-nav text-[11px] uppercase tracking-[0.15em] text-white/70">
         {label}
       </label>
       <input
+        id={id}
         type={type}
         name={name}
         value={value}
