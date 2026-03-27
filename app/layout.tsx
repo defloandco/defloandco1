@@ -1,28 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-/**
- * Default metadata for the application shell.
- * Staging policy: request that crawlers do not index or follow this site.
- */
 export const metadata: Metadata = {
   title: "DeFlo & Co — Interior Design & Remodeling",
-  description: "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
-  robots: {
-    index: false,
-    follow: false,
-    noarchive: true,
-    nosnippet: true,
-    noimageindex: true,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noarchive: true,
-      nosnippet: true,
-      noimageindex: true,
-      nocache: true,
-    },
+  description:
+    "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
+  metadataBase: new URL("https://defloandco.com"),
+  openGraph: {
+    type: "website",
+    siteName: "DeFlo & Co",
+    title: "DeFlo & Co — Interior Design & Remodeling",
+    description:
+      "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -41,7 +34,33 @@ export default function RootLayout({
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/eej3ikh.css" />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "DeFlo & Co",
+              description:
+                "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
+              url: "https://defloandco.com",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Los Angeles",
+                addressRegion: "CA",
+                addressCountry: "US",
+              },
+              sameAs: [
+                "https://www.instagram.com/defloandco",
+                "https://www.pinterest.com/defloandco",
+                "https://www.facebook.com/defloandco",
+              ],
+            }),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -170,13 +170,13 @@ export default function DefloOurProcessPage() {
         <section className="bg-[radial-gradient(circle_at_top_left,#f7f2ee_0%,#ffffff_42%)] px-5 py-20 md:px-8">
           <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="font-display text-[4rem] font-bold leading-[0.94] text-black md:text-[6.5rem] lg:text-[7rem]">
+              <h1 className="font-display text-[4rem] font-bold leading-[0.94] text-black md:text-[6.5rem] lg:text-[7rem]">
                 THE
                 <br />
                 PROCESS OF
                 <br />
                 CRAFTING
-              </h2>
+              </h1>
             </div>
             <div className="overflow-hidden rounded-sm shadow-2xl shadow-black/10">
               <img
