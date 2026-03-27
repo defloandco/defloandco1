@@ -67,6 +67,7 @@ export default function DefloLandingView() {
             muted
             loop
             playsInline
+            poster="/hero-poster.jpg"
             className="absolute inset-0 h-full w-full object-cover"
             src="/hero.mp4"
           >
