@@ -1,4 +1,7 @@
-.PHONY: help local-run build lint clean
+.PHONY: help install local-run build lint clean
+
+install:
+	npm install
 
 local-run:
 	npm run dev
