@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
@@ -116,9 +117,12 @@ export default function DefloLandingView() {
               </Link>
             </Reveal>
             <Reveal direction="up" delay={150}>
-              <img
+              <Image
                 src="/portfolio/craftsman-bungalow-36.jpg"
                 alt="Warm craftsman living room with coffered ceiling, fireplace, and window seat"
+                width={600}
+                height={750}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[4/5] w-full object-cover"
               />
             </Reveal>
@@ -153,11 +157,14 @@ export default function DefloLandingView() {
                     className="group block"
                   >
                     <div className="overflow-hidden">
-                      <img
+                      <Image
                         src={project.image}
                         alt={project.alt}
+                        width={600}
+                        height={750}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        priority={i < 2}
                         className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[4/5]"
-                        loading={i < 2 ? "eager" : "lazy"}
                       />
                     </div>
                     <div className="mt-4">
@@ -218,16 +225,17 @@ export default function DefloLandingView() {
               {services.map((service, i) => (
                 <Reveal key={service.label} direction="up" delay={i * 80} distance={20} className="flex flex-col items-center text-center">
                   <div className="mb-4 h-20 w-20 md:h-24 md:w-24">
-                    <img
+                    <Image
                       src={service.icon}
                       alt=""
+                      width={96}
+                      height={96}
                       className="h-full w-full object-contain"
                       style={{
                         filter: service.invert
                           ? "invert(1) sepia(1) saturate(1.2) hue-rotate(-25deg) brightness(0.7)"
                           : "sepia(1) saturate(1.2) hue-rotate(-25deg) brightness(0.7)",
                       }}
-                      loading="lazy"
                     />
                   </div>
                   <span className="font-nav text-[11px] uppercase tracking-[0.15em] text-[var(--foreground)]">

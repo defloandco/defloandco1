@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
 
@@ -90,11 +91,13 @@ function ProcessStepBlock({ step }: { step: ProcessStep }) {
       className={`mb-20 grid gap-8 lg:items-start ${isLeft ? "lg:grid-cols-[400px_1fr]" : "lg:grid-cols-[1fr_400px]"}`}
     >
       {isLeft ? (
-        <div className="h-[500px] overflow-hidden">
-          <img
+        <div className="relative h-[500px] overflow-hidden">
+          <Image
             src={step.image}
-            alt={step.imageAlt}
-            className="h-full w-full object-cover object-center"
+            alt={step.imageAlt || ""}
+            fill
+            sizes="(max-width: 1024px) 100vw, 400px"
+            className="object-cover object-center"
           />
         </div>
       ) : null}
@@ -110,11 +113,13 @@ function ProcessStepBlock({ step }: { step: ProcessStep }) {
         </div>
       </div>
       {!isLeft ? (
-        <div className="h-[500px] overflow-hidden">
-          <img
+        <div className="relative h-[500px] overflow-hidden">
+          <Image
             src={step.image}
-            alt={step.imageAlt}
-            className="h-full w-full object-cover object-center"
+            alt={step.imageAlt || ""}
+            fill
+            sizes="(max-width: 1024px) 100vw, 400px"
+            className="object-cover object-center"
           />
         </div>
       ) : null}
@@ -179,9 +184,12 @@ export default function DefloOurProcessPage() {
               </h1>
             </div>
             <div className="overflow-hidden rounded-sm shadow-2xl shadow-black/10">
-              <img
+              <Image
                 src="https://defloandco.com/wp-content/uploads/2025/07/best-interior-design-firm06.jpg"
                 alt="Interior construction process"
+                width={700}
+                height={500}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="h-full w-full object-cover transition duration-700 hover:scale-105"
               />
             </div>

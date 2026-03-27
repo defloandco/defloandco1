@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
@@ -39,11 +40,14 @@ export default function DefloProjectsPage({ projects }: Props) {
                 className="group block"
               >
                 <div className="overflow-hidden">
-                  <img
+                  <Image
                     src={project.hero.src}
                     alt={project.hero.alt || project.title}
+                    width={600}
+                    height={750}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority={i < 2}
                     className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    loading={i < 2 ? "eager" : "lazy"}
                   />
                 </div>
                 <div className="mt-4">

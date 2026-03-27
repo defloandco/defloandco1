@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
 
@@ -11,10 +12,13 @@ export default function DefloOurTeamPage() {
       <main>
         {/* Hero */}
         <section className="relative min-h-[70vh] overflow-hidden">
-          <img
+          <Image
             src="https://defloandco.com/wp-content/uploads/2025/07/toy-factory-loft-interior-design_01.jpeg"
             alt="DeFlo & Co studio"
-            className="absolute inset-0 h-full w-full object-cover"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/30" />
           <div className="relative flex min-h-[70vh] flex-col items-center justify-end px-6 pb-20 text-center text-white">
@@ -41,9 +45,12 @@ export default function DefloOurTeamPage() {
           <div className="mx-auto max-w-[1200px] px-6 md:px-10">
             <div className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_1fr] lg:gap-20 md:py-32">
               <div className="overflow-hidden">
-                <img
+                <Image
                   src="https://defloandco.com/wp-content/uploads/2025/07/sarah.jpg"
                   alt="Sarah DeFlorio"
+                  width={600}
+                  height={800}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="aspect-[3/4] w-full object-cover"
                 />
               </div>
@@ -107,9 +114,12 @@ export default function DefloOurTeamPage() {
                 </blockquote>
               </div>
               <div className="order-1 overflow-hidden lg:order-2">
-                <img
+                <Image
                   src="https://defloandco.com/wp-content/uploads/2025/07/jeff.jpg"
                   alt="Jeff DeFlorio"
+                  width={600}
+                  height={800}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="aspect-[3/4] w-full object-cover"
                 />
               </div>

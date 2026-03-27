@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
@@ -33,9 +34,13 @@ export default function DefloBlogPage({ posts }: { posts: BlogRecord[] }) {
             <Link href={`/blog/${featuredPost.slug}`} className="group block">
               <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
                 <div className="overflow-hidden">
-                  <img
+                  <Image
                     src={featuredPost.hero.src}
                     alt={featuredPost.hero.alt}
+                    width={800}
+                    height={600}
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    priority
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -74,11 +79,14 @@ export default function DefloBlogPage({ posts }: { posts: BlogRecord[] }) {
                 className="group block"
               >
                 <div className="overflow-hidden">
-                  <img
+                  <Image
                     src={post.hero.src}
                     alt={post.hero.alt}
+                    width={600}
+                    height={400}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    priority={i < 3}
                     className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    loading={i < 3 ? "eager" : "lazy"}
                   />
                 </div>
                 <div className="mt-4">

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -48,17 +49,23 @@ export function DefloNavbar({ activeHref, solid: alwaysSolid }: DefloNavbarProps
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
         {/* Logo — swap between light/dark based on navbar state */}
         <Link href="/" className="relative block h-8 w-[168px] shrink-0 md:h-10 md:w-[210px]">
-          <img
+          <Image
             src="/logo-light.png"
             alt="DeFlo & Co"
-            className={`absolute inset-0 h-full w-auto object-contain transition-opacity duration-300 ${
+            fill
+            sizes="210px"
+            priority
+            className={`object-contain transition-opacity duration-300 ${
               solid ? "opacity-0" : "opacity-100"
             }`}
           />
-          <img
+          <Image
             src="/logo-dark.png"
             alt="DeFlo & Co"
-            className={`absolute inset-0 h-full w-auto object-contain transition-opacity duration-300 ${
+            fill
+            sizes="210px"
+            priority
+            className={`object-contain transition-opacity duration-300 ${
               solid ? "opacity-100" : "opacity-0"
             }`}
           />

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
@@ -67,10 +68,13 @@ export default function DefloBlogPostPage({ post }: { post: BlogRecord }) {
       <main>
         {/* Hero */}
         <section className="relative min-h-[70vh] overflow-hidden">
-          <img
+          <Image
             src={post.hero.src}
             alt={post.hero.alt}
-            className="absolute inset-0 h-full w-full object-cover"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/35" />
           <div className="relative flex min-h-[70vh] flex-col items-center justify-end px-6 pb-16 text-center text-white">
@@ -128,12 +132,14 @@ export default function DefloBlogPostPage({ post }: { post: BlogRecord }) {
           {post.gallery.length > 0 && (
             <div className="mt-16 space-y-6 border-t border-[var(--deflo-rule-light)] pt-12">
               {post.gallery.map((image) => (
-                <img
+                <Image
                   key={image.src}
                   src={image.src}
                   alt={image.alt}
+                  width={720}
+                  height={480}
+                  sizes="(max-width: 768px) 100vw, 720px"
                   className="w-full object-cover"
-                  loading="lazy"
                 />
               ))}
             </div>

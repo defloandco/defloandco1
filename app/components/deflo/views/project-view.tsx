@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
@@ -13,10 +14,13 @@ export default function DefloProjectPage({ project }: { project: ProjectRecord }
       <main>
         {/* Hero */}
         <section className="relative min-h-[85vh] overflow-hidden">
-          <img
+          <Image
             src={project.hero.src}
             alt={project.hero.alt}
-            className="absolute inset-0 h-full w-full object-cover"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/30" />
           <div className="relative flex min-h-[85vh] flex-col items-center justify-end px-6 pb-20 text-center text-white">
@@ -78,11 +82,13 @@ export default function DefloProjectPage({ project }: { project: ProjectRecord }
               if (isFull) {
                 return (
                   <div key={image.src} className="overflow-hidden">
-                    <img
+                    <Image
                       src={image.src}
                       alt={image.alt}
+                      width={1400}
+                      height={788}
+                      sizes="(max-width: 768px) 100vw, 1400px"
                       className="aspect-[16/9] w-full object-cover"
-                      loading="lazy"
                     />
                   </div>
                 );
@@ -93,19 +99,23 @@ export default function DefloProjectPage({ project }: { project: ProjectRecord }
                 return (
                   <div key={image.src} className="grid grid-cols-2 gap-4">
                     <div className="overflow-hidden">
-                      <img
+                      <Image
                         src={image.src}
                         alt={image.alt}
+                        width={700}
+                        height={875}
+                        sizes="(max-width: 768px) 50vw, 700px"
                         className="aspect-[4/5] w-full object-cover"
-                        loading="lazy"
                       />
                     </div>
                     <div className="overflow-hidden">
-                      <img
+                      <Image
                         src={next.src}
                         alt={next.alt}
+                        width={700}
+                        height={875}
+                        sizes="(max-width: 768px) 50vw, 700px"
                         className="aspect-[4/5] w-full object-cover"
-                        loading="lazy"
                       />
                     </div>
                   </div>
@@ -118,11 +128,13 @@ export default function DefloProjectPage({ project }: { project: ProjectRecord }
 
               return (
                 <div key={image.src} className="overflow-hidden">
-                  <img
+                  <Image
                     src={image.src}
                     alt={image.alt}
+                    width={1400}
+                    height={788}
+                    sizes="(max-width: 768px) 100vw, 1400px"
                     className="aspect-[16/9] w-full object-cover"
-                    loading="lazy"
                   />
                 </div>
               );

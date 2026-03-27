@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type ParallaxImageProps = {
@@ -35,9 +36,11 @@ export function ParallaxImage({ src, alt, speed = 0.3, className }: ParallaxImag
 
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
-      <img
+      <Image
         src={src}
         alt={alt}
+        fill
+        sizes="100vw"
         className={className}
         style={{
           transform: `translateY(${offset}px) scale(1.3)`,
