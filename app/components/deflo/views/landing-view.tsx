@@ -61,14 +61,14 @@ export default function DefloLandingView() {
 
       <main>
         {/* Hero — full-bleed video with centered text */}
-        <section className="relative min-h-screen w-full overflow-hidden">
+        <section className="relative min-h-screen w-full overflow-hidden bg-black">
           <video
             autoPlay
             muted
             loop
             playsInline
             poster="/hero-poster.jpg"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full scale-110 object-cover"
             src="/hero.mp4"
           >
             <track kind="captions" />
