@@ -39,6 +39,7 @@ yarn-error.log*
 
 # claude
 CLAUDE.md
+.claude/
 
 # vercel
 .vercel
