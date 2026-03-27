@@ -33,7 +33,15 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://use.typekit.net/eej3ikh.css" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://use.typekit.net/eej3ikh.css"
+          media="print"
+          // @ts-expect-error — inline onload for async font loading
+          onLoad="this.media='all'"
+        />
+        <noscript><link rel="stylesheet" href="https://use.typekit.net/eej3ikh.css" /></noscript>
       </head>
       <body className="antialiased">
         <script
