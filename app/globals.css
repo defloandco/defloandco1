@@ -7,24 +7,19 @@
 
   /* Brand */
   --deflo-primary: #8a5648;
-  --deflo-primary-light: #a06b5c;
   --deflo-primary-dark: #6e4439;
 
   /* Neutrals */
   --deflo-cream: #f5f1ec;
-  --deflo-warm-gray: #e8e2db;
   --deflo-taupe: #c4b5a5;
   --deflo-text-secondary: #6b6560;
   --deflo-text-caption: #948c84;
 
   /* Accents */
-  --deflo-rule: #d6cec5;
   --deflo-rule-light: #e8e2db;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-display: "ivypresto-display", serif;
   --font-nav: "ivyora-display", sans-serif;
 }

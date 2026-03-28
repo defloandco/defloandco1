@@ -8,40 +8,7 @@ import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
 import { Reveal } from "@/app/components/reveal";
 import { ParallaxImage } from "@/app/components/parallax-image";
-
-type FeaturedProject = {
-  slug: string;
-  title: string;
-  image: string;
-  alt: string;
-};
-
-const featuredProjects: FeaturedProject[] = [
-  {
-    slug: "toy-factory-loft",
-    title: "Toy Factory Loft",
-    image: "/portfolio/toy-factory-loft/hero.jpeg",
-    alt: "Industrial loft with exposed concrete, steel columns, and mid-century dining setup",
-  },
-  {
-    slug: "chateau-marmont",
-    title: "Chateau Marmont",
-    image: "/portfolio/chateau-marmont/hero.jpg",
-    alt: "Luxurious white marble bathroom with freestanding tub and garden view",
-  },
-  {
-    slug: "craftsman-bungalow",
-    title: "Craftsman Bungalow",
-    image: "/portfolio/craftsman-bungalow/hero.jpg",
-    alt: "Aerial view of craftsman home at sunset with pool and ocean views",
-  },
-  {
-    slug: "sunset-park",
-    title: "Sunset Park",
-    image: "/portfolio/sunset-park/hero.jpg",
-    alt: "Modern outdoor deck with dining and lounge areas",
-  },
-];
+import type { ProjectListItem } from "@/lib/project-data";
 
 const services = [
   { label: "Residential & Commercial Design", icon: "/icons/residential.png", invert: false },
@@ -56,7 +23,8 @@ const services = [
   { label: "Project Management", icon: "/icons/management.png", invert: true },
 ];
 
-export default function DefloLandingView() {
+export default function DefloLandingView({ projects }: { projects: ProjectListItem[] }) {
+  const featuredProjects = projects.slice(0, 4);
   return (
     <div className="bg-[var(--background)] text-[var(--foreground)]">
       <DefloNavbar />
@@ -123,7 +91,7 @@ export default function DefloLandingView() {
             </Reveal>
             <Reveal direction="up" delay={150}>
               <Image
-                src="/portfolio/craftsman-bungalow-36.jpg"
+                src="/images/craftsman-bungalow-36.jpg"
                 alt="Warm craftsman living room with coffered ceiling, fireplace, and window seat"
                 width={600}
                 height={750}
@@ -163,8 +131,8 @@ export default function DefloLandingView() {
                   >
                     <div className="overflow-hidden">
                       <Image
-                        src={project.image}
-                        alt={project.alt}
+                        src={project.hero.src}
+                        alt={project.hero.alt}
                         width={600}
                         height={750}
                         sizes="(max-width: 768px) 100vw, 50vw"
@@ -255,7 +223,7 @@ export default function DefloLandingView() {
         {/* Full-bleed image break */}
         <section className="relative h-[60vh] w-full overflow-hidden bg-[var(--deflo-primary)] md:h-[70vh]">
           <ParallaxImage
-            src="/portfolio/craftsman-bungalow-34.jpg"
+            src="/images/craftsman-bungalow-34.jpg"
             alt="Craftsman kitchen with globe pendants and soapstone countertops"
             className="absolute inset-0 h-full w-full object-cover"
             speed={0.35}
