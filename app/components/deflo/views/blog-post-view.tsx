@@ -1,11 +1,23 @@
 "use client";
 
+/**
+ * Blog post detail view (`/blog/[slug]`).
+ *
+ * Renders hero, metadata strip, article body with inline markdown,
+ * image gallery, and prev/next navigation.
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";
 import type { BlogRecord } from "@/lib/blog-data";
 
+// ---------------------------------------------------------------------------
+// Markdown helpers
+// ---------------------------------------------------------------------------
+
+/** Escape HTML entities in user-supplied text. */
 function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -15,29 +27,38 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+/** Convert inline markdown (bold, italic, code, links) to HTML. */
 function renderInlineMarkdown(text: string): string {
   let html = escapeHtml(text);
+  // `code` — inline code wrapped in backticks
   html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  // [text](url) — markdown links
   html = html.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
   );
+  // **bold** — double asterisks (must run before single)
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  // *italic* — single asterisks
   html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
   return html;
 }
 
+/** Convert a block of text to HTML, handling lists, blockquotes, and fenced code. */
 function renderMarkdownBlock(text: string): string {
   const trimmed = text.trim();
   if (!trimmed) return "";
 
+  // ```...``` — fenced code block (entire text wrapped in triple backticks)
   const fenced = trimmed.match(/^```([\s\S]*?)```$/);
   if (fenced) {
     return `<pre><code>${escapeHtml(fenced[1].trim())}</code></pre>`;
   }
 
+  // Split into lines, strip trailing whitespace (\s+$ matches trailing spaces/tabs)
   const lines = trimmed.split(/\r?\n/).map((line) => line.replace(/\s+$/, ""));
 
+  // - or * followed by space — unordered list items
   if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
     const items = lines
       .map((line) => `<li>${renderInlineMarkdown(line.replace(/^[-*]\s+/, ""))}</li>`)
@@ -45,6 +66,7 @@ function renderMarkdownBlock(text: string): string {
     return `<ul>${items}</ul>`;
   }
 
+  // 1. 2. 3. etc — ordered list items
   if (lines.length && lines.every((line) => /^\d+\.\s+/.test(line))) {
     const items = lines
       .map((line) => `<li>${renderInlineMarkdown(line.replace(/^\d+\.\s+/, ""))}</li>`)
@@ -52,6 +74,7 @@ function renderMarkdownBlock(text: string): string {
     return `<ol>${items}</ol>`;
   }
 
+  // > prefix — blockquote lines
   if (lines.length && lines.every((line) => /^>\s?/.test(line))) {
     const quote = lines.map((line) => line.replace(/^>\s?/, "")).join("\n");
     return `<blockquote>${renderInlineMarkdown(quote).replaceAll("\n", "<br />")}</blockquote>`;

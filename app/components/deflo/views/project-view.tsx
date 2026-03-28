@@ -1,5 +1,7 @@
 "use client";
 
+/** Project detail view (`/project/[slug]`). Hero, overview, gallery, philosophy quote, and prev/next nav. */
+
 import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Explore our portfolio of residential and commercial interior design projects.",
 };
 
+/** Route entry for `/projects`. */
 export default async function ProjectsPage() {
   const projects = await getProjectList();
   return <DefloProjectsPage projects={projects} />;

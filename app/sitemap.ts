@@ -4,6 +4,7 @@ import { getBlogPosts } from "@/lib/blog-data";
 
 const BASE_URL = "https://defloandco.com";
 
+/** Sitemap generation. Pulls project and blog slugs from Sanity. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjectList();
   const posts = await getBlogPosts();

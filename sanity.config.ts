@@ -1,3 +1,5 @@
+/** Sanity Studio configuration. Embedded at /studio via Next.js App Router. */
+
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { schemaTypes } from "./sanity/schemas";

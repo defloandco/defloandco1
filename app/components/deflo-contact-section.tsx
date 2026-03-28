@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * Contact form and site footer.
+ *
+ * Form submits to Formspree (configured via NEXT_PUBLIC_FORMSPREE_ID env var).
+ * Includes client-side validation and social links in the footer.
+ */
+
 import { type FormEvent, useState } from "react";
 
 const footerLinks = [

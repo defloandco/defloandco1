@@ -1,5 +1,7 @@
 "use client";
 
+/** Landing page view (`/`). Full-bleed hero video, featured projects, services, and philosophy. */
+
 import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";

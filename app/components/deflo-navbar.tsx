@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * Site-wide navigation bar.
+ *
+ * Transitions between transparent (over hero images) and solid (scrolled
+ * or pages without dark heroes). Two logo variants swap via opacity.
+ * Includes responsive mobile hamburger menu.
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";

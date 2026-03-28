@@ -1,3 +1,11 @@
+/**
+ * Project data layer.
+ *
+ * Fetches project content from Sanity via GROQ and returns typed records
+ * matching the shapes consumed by project views. Previous/next navigation
+ * is computed from the ordered query results.
+ */
+
 import { client } from "@/sanity/lib/client";
 
 /** Key/value detail rows used in project sidebars. */
@@ -64,6 +72,7 @@ const ALL_PROJECTS_QUERY = `*[_type == "project"] | order(order asc) {
 
 // ── Data Functions ────────────────────────────────────────
 
+/** Fetch a single project by slug, with circular prev/next navigation attached. */
 export async function getProjectRecord(slug: string): Promise<ProjectRecord | undefined> {
   const projects = await client.fetch<Omit<ProjectRecord, "previousSlug" | "previousLabel" | "nextSlug" | "nextLabel">[]>(ALL_PROJECTS_QUERY);
 
@@ -82,10 +91,12 @@ export async function getProjectRecord(slug: string): Promise<ProjectRecord | un
   };
 }
 
+/** Fetch summary list of all projects, ordered by display order. */
 export async function getProjectList(): Promise<ProjectListItem[]> {
   return client.fetch<ProjectListItem[]>(PROJECT_LIST_QUERY);
 }
 
+/** Fetch all project slugs (for static generation). */
 export async function getProjectSlugs(): Promise<string[]> {
   return client.fetch<string[]>(`*[_type == "project"].slug.current`);
 }

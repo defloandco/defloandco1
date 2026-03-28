@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     "Meet the creative team behind DeFlo & Co — Sarah and Jeff DeFlorio, Los Angeles interior designers blending artistry with intention.",
 };
 
+/** Route entry for `/our-team`. */
 export default function OurTeamPage() {
   return <DefloOurTeamPage />;
 }

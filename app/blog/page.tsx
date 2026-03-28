@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Stories, insights, and inspiration from Deflo & Co.",
 };
 
+/** Route entry for `/blog`. */
 export default async function BlogPage() {
   const posts = await getBlogPosts();
   return <DefloBlogPage posts={posts} />;

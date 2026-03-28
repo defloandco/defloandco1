@@ -1,3 +1,11 @@
+/**
+ * Blog data layer.
+ *
+ * Fetches blog content from Sanity via GROQ and returns typed records
+ * matching the shapes consumed by blog views. Previous/next navigation
+ * and formatted date labels are computed from the ordered query results.
+ */
+
 import { client } from "@/sanity/lib/client";
 
 /** Image payload used by blog hero and gallery blocks. */
@@ -50,6 +58,7 @@ const ALL_POSTS_QUERY = `*[_type == "blogPost"] | order(publishedDate asc) {
 
 // ── Helpers ───────────────────────────────────────────────
 
+/** Format an ISO date string as "Month Day, Year" (e.g., "January 15, 2025"). */
 function formatDate(dateStr: string): string {
   const date = new Date(dateStr + "T00:00:00");
   return date.toLocaleDateString("en-US", {
@@ -61,6 +70,7 @@ function formatDate(dateStr: string): string {
 
 type RawPost = Omit<BlogRecord, "publishedLabel" | "previousSlug" | "previousLabel" | "nextSlug" | "nextLabel">;
 
+/** Attach prev/next navigation and formatted date labels to an ordered post array. */
 function attachNavigation(posts: RawPost[]): BlogRecord[] {
   return posts.map((post, index) => {
     const prev = index > 0 ? posts[index - 1] : null;
@@ -79,16 +89,19 @@ function attachNavigation(posts: RawPost[]): BlogRecord[] {
 
 // ── Data Functions ────────────────────────────────────────
 
+/** Fetch all blog posts ordered by publish date, with navigation attached. */
 export async function getBlogPosts(): Promise<BlogRecord[]> {
   const posts = await client.fetch<RawPost[]>(ALL_POSTS_QUERY);
   return attachNavigation(posts);
 }
 
+/** Fetch a single blog post by slug, with navigation attached. */
 export async function getBlogPost(slug: string): Promise<BlogRecord | undefined> {
   const posts = await getBlogPosts();
   return posts.find((p) => p.slug === slug);
 }
 
+/** Fetch all blog post slugs (for static generation). */
 export async function getBlogSlugs(): Promise<string[]> {
   return client.fetch<string[]>(`*[_type == "blogPost"].slug.current`);
 }

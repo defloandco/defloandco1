@@ -1,5 +1,7 @@
 "use client";
 
+/** Our Process view (`/our-process`). Six-step design process with alternating image/text layout. */
+
 import Image from "next/image";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";

@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+/** Route entry for `/project/[slug]`. Fetches a single project from Sanity. */
 export default async function ProjectPage({ params }: PageProps) {
   const { project_id } = await params;
   const project = await getProjectRecord(project_id);

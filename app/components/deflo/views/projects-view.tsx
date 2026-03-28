@@ -1,5 +1,7 @@
 "use client";
 
+/** Projects listing view (`/projects`). Grid of project cards with hover effects. */
+
 import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";

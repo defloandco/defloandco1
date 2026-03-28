@@ -1,3 +1,5 @@
+/** Sanity schema for blog posts. */
+
 import { defineType, defineField } from "sanity";
 
 export const blogPost = defineType({

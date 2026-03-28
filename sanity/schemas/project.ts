@@ -1,3 +1,5 @@
+/** Sanity schema for portfolio projects. */
+
 import { defineType, defineField } from "sanity";
 
 export const project = defineType({

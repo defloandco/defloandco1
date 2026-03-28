@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+/** Route entry for `/blog/[slug]`. Fetches a single post from Sanity. */
 export default async function BlogPostPage({ params }: PageProps) {
   const { blog_id } = await params;
   const post = await getBlogPost(blog_id);

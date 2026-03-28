@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     "From discovery to completion — how DeFlo & Co transforms your vision into a timeless interior through a refined six-step design process.",
 };
 
+/** Route entry for `/our-process`. */
 export default function OurProcessPage() {
   return <DefloOurProcessPage />;
 }

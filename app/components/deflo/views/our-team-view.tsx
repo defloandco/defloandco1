@@ -1,5 +1,7 @@
 "use client";
 
+/** Our Team view (`/our-team`). Hero, team bios with portraits. */
+
 import Image from "next/image";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
 import { DefloNavbar } from "@/app/components/deflo-navbar";

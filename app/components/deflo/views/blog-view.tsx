@@ -1,5 +1,7 @@
 "use client";
 
+/** Blog listing view (`/blog`). Featured post hero with grid of remaining posts. */
+
 import Image from "next/image";
 import Link from "next/link";
 import { DefloContactSection } from "@/app/components/deflo-contact-section";
