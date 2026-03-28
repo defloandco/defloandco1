@@ -21,7 +21,7 @@ export default function DefloProjectsPage({ projects }: Props) {
           <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
             Portfolio
           </p>
-          <h1 className="font-display text-5xl text-[var(--foreground)] md:text-6xl lg:text-7xl">
+          <h1 className="font-display font-thin text-5xl text-[var(--foreground)] md:text-6xl lg:text-7xl">
             Our Work
           </h1>
           <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">

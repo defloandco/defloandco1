@@ -83,7 +83,7 @@ export default function DefloBlogPostPage({ post }: { post: BlogRecord }) {
                 {post.category}
               </p>
             )}
-            <h1 className="font-display max-w-3xl text-4xl leading-tight text-white md:text-6xl">
+            <h1 className="font-display font-thin max-w-3xl text-4xl leading-tight text-white md:text-6xl">
               {post.title}
             </h1>
           </div>

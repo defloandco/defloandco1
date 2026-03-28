@@ -12,7 +12,7 @@ All pages follow: `DefloNavbar` > `<main>` > content sections > `DefloContactSec
 | Subpage (Our Team) | Full-bleed image, text bottom-anchored | `min-h-[70vh] justify-end pb-20` |
 | Content page (Blog) | No hero image, solid navbar, text-only header | `pt-32 md:pt-40` below fixed nav |
 
-**Why subpage heroes are bottom-anchored:** Differentiates subpages from the landing page. The text acts as a caption for the image rather than competing with it — an editorial convention from magazine section openers. Centering would make every page feel like a landing page, diluting the hierarchy.
+**Why subpage heroes are bottom-anchored:** Differentiates subpages from the landing page. The text acts as a caption for the image rather than competing with it  - an editorial convention from magazine section openers. Centering would make every page feel like a landing page, diluting the hierarchy.
 
 ### Navbar
 
@@ -30,7 +30,7 @@ Used for: team bios (Our Team), intro section (Landing), contact form.
 
 Grid: `lg:grid-cols-[1fr_1fr]` with `gap-12 lg:gap-20`.
 
-Text columns use `items-center` on the grid to vertically center against taller image columns. The whitespace below shorter text columns is intentional — editorial convention for giving photography visual weight.
+Text columns use `items-center` on the grid to vertically center against taller image columns. The whitespace below shorter text columns is intentional  - editorial convention for giving photography visual weight.
 
 ## Image treatment
 
@@ -47,7 +47,7 @@ Text columns use `items-center` on the grid to vertically center against taller 
 ## Background alternation
 
 Sections alternate backgrounds to create visual rhythm:
-- `bg-[var(--background)]` — default (warm white)
-- `bg-[var(--deflo-cream)]` — featured/portfolio sections
-- `bg-[var(--deflo-primary)]` — dark accent sections (pull quotes, contact)
-- `bg-[var(--deflo-primary-dark)]` — footer
+- `bg-[var(--background)]`  - default (warm white)
+- `bg-[var(--deflo-cream)]`  - featured/portfolio sections
+- `bg-[var(--deflo-primary)]`  - dark accent sections (pull quotes, contact)
+- `bg-[var(--deflo-primary-dark)]`  - footer

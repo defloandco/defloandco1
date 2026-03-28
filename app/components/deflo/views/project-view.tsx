@@ -24,7 +24,7 @@ export default function DefloProjectPage({ project }: { project: ProjectRecord }
           />
           <div className="absolute inset-0 bg-black/30" />
           <div className="relative flex min-h-[85vh] flex-col items-center justify-end px-6 pb-20 text-center text-white">
-            <h1 className="font-display text-5xl text-white md:text-7xl">
+            <h1 className="font-display font-thin text-5xl text-white md:text-7xl">
               {project.title}
             </h1>
             {project.subtitle && (
