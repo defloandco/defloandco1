@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Explore our portfolio of residential and commercial interior design projects.",
 };
 
-export default function ProjectsPage() {
-  const projects = getProjectList();
+export default async function ProjectsPage() {
+  const projects = await getProjectList();
   return <DefloProjectsPage projects={projects} />;
 }

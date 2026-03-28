@@ -9,7 +9,7 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { blog_id } = await params;
-  const post = getBlogPost(blog_id);
+  const post = await getBlogPost(blog_id);
 
   if (!post) {
     return { title: "Post Not Found" };
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { blog_id } = await params;
-  const post = getBlogPost(blog_id);
+  const post = await getBlogPost(blog_id);
 
   if (!post) {
     notFound();

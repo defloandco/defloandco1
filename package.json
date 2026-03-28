@@ -9,9 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.1.0",
     "next": "16.1.6",
+    "next-sanity": "^12.2.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "sanity": "^5.18.0"
   },
   "browserslist": [
     "last 2 Chrome versions",

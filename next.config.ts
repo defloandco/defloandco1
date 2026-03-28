@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
         hostname: "defloandco.com",
         pathname: "/wp-content/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+      },
     ],
   },
   async redirects() {

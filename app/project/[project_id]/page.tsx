@@ -9,7 +9,7 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { project_id } = await params;
-  const project = getProjectRecord(project_id);
+  const project = await getProjectRecord(project_id);
 
   if (!project) {
     return { title: "Project Not Found" };
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectPage({ params }: PageProps) {
   const { project_id } = await params;
-  const project = getProjectRecord(project_id);
+  const project = await getProjectRecord(project_id);
 
   if (!project) {
     notFound();

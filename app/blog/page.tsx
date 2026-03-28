@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Stories, insights, and inspiration from Deflo & Co.",
 };
 
-export default function BlogPage() {
-  const posts = getBlogPosts();
+export default async function BlogPage() {
+  const posts = await getBlogPosts();
   return <DefloBlogPage posts={posts} />;
 }

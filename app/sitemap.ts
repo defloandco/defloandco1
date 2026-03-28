@@ -4,9 +4,9 @@ import { getBlogPosts } from "@/lib/blog-data";
 
 const BASE_URL = "https://defloandco.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getProjectList();
-  const posts = getBlogPosts();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getProjectList();
+  const posts = await getBlogPosts();
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, changeFrequency: "monthly", priority: 1.0 },
