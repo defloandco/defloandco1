@@ -2,6 +2,7 @@
 
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { media } from "sanity-plugin-media";
 import { schemaTypes } from "./sanity/schemas";
 import { projectId, dataset } from "./sanity/env";
 
@@ -11,6 +12,6 @@ export default defineConfig({
   projectId,
   dataset,
   basePath: "/studio",
-  plugins: [structureTool()],
+  plugins: [structureTool(), media()],
   schema: { types: schemaTypes },
 });
