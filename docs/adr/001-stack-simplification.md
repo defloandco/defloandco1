@@ -5,13 +5,13 @@
 
 ## Context
 
-This site is a portfolio for DeFlo & Co, an interior design studio in Los Angeles. It was originally built as a Django + Next.js monorepo with Docker, nginx, and a custom admin panel.
+This site is a portfolio for DeFlo & Co, an interior design studio in Los Angeles.  The original site was built by a prior developer as a WordPress template.  A second attempt rebuilt it as a Django + Next.js monorepo with Docker, nginx, and a custom admin panel - functional, but over-engineered for the use case.  As such, we've decided to reduce our stack in order to avoid future complications.
 
-## ICP Profile
+## Who This Is For
 
-The client is a design-forward small business. Their concerns are almost entirely visual: how the site looks, how the photography is presented, whether it "feels right." They do not care about — and should not need to think about — tech stack, infrastructure, deployment, or code quality.
+The client is a design-forward small business.  Their priorities are visual: how the site looks, how the photography is presented, whether it "feels right."  They should not need to think about tech stack, infrastructure, or deployment.
 
-They have had a negative experience with a prior developer. Budget for development is limited, and the next developer who touches this codebase may not be highly skilled.
+The codebase should be easy for any Next.js developer to pick up without onboarding overhead.
 
 ## Decision: Next.js only, deploy to Vercel
 
@@ -28,10 +28,8 @@ A headless CMS provides the same self-service capability through a polished visu
 
 ## Decision: Design for self-serviceability
 
-The client should be able to update content (projects, blog posts, photos, copy) without hiring a developer. A headless CMS handles this. For structural changes (new pages, layout modifications), any Next.js-literate freelancer should be able to pick up the codebase — there are no custom abstractions, no clever patterns, just components and a CMS integration.
+The client can manage **projects and blog posts** (text, images, galleries) independently through Sanity's editing UI.  This is the content that grows over time and changes frequently.  See [ADR 002](002-headless-cms-sanity.md) for the CMS decision and what's in/out of scope.
 
-## What we preserved
+Static pages (landing, team, process, contact) are hardcoded in components.  Their copy is tightly coupled to layout decisions - spacing, parallax breaks, background transitions - so editing them is inherently a design change, not a content update.  These pages change rarely, and when they do, a developer should be involved anyway.  Pulling them into the CMS would either create a rigid schema that mirrors the layout (no benefit over editing the component directly) or a flexible one that gives the client the ability to break the design.
 
-- All TypeScript types and data layer interfaces (`ProjectRecord`, `BlogRecord`, etc.)
-- The same function signatures (`getProjectRecord`, `getBlogPosts`, etc.) so wiring a CMS is a drop-in replacement
-- Reference copies of the original data layer in `.ref/`
+For structural changes (new pages, layout modifications), any Next.js-literate freelancer should be able to pick up the codebase - there are no custom abstractions, no clever patterns, just components and a CMS integration.
