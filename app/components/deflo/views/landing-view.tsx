@@ -39,7 +39,7 @@ export default function DefloLandingView({ projects }: { projects: ProjectListIt
             playsInline
             poster="/hero-poster.jpg"
             className="absolute inset-0 h-full w-full scale-110 object-cover"
-            src="/hero.mp4"
+            src="https://cdn.sanity.io/files/66dovfnn/production/fd0436fb71bdd30d4d0d2666c3bb4be5d207e465.mp4"
           >
             <track kind="captions" />
           </video>
