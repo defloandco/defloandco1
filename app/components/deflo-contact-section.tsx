@@ -61,11 +61,38 @@ export function DefloContactSection() {
     setErrors({});
     setStatusMessage("");
 
-    // TODO: Wire up to a real email service (Resend, Formspree, etc.)
-    setFormValues({ firstName: "", lastName: "", email: "", referralSource: "", message: "" });
-    setStatusMessage("Thank you — we'll be in touch soon.");
-    setIsSuccess(true);
-    setIsSubmitting(false);
+    const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+    if (!formspreeId) {
+      setStatusMessage("Contact form is not configured yet.");
+      setIsSuccess(false);
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          firstName: formValues.firstName.trim(),
+          lastName: formValues.lastName.trim(),
+          email: formValues.email.trim(),
+          referralSource: formValues.referralSource.trim(),
+          message: formValues.message.trim(),
+        }),
+      });
+
+      if (!res.ok) throw new Error("Submission failed");
+
+      setFormValues({ firstName: "", lastName: "", email: "", referralSource: "", message: "" });
+      setStatusMessage("Thank you \u2014 we'll be in touch soon.");
+      setIsSuccess(true);
+    } catch {
+      setStatusMessage("Something went wrong. Please try again or email us directly.");
+      setIsSuccess(false);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
