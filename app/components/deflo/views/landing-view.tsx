@@ -11,16 +11,16 @@ import { ParallaxImage } from "@/app/components/parallax-image";
 import type { ProjectListItem } from "@/lib/project-data";
 
 const services = [
-  { label: "Residential & Commercial Design", icon: "/icons/residential.png", invert: false },
+  { label: "Residential & Commercial Design", icon: "/icons/residential.png" },
   { label: "Space Planning & Renovations", icon: "/icons/space.png" },
   { label: "Custom Furniture Design", icon: "/icons/bespoke.png" },
-  { label: "Hardscape Design", icon: "/icons/hardscape.png", invert: true },
-  { label: "Curb Appeal Enhancements", icon: "/icons/outdoor.png", invert: true },
-  { label: "Art Curation", icon: "/icons/art.png", invert: true },
-  { label: "Lighting Design", icon: "/icons/lightning.png", invert: true },
+  { label: "Hardscape Design", icon: "/icons/hardscape.png" },
+  { label: "Curb Appeal Enhancements", icon: "/icons/outdoor.png" },
+  { label: "Art Curation", icon: "/icons/art.png" },
+  { label: "Lighting Design", icon: "/icons/lightning.png" },
   { label: "Color Consulting", icon: "/icons/color.png" },
   { label: "Historical Restorations", icon: "/icons/historical.png" },
-  { label: "Project Management", icon: "/icons/management.png", invert: true },
+  { label: "Project Management", icon: "/icons/management.png" },
 ];
 
 export default function DefloLandingView({ projects }: { projects: ProjectListItem[] }) {
@@ -163,36 +163,13 @@ export default function DefloLandingView({ projects }: { projects: ProjectListIt
           </div>
         </section>
 
-        {/* Philosophy / Pull Quote */}
-        <section className="bg-[var(--deflo-primary)] py-24 md:py-32">
-          <div className="mx-auto max-w-[800px] px-6 text-center md:px-10">
-            <Reveal direction="none" duration={1200}>
-              <blockquote>
-                <p className="font-display text-3xl font-thin leading-snug text-white md:text-4xl lg:text-5xl">
-                  &ldquo;Every space tells a story. We help you write yours.&rdquo;
-                </p>
-              </blockquote>
-              <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.2em] text-white/60">
-                Sarah &amp; Jeff DeFlo
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
         {/* Services — icon grid */}
-        <section className="border-t border-[var(--deflo-rule-light)] bg-[var(--background)]">
+        <section className="bg-[var(--deflo-primary)]">
           <div className="mx-auto max-w-[1200px] px-6 py-24 md:px-10 md:py-32">
-            <Reveal direction="up" className="mb-16 max-w-xl">
-              <p className="font-nav mb-4 text-[11px] uppercase tracking-[0.2em] text-[var(--deflo-text-caption)]">
-                What We Do
-              </p>
-              <h2 className="font-display text-4xl font-thin leading-[1.1] text-[var(--foreground)] md:text-5xl">
+            <Reveal direction="up" className="mb-16 text-center">
+              <h2 className="font-display text-4xl font-thin leading-[1.1] text-white md:text-5xl">
                 Services
               </h2>
-              <p className="mt-6 max-w-md text-[15px] font-light leading-relaxed text-[var(--deflo-text-secondary)]">
-                From concept to completion, we offer a full spectrum of design
-                services tailored to your vision.
-              </p>
             </Reveal>
             <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {services.map((service, i) => (
@@ -204,14 +181,9 @@ export default function DefloLandingView({ projects }: { projects: ProjectListIt
                       width={96}
                       height={96}
                       className="h-full w-full object-contain"
-                      style={{
-                        filter: service.invert
-                          ? "invert(1) sepia(1) saturate(1.2) hue-rotate(-25deg) brightness(0.7)"
-                          : "sepia(1) saturate(1.2) hue-rotate(-25deg) brightness(0.7)",
-                      }}
                     />
                   </div>
-                  <span className="font-nav text-[11px] uppercase tracking-[0.15em] text-[var(--foreground)]">
+                  <span className="font-nav text-[11px] uppercase tracking-[0.15em] text-white">
                     {service.label}
                   </span>
                 </Reveal>
