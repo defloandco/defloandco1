@@ -15,7 +15,7 @@ export default function DefloOurTeamPage() {
         {/* Hero */}
         <section className="relative min-h-[70vh] overflow-hidden">
           <Image
-            src="https://defloandco.com/wp-content/uploads/2025/07/toy-factory-loft-interior-design_01.jpeg"
+            src="/images/team/toy-factory-loft-interior-design_01.jpeg"
             alt="DeFlo & Co studio"
             fill
             sizes="100vw"
@@ -48,7 +48,7 @@ export default function DefloOurTeamPage() {
             <div className="grid items-center gap-12 py-24 lg:grid-cols-[1fr_1fr] lg:gap-20 md:py-32">
               <div className="overflow-hidden">
                 <Image
-                  src="https://defloandco.com/wp-content/uploads/2025/07/sarah.jpg"
+                  src="/images/team/sarah.jpg"
                   alt="Sarah DeFlorio"
                   width={600}
                   height={800}
@@ -117,7 +117,7 @@ export default function DefloOurTeamPage() {
               </div>
               <div className="order-1 overflow-hidden lg:order-2">
                 <Image
-                  src="https://defloandco.com/wp-content/uploads/2025/07/jeff.jpg"
+                  src="/images/team/jeff.jpg"
                   alt="Jeff DeFlorio"
                   width={600}
                   height={800}
