@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DeFlo & Co — Interior Design & Remodeling",
+  title: "DeFlo & Co - Interior Design & Remodeling",
   description:
     "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
   metadataBase: new URL("https://defloandco.com"),
   openGraph: {
     type: "website",
     siteName: "DeFlo & Co",
-    title: "DeFlo & Co — Interior Design & Remodeling",
+    title: "DeFlo & Co - Interior Design & Remodeling",
     description:
       "Los Angeles interior design and remodeling studio. Residential and commercial spaces crafted with intention.",
     locale: "en_US",

@@ -37,7 +37,7 @@ export default function DefloOurTeamPage() {
         <section className="mx-auto max-w-[800px] px-6 py-24 text-center md:py-32">
           <p className="font-display text-2xl font-thin leading-relaxed text-[var(--foreground)] md:text-3xl">
             Sarah and Jeff&rsquo;s partnership represents the perfect fusion of
-            creative vision and technical mastery — building a studio known for
+            creative vision and technical mastery - building a studio known for
             interiors that are deeply meaningful and expertly crafted.
           </p>
         </section>
@@ -78,7 +78,7 @@ export default function DefloOurTeamPage() {
                 </p>
                 <blockquote className="mt-10 border-l-2 border-[var(--deflo-primary)] pl-6">
                   <p className="font-display text-xl font-thin leading-relaxed text-[var(--foreground)] md:text-2xl">
-                    &ldquo;Design is not just about creating beautiful spaces — it&rsquo;s about crafting
+                    &ldquo;Design is not just about creating beautiful spaces - it&rsquo;s about crafting
                     environments that enhance the way we live.&rdquo;
                   </p>
                 </blockquote>

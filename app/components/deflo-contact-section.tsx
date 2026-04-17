@@ -192,7 +192,7 @@ export function DefloContactSection() {
               )}
             </form>
 
-            {/* Right side — philosophy text */}
+            {/* Right side - philosophy text */}
             <div className="flex flex-col justify-center">
               <blockquote className="border-l-2 border-white/30 pl-8">
                 <p className="font-display text-2xl font-thin leading-relaxed text-white md:text-3xl">

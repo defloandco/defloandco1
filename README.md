@@ -22,7 +22,7 @@ Requires a `.env.local` with Sanity credentials.  See [ADR 002](docs/adr/002-hea
 ## Architecture Decisions
 
 - [ADR 001: Stack Simplification](docs/adr/001-stack-simplification.md)
-- [ADR 002: Headless CMS — Sanity](docs/adr/002-headless-cms-sanity.md)
+- [ADR 002: Headless CMS - Sanity](docs/adr/002-headless-cms-sanity.md)
 
 ## Design Documentation
 

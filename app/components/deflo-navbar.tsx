@@ -55,7 +55,7 @@ export function DefloNavbar({ activeHref, solid: alwaysSolid }: DefloNavbarProps
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-5 md:px-10">
-        {/* Logo — swap between light/dark based on navbar state */}
+        {/* Logo - swap between light/dark based on navbar state */}
         <Link href="/" className="relative block h-8 w-[168px] shrink-0 md:h-10 md:w-[210px]">
           <Image
             src="/logo-light.png"

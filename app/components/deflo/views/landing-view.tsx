@@ -30,7 +30,7 @@ export default function DefloLandingView({ projects }: { projects: ProjectListIt
       <DefloNavbar />
 
       <main>
-        {/* Hero — full-bleed video with centered text */}
+        {/* Hero - full-bleed video with centered text */}
         <section className="relative min-h-screen w-full overflow-hidden bg-black">
           <video
             autoPlay
@@ -54,7 +54,7 @@ export default function DefloLandingView({ projects }: { projects: ProjectListIt
             </Reveal>
             <Reveal direction="up" delay={200} duration={900} distance={20}>
               <p className="mt-6 max-w-lg font-nav text-[12px] uppercase tracking-[0.25em] text-white/80">
-                Interior design &amp; remodeling — Los Angeles
+                Interior design &amp; remodeling - Los Angeles
               </p>
             </Reveal>
           </div>
@@ -163,7 +163,7 @@ export default function DefloLandingView({ projects }: { projects: ProjectListIt
           </div>
         </section>
 
-        {/* Services — icon grid */}
+        {/* Services - icon grid */}
         <section className="bg-[var(--deflo-primary)]">
           <div className="mx-auto max-w-[1200px] px-6 py-24 md:px-10 md:py-32">
             <Reveal direction="up" className="mb-16 text-center">

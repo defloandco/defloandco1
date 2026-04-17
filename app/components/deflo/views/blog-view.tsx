@@ -58,7 +58,7 @@ export default function DefloBlogPage({ posts }: { posts: BlogRecord[] }) {
                   </p>
                   <p className="font-nav mt-6 text-[10px] uppercase tracking-[0.15em] text-[var(--deflo-text-caption)]">
                     {featuredPost.publishedLabel}
-                    {featuredPost.category ? ` — ${featuredPost.category}` : ""}
+                    {featuredPost.category ? ` - ${featuredPost.category}` : ""}
                   </p>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function DefloBlogPage({ posts }: { posts: BlogRecord[] }) {
                 <div className="mt-4">
                   <p className="font-nav text-[10px] uppercase tracking-[0.15em] text-[var(--deflo-text-caption)]">
                     {post.publishedLabel}
-                    {post.category ? ` — ${post.category}` : ""}
+                    {post.category ? ` - ${post.category}` : ""}
                   </p>
                   <h3 className="font-display mt-2 text-2xl leading-snug text-[var(--foreground)] group-hover:text-[var(--deflo-primary)]">
                     {post.title}

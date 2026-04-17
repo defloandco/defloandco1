@@ -27,7 +27,7 @@ export default function DefloProjectsPage({ projects }: Props) {
             Our Work
           </h1>
           <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-[var(--deflo-text-secondary)]">
-            A curated selection of residential and commercial projects — each one a collaboration,
+            A curated selection of residential and commercial projects - each one a collaboration,
             each one a story.
           </p>
         </section>
