@@ -5,6 +5,14 @@ import { getBlogPosts } from "@/lib/blog-data";
 export const metadata: Metadata = {
   title: "Blog | Deflo & Co",
   description: "Stories, insights, and inspiration from Deflo & Co.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    title: "Blog | Deflo & Co",
+    description: "Stories, insights, and inspiration from Deflo & Co.",
+    url: "/blog",
+  },
 };
 
 /** Route entry for `/blog`. */

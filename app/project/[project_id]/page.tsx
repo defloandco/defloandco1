@@ -15,9 +15,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Project Not Found" };
   }
 
+  const title = `${project.title} | Deflo & Co`;
+  const description = project.overviewParagraphs[0];
+  const url = `/project/${project_id}`;
+  const heroImages = project.hero?.src
+    ? [{ url: project.hero.src, alt: project.hero.alt ?? project.title }]
+    : undefined;
+
   return {
-    title: `${project.title} | Deflo & Co`,
-    description: project.overviewParagraphs[0],
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      images: heroImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: heroImages ? heroImages.map((i) => i.url) : undefined,
+    },
   };
 }
 

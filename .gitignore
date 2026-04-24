@@ -37,6 +37,9 @@ yarn-error.log*
 # reference archives
 .ref/
 
+# local planning/drafting scratch
+seo_planning/
+
 # claude
 CLAUDE.md
 .claude/

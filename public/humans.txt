@@ -1,0 +1,20 @@
+/* TEAM */
+
+Founder / Principal Designer: Sarah DeFlorio
+Site: https://defloandco.com
+Instagram: @defloandco
+
+/* SITE */
+
+Design + Engineering: Nick Takemori
+Site: https://ntakemori.com
+GitHub: https://github.com/Nickatak
+Role: Design, frontend, Sanity CMS integration, handoff
+
+/* TECH */
+
+Framework: Next.js (App Router)
+CMS: Sanity
+Hosting: Vercel
+Typography: Adobe Typekit (Ivyora Display, IvyPresto Display)
+Forms: Formspree
